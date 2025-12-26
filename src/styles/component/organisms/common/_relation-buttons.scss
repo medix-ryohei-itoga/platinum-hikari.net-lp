@@ -1,0 +1,36 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+.o-relation-buttons {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: VAL(12);
+
+  @include MQ {
+    &.is-col3 {
+      grid-template-columns: repeat(3, 1fr);
+      gap: VAL(20);
+    }
+
+    &.is-col4 {
+      grid-template-columns: repeat(4, 1fr);
+      gap: VAL(20);
+    }
+  }
+
+  li {
+    min-width: 0;
+    height: VAL(70);
+
+    .a-button {
+      padding: VAL(10) VAL(24);
+
+      &_inner {
+        svg {
+          width: VAL(12);
+          height: VAL(12);
+        }
+      }
+    }
+  }
+}

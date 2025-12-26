@@ -1,0 +1,28 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/******************************************************************************
+* card
+*******************************************************************************/
+.o-card {
+  position: relative;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  background-color: #fff;
+
+  &.is-add-shadow {
+    box-shadow: 0 VAL(5) VAL(8) 0 rgb(0 0 0 / 10%);
+  }
+}
+
+.o-card_stack {
+  position: relative;
+  display: grid;
+
+  .o-card_arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}

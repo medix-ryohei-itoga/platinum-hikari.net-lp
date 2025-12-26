@@ -1,0 +1,151 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/******************************************************************************
+* news-index
+*******************************************************************************/
+
+/* =========================================================
+o-news-index
+========================================================= */
+.o-news-index {
+  border-top: solid 1px var(--color-border-gray);
+
+  li {
+    position: relative;
+    padding: VAL(20) VAL(12);
+    border-bottom: solid 1px var(--color-border-gray);
+    transition: background-color 300ms ease-out;
+
+    @include MQ {
+      display: flex;
+      padding: VAL(25);
+    }
+
+    @include HOVER {
+      background-color: var(--color-bg);
+    }
+  }
+
+  &_link {
+    &::before {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: block;
+      content: "";
+    }
+  }
+
+  &_head {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+
+    @include MQ {
+      align-items: flex-start;
+      padding-top: VAL(3);
+    }
+
+    &-date {
+      width: auto;
+      margin-right: 1em;
+      font-size: VAL(12);
+      white-space: nowrap;
+
+      @include MQ {
+        width: VAL(80);
+        font-size: VAL(14);
+      }
+    }
+
+    &-category {
+      display: flex;
+      width: VAL(110);
+      padding-top: VAL(3);
+
+      a,
+      span {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        padding: 0.1em 0.5em;
+        font-size: VAL(11);
+        line-height: 1.3;
+        color: var(--color-primary);
+        cursor: pointer;
+        background-color: transparent;
+        border: solid VAL(1) var(--color-primary);
+        border-radius: VAL(2);
+
+        @include MQ {
+          font-size: VAL(12);
+        }
+      }
+
+      a {
+        @include HOVER {
+          opacity: 0.8;
+        }
+      }
+    }
+  }
+
+  &_content {
+    @include MQ("sp") {
+      margin-top: VAL(5);
+    }
+
+    @include MQ {
+      padding-left: VAL(20);
+    }
+  }
+}
+
+.wp-pagenavi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: VAL(12);
+  justify-content: center;
+
+  span,
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: VAL(36);
+    height: VAL(36);
+    font-family: "Poppins", sans-serif;
+    font-size: VAL(14);
+    background-color: var(--color-bg);
+    border-radius: VAL(4);
+    transition:
+      background-color 300ms ease-out,
+      color 300ms ease-out;
+
+    @include MQ {
+      width: VAL(40);
+      height: VAL(40);
+      font-size: VAL(16);
+    }
+
+    &.last,
+    &.first {
+      @include MQ("sp") {
+        font-family: sans-serif;
+      }
+    }
+
+    @include HOVER {
+      color: var(--color-white);
+      background-color: var(--color-primary);
+    }
+
+    &.current {
+      color: var(--color-white);
+      pointer-events: none;
+      background-color: var(--color-black);
+    }
+  }
+}

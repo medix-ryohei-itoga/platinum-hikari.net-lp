@@ -1,0 +1,314 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/* =========================================================
+o-sort-ui
+========================================================= */
+.o-sort-ui {
+  position: relative;
+  z-index: 100;
+  font-size: VAL(14);
+
+  &_item {
+    &:not(:first-of-type) {
+      margin-top: 0;
+
+      @include MQ {
+        margin-top: 1em;
+      }
+    }
+  }
+
+  &_wrap {
+    display: block;
+
+    @include MQ {
+      display: flex;
+      align-items: center;
+    }
+  }
+
+  &_head {
+    display: flex;
+    align-items: center;
+    width: VAL(120);
+    font-weight: 700;
+
+    span {
+      margin-left: VAL(5);
+      pointer-events: none;
+    }
+  }
+
+  &_content {
+    display: flex;
+    flex-direction: column;
+    gap: VAL(12);
+    margin-top: VAL(20);
+
+    @include MQ {
+      flex: 1;
+      flex-direction: row;
+      gap: VAL(30);
+      align-items: center;
+      margin-top: 0;
+    }
+  }
+
+  &_select {
+    display: flex;
+    align-items: center;
+
+    dt {
+      width: 23%;
+      font-weight: 700;
+
+      @include MQ {
+        width: auto;
+      }
+    }
+
+    dd {
+      position: static;
+      flex: 1;
+      margin-left: 0.3em;
+
+      @include MQ {
+        position: relative;
+      }
+    }
+
+    &-button {
+      display: flex;
+      gap: VAL(8);
+      align-items: center;
+
+      @include MQ("sp") {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 0.6em 1em;
+        font-size: VAL(14);
+        border: solid 1px var(--color-gray-e5);
+        border-radius: VAL(4);
+      }
+
+      i {
+        margin-left: 0.5em;
+        transition: transform 300ms ease-out;
+      }
+
+      &.is-active {
+        i {
+          transform: rotate(180deg);
+        }
+      }
+    }
+
+    &-box {
+      position: absolute;
+      top: 110%;
+      left: 0;
+      padding: VAL(30);
+      visibility: hidden;
+      background-color: var(--color-white);
+      border-radius: VAL(5);
+      box-shadow: 0 5px 12px rgba($color: #000, $alpha: 10%);
+      opacity: 0;
+      transition:
+        opacity 300ms ease-out,
+        visibility 300ms ease-out;
+
+      @include MQ {
+        padding: VAL(14);
+      }
+
+      &.is-open {
+        visibility: visible;
+        opacity: 1;
+      }
+
+      input {
+        display: none;
+
+        &[type="radio"]:checked + label {
+          color: var(--color-white);
+          background-color: var(--color-black);
+          border: solid 1px var(--color-black);
+
+          &::after {
+            opacity: 1;
+          }
+        }
+      }
+
+      label {
+        position: relative;
+        display: block;
+        padding: 0.5em 1.5em 0.5em 3.5em;
+        white-space: nowrap;
+        cursor: pointer;
+        border: solid 1px var(--color-gray-e5);
+        border-radius: VAL(4);
+        transition:
+          color 300ms ease-out,
+          background-color 300ms ease-out,
+          border 300ms ease-out;
+
+        @include HOVER {
+          background-color: var(--color-gray-f5);
+        }
+
+        &::before,
+        &::after {
+          position: absolute;
+          display: block;
+          content: "";
+        }
+
+        &::before {
+          top: calc(50% - 10px);
+          left: VAL(15);
+          width: VAL(20);
+          height: VAL(20);
+          background: #fff;
+          border: 1px solid #ddd;
+          border-radius: 50%;
+        }
+
+        &::after {
+          top: calc(50% - 5px);
+          left: VAL(20);
+          display: block;
+          width: VAL(10);
+          height: VAL(10);
+          background: var(--color-black);
+          border: 1px solid var(--color-black);
+          border-radius: 50%;
+          opacity: 0;
+          transition: opacity 300ms ease-out;
+        }
+      }
+    }
+
+    &-link {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0.8em 1.5em 0.8em 3.5em;
+      text-align: left;
+      white-space: nowrap;
+      cursor: pointer;
+      border: solid 1px var(--color-gray-e5);
+      border-radius: VAL(4);
+      transition:
+        color 300ms ease-out,
+        background-color 300ms ease-out,
+        border 300ms ease-out;
+
+      @include MQ {
+        width: 100%;
+        padding: 0.5em 1.5em 0.5em 3.5em;
+      }
+
+      > * {
+        pointer-events: none;
+      }
+
+      &.is-current {
+        color: var(--color-white);
+        background-color: var(--color-black);
+        border: solid 1px var(--color-black);
+
+        &::after {
+          opacity: 1;
+        }
+      }
+
+      &::before,
+      &::after {
+        position: absolute;
+        display: block;
+        content: "";
+      }
+
+      &::before {
+        top: calc(50% - 10px);
+        left: VAL(10);
+        width: VAL(20);
+        height: VAL(20);
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 50%;
+      }
+
+      &::after {
+        top: calc(50% - 5px);
+        left: VAL(15);
+        display: block;
+        width: VAL(10);
+        height: VAL(10);
+        background: var(--color-black);
+        border: 1px solid var(--color-black);
+        border-radius: 50%;
+        opacity: 0;
+        transition: opacity 300ms ease-out;
+      }
+    }
+
+    &-list {
+      @include MQ("sp") {
+        margin-top: VAL(15);
+      }
+
+      &-item {
+        &:not(:first-of-type) {
+          margin-top: VAL(5);
+        }
+      }
+    }
+  }
+}
+
+.o-sort_overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  visibility: hidden;
+  opacity: 0;
+  transition: none;
+
+  &.is-open {
+    visibility: visible;
+    opacity: 1;
+    transition:
+      opacity 300ms ease-out,
+      visibility 300ms ease-out;
+  }
+
+  &-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background-color: rgba($color: #000, $alpha: 70%);
+  }
+
+  &-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: VAL(15) VAL(30) VAL(60);
+    background-color: var(--color-white);
+    border-radius: VAL(5) VAL(5) 0 0;
+  }
+
+  &-close {
+    display: block;
+    width: 1.2em;
+    height: 1.2em;
+    margin: 0 0 0 auto;
+  }
+}

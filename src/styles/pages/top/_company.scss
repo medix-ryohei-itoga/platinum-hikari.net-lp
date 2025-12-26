@@ -1,0 +1,33 @@
+@use "../global" as *;
+@use "sass:meta";
+
+.p-top-company {
+  margin-top: VAL(80);
+
+  @include MQ {
+    margin-top: VAL(100);
+  }
+}
+
+.p-grid {
+  display: grid;
+  grid-template: "heading" auto "list" 1fr "button" auto / 1fr;
+  gap: VAL(40);
+
+  @include MQ {
+    grid-template: "heading list" auto "button list" 1fr / VAL(350) 1fr;
+    gap: VAL(40) VAL(60);
+  }
+
+  &_1 {
+    grid-area: heading;
+  }
+
+  &_2 {
+    grid-area: list;
+  }
+
+  &_3 {
+    grid-area: button;
+  }
+}

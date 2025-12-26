@@ -1,0 +1,28 @@
+/******************************************************************************
+* p-case
+*******************************************************************************/
+@use "../global" as *;
+@use "sass:meta";
+
+.p-top-sustainability {
+  margin-top: VAL(80);
+
+  @include MQ {
+    margin-top: VAL(100);
+  }
+}
+
+.p-media-card-bg {
+  padding: VAL(12) VAL(15);
+  background-color: var(--color-white);
+  border-radius: var(--border-radius-m);
+  box-shadow: 0 VAL(4) VAL(4) 0 rgb(0 0 0 / 10%);
+
+  &_visual {
+    position: relative;
+  }
+
+  &_content {
+    padding: VAL(20) VAL(12);
+  }
+}

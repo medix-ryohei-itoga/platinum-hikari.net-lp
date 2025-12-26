@@ -1,0 +1,54 @@
+<div class="o-step-horizontal<%= typeof addClasses !== 'undefined' ? ' ' + addClasses : '' %>">
+  <ol class="o-step-horizontal_list">
+    <% contentData.forEach((val, index) => { %>
+      <li>
+        <div class="o-step-horizontal_num">
+          <p class="is-en tw-text-4 md:tw-text-3.5 tw-font-bold tw-text-left tw-text-[--color-primary] md:tw-text-center">
+            STEP 0<%= index + 1 %>
+          </p>
+        </div>
+        <div class="o-step-horizontal_content">
+          <div class="o-step-horizontal_image">
+            <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+              addClasses: '',
+              addClassesImg: '',
+              pictureType: 'no-picture',
+              src: imgPath + val.img.src,
+              extension: val.img.extension,
+              width: {
+                pc: val.img.width.pc,
+              },
+              height: {
+                pc: val.img.height.pc,
+              },
+              alt: val.img.alt,
+              lazy: true,
+              async: true 
+            }) %>
+          </div>
+          <div class="o-step-horizontal_heading">
+            <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+              level: 3,
+              addClasses: 'md:tw-mt-3.5 tw-text-4 tw-font-bold tw-text-left md:tw-text-center',
+              addClassesIcon: '',
+              addClassesOneText: '',
+              addClassesTwoText: '',
+              addClassesThreeText: '',
+              icon: false,
+              text: val.heading,
+            }) %>
+          </div>
+          <% if(val.text) { %>
+          <div class="o-step-horizontal_text">
+            <% val.text.forEach((val) => { %>
+            <p class="a-text tw-text-3.5">
+              <%- val %>
+            </p>
+            <% }) %>
+          </div>
+          <% } %>
+        </div>
+      </li>
+    <% }) %>
+  </ol>
+</div>

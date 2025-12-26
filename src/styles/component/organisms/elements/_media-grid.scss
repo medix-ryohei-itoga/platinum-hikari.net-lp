@@ -1,0 +1,40 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/******************************************************************************
+* media-grid
+*******************************************************************************/
+
+.o-media-grid {
+  position: relative;
+  display: grid;
+  grid-template-areas: "head" "visual" "content";
+  grid-template-columns: 1fr;
+  gap: VAL(24);
+  min-width: 0;
+  padding: VAL(32) VAL(24);
+  margin: 0 VAL(-12);
+  overflow: hidden;
+  background-color: var(--color-white);
+  border-radius: var(--border-radius-m);
+  box-shadow: 0 VAL(5) VAL(8) 0 rgb(0 0 0 / 10%);
+
+  @include MQ {
+    grid-template: "visual head" auto "visual content" 1fr / 24% 1fr;
+    gap: VAL(16) 4%;
+    padding: VAL(40);
+    margin: 0;
+  }
+
+  &_head {
+    grid-area: head;
+  }
+
+  &_visual {
+    grid-area: visual;
+  }
+
+  &_content {
+    grid-area: content;
+  }
+}

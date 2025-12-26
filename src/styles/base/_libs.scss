@@ -1,0 +1,116 @@
+@use "../global/all" as *;
+@use "sass:meta";
+
+/* =========================================================
+libs: splide
+========================================================= */
+/* stylelint-disable-next-line no-invalid-position-at-import-rule */
+@import "../../../node_modules/@splidejs/splide/src/css/core/index";
+
+.splide {
+  &.is-shadow {
+    .splide {
+      &__track {
+        padding: VAL(20) !important;
+        margin: VAL(-20);
+      }
+    }
+  }
+
+  &.is-visible {
+    .splide {
+      &__track {
+        overflow: visible;
+      }
+    }
+  }
+
+  &__arrow {
+    position: absolute;
+    top: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: VAL(36);
+    height: VAL(36);
+    background-color: var(--color-primary);
+    border-radius: 50%;
+    box-shadow: 0 4px 10px 0 rgb(0 0 0 / 20%);
+    transition:
+      opacity 300ms ease-out,
+      visibility 300ms ease-out;
+    transform: translateY(-50%);
+
+    @include MQ {
+      top: 50%;
+      width: VAL(45);
+      height: VAL(45);
+    }
+
+    svg {
+      width: VAL(10);
+      height: auto;
+      fill: var(--color-slider-arrow);
+    }
+
+    &--next {
+      right: VAL(-20);
+
+      @include MQ {
+        right: VAL(-60);
+      }
+    }
+
+    &--prev {
+      left: VAL(-20);
+
+      @include MQ {
+        left: VAL(-60);
+      }
+
+      svg {
+        transform: rotate(180deg);
+      }
+    }
+
+    &:disabled {
+      visibility: hidden;
+      opacity: 0;
+    }
+  }
+
+  &__pagination {
+    display: flex;
+    gap: VAL(15);
+    align-items: center;
+    justify-content: center;
+    margin-top: VAL(15);
+
+    @include MQ {
+      gap: VAL(15);
+      margin-top: VAL(20);
+    }
+
+    &__page {
+      width: VAL(10);
+      height: VAL(10);
+      cursor: pointer;
+      background-color: rgba($color: #000, $alpha: 30%);
+      border: solid 2px var(--color-white);
+      border-radius: 50%;
+      opacity: 1;
+      transition: all 0.3s ease-in-out;
+
+      @include MQ {
+        width: VAL(10);
+        height: VAL(10);
+      }
+
+      &.is-active {
+        background-color: transparent;
+        border: solid 2px var(--color-primary);
+        opacity: 1;
+      }
+    }
+  }
+}

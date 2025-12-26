@@ -1,0 +1,9 @@
+@use "sass:meta";
+@use "../global" as *;
+
+// pages
+@include meta.load-css("./_hero.scss");
+@include meta.load-css("./_news.scss");
+@include meta.load-css("./_company.scss");
+@include meta.load-css("./_business.scss");
+@include meta.load-css("./_sustainability.scss");

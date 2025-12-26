@@ -1,0 +1,58 @@
+{
+  "article": [
+    {
+      "h2": {
+        "id": "section01",
+        "type": "border",
+        "text": "ダミー見出しh2"
+      }
+    },
+    {
+      "space_s": true
+    },
+    {
+      "text": [
+        "ダミーテキストダミーテキスト"
+      ]
+    },
+    {
+      "space_m": true
+    },
+    {
+      "h3": {
+        "type": "border",
+        "text": "ダミー見出しh3"
+      }
+    },
+    {
+      "space_s": true
+    },
+    {
+      "list": [
+        "ダミーリスト1",
+        "ダミーリスト2",
+        "ダミーリスト3"
+      ]
+    },
+    {
+      "space_l": true
+    },
+    {
+      "h2": {
+        "id": "section02",
+        "type": "border",
+        "text": "ダミー見出しh2"
+      }
+    },
+    {
+      "space_s": true
+    },
+    {
+      "number_list": [
+        "ダミーリスト1",
+        "ダミーリスト2",
+        "ダミーリスト3"
+      ]
+    }
+  ]
+}

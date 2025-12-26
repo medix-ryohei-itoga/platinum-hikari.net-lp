@@ -1,0 +1,19 @@
+@use "../global/all" as *;
+
+.l-main {
+  &:has(.o-hero-detail),
+  &:has(.o-mainvisual),
+  &:has(.p-mainvisual) {
+    .o-breadcrumb_section {
+      position: absolute;
+      top: VAL(56);
+      right: 0;
+      left: 0;
+      z-index: 5;
+
+      @include MQ {
+        top: VAL(80);
+      }
+    }
+  }
+}

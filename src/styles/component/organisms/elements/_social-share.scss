@@ -1,0 +1,70 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+.o-social-share {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: VAL(14);
+  align-items: center;
+
+  @include MQ {
+    flex-direction: row;
+    gap: VAL(24);
+    justify-content: center;
+  }
+
+  dt {
+    font-weight: 700;
+  }
+
+  &_list {
+    display: flex;
+    gap: VAL(12);
+    align-items: center;
+  }
+
+  &_link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: VAL(48);
+    height: VAL(48);
+    background-color: var(--color-white);
+    border-radius: VAL(100);
+    transition: opacity 300ms ease-in-out;
+
+    @include HOVER {
+      opacity: 0.7;
+    }
+
+    .a-image {
+      width: VAL(24);
+
+      img {
+        width: 100%;
+      }
+    }
+  }
+}
+
+.o-copy-ok {
+  position: fixed;
+  top: VAL(100);
+  left: 50%;
+  z-index: 9999;
+  display: block;
+  width: VAL(320);
+  max-width: 100%;
+  padding: VAL(20);
+  text-align: center;
+  background-color: var(--color-white);
+  border-radius: 50px;
+  box-shadow: 0 4px 12px rgba($color: #000, $alpha: 10%);
+  transition: 0.5s;
+  transform: translate(-50%, 0);
+
+  &.is-delete {
+    transform: translate(-50%, -200px);
+  }
+}

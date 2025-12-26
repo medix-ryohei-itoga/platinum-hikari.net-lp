@@ -1,0 +1,29 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/******************************************************************************
+* o-slider-pickup
+*******************************************************************************/
+.o-slide-pickup {
+  &_item {
+    position: relative;
+  }
+
+  &_visual {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: VAL(5);
+
+    img {
+      width: 100%;
+    }
+  }
+
+  .splide {
+    &__arrow {
+      top: 30%;
+    }
+  }
+}

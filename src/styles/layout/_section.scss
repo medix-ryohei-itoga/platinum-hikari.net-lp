@@ -1,0 +1,106 @@
+@use "../global/all" as *;
+
+.l-section {
+  position: relative;
+
+  &.is-bg-gradient-gray {
+    background: var(--color-gradation-02);
+    border-top: solid 1px var(--color-gray-e0);
+
+    &::before {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      display: block;
+      height: 8px;
+      content: "";
+      background-color: var(--color-bg02);
+    }
+  }
+
+  &.is-heel-top {
+    margin-top: VAL(-20);
+    border-radius: VAL(20) VAL(20) 0 0;
+
+    @include MQ {
+      margin-top: VAL(-40);
+      border-radius: VAL(40) VAL(40) 0 0;
+    }
+
+    &.o-common-bottom-cta {
+      margin-top: VAL(100);
+
+      @include MQ {
+        margin-top: VAL(120);
+      }
+    }
+
+    &.is-shadow {
+      box-shadow: 0 VAL(-8) VAL(8) rgb(9 9 10 / 6%);
+    }
+  }
+
+  &.is-round-bg {
+    padding: VAL(80) 0;
+    background-color: var(--color-bg);
+    border-radius: VAL(40);
+  }
+
+  &.is-border-t-1000 {
+    &::before {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      display: block;
+      width: 94%;
+      max-width: VAL(1000);
+      height: 1px;
+      content: "";
+      background-color: var(--color-gray-e5);
+      transform: translateX(-50%);
+
+      @include MQ {
+        width: 100%;
+      }
+    }
+  }
+
+  &.is-border-t-1200 {
+    &::before {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      display: block;
+      width: 94%;
+      max-width: VAL(1200);
+      height: 1px;
+      content: "";
+      background-color: var(--color-gray-e5);
+      transform: translateX(-50%);
+
+      @include MQ {
+        width: 100%;
+      }
+    }
+  }
+
+  &.is-border-t-1400 {
+    &::before {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      display: block;
+      width: 94%;
+      max-width: VAL(1400);
+      height: 1px;
+      content: "";
+      background-color: var(--color-gray-e5);
+      transform: translateX(-50%);
+
+      @include MQ {
+        width: 100%;
+      }
+    }
+  }
+}

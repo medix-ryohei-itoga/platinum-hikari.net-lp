@@ -1,0 +1,32 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/* =========================================================
+o-side-archive
+========================================================= */
+.o-side-archive {
+  position: relative;
+
+  &_list {
+    &-item {
+      padding-left: 1em;
+
+      &:not(:first-of-type) {
+        margin-top: VAL(20);
+
+        @include MQ {
+          margin-top: VAL(5);
+        }
+      }
+    }
+  }
+
+  &_link {
+    font-size: VAL(14);
+    transition: background-color 300ms ease-out;
+
+    @include MQ {
+      display: block;
+    }
+  }
+}

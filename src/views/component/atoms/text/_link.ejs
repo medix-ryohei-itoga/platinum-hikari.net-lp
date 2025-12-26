@@ -1,0 +1,28 @@
+<%# 
+  @param {string} tag? - a | button | other
+  @param {string} addClasses - コンポーネントに付与するクラス。
+  @param {object} link - aタグのオブジェクト。
+  @param {boolean} reverse - 矢印の位置を頭にする。
+  @param {string | boolean} arrow - 矢印相当となるコードをいれる。
+  @param {string } text - ボタン内の文字。
+-%>
+
+<% if(tag == 'a') { %>
+<a href="<%= link.href %>" class="a-text-link<%= typeof addClasses !== 'undefined' ? ' ' + addClasses : '' %><%- reverse ? ' is-reverse' : '' %>"<%- link.target == '_blank' ? ' target="_blank"' : '' %>>
+  <span class="a-text-link_inner">
+    <span class="<%- !underline ? 'anime-text-line-reverse' : 'anime-text-line' %>"><%- text %></span>
+    <% if(arrow) { %>
+    <%- arrow %>
+    <% } %>
+  </span>
+</a>
+<% } else { %>
+<<%= tag %> class="a-text-link<%= typeof addClasses !== 'undefined' ? ' ' + addClasses : '' %><%- reverse ? ' is-reverse' : '' %>"<%- link.target == '_blank' ? ' target="_blank"' : '' %>>
+  <span class="a-text-link_inner">
+    <span class="<%- !underline ? 'anime-text-line-reverse' : 'anime-text-line' %>"><%- text %></span>
+    <% if(arrow) { %>
+    <%- arrow %>
+    <% } %>
+  </span>
+</<%= tag %>>
+<% } %>

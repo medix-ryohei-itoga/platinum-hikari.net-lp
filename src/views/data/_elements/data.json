@@ -1,0 +1,1238 @@
+{
+  "id": "elements",
+  "dir": "articles",
+  "meta":{
+    "title":"エレメントリスト",
+    "description":"説明文",
+    "keywords":"キーワード",
+    "url":"/__elements/",
+    "ogp_image": "",
+    "breadcrumb": [
+      {
+        "text": "HOME",
+        "link": {
+          "href": "/",
+          "target": "_self"
+        }
+      },
+      {
+        "text": "エレメントリスト",
+        "link": {
+          "href": "/__elements/",
+          "target": "_self"
+        }
+      }
+    ]
+  },
+  "mainvisual": {
+    "type": "single",
+    "heading": {
+      "one": "エレメントリスト"
+    },
+    "text": [
+      ""
+    ],
+    "caption": ""
+  },
+  "article": [
+    {
+      "h2": {
+        "id": "section01",
+        "type": "border",
+        "text": "見出しh2ボーダーあり"
+      }
+    },
+    {
+      "space_s": true
+    },
+    {
+      "h2": {
+        "id": "section01",
+        "type": "normal",
+        "text": "見出しh2ボーダーなし"
+      }
+    },
+    {
+      "space_s": true
+    },
+    {
+      "h3": {
+        "id": "section01",
+        "type": "border",
+        "text": "見出しh3ボーダーあり"
+      }
+    },
+    {
+      "space_s": true
+    },
+    {
+      "h3": {
+        "id": "section01",
+        "type": "normal",
+        "text": "見出しh3ボーダーなし"
+      }
+    },
+    {
+      "space_s": true
+    },
+    {
+      "h4": {
+        "id": "section01",
+        "type": "normal",
+        "text": "見出しh4シンプル"
+      }
+    },
+    {
+      "space_s": true
+    },
+    {
+      "h4": {
+        "id": "section01",
+        "type": "bg",
+        "text": "見出しh4背景付き白抜き文字"
+      }
+    },
+    {
+      "space_s": true
+    },
+    {
+      "h4": {
+        "id": "section01",
+        "type": "",
+        "text": "見出しh4色付き"
+      }
+    },
+    {
+      "space_l": true
+    },
+    {
+      "text": [
+        "本文1カラム_ダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキスト"
+      ]
+    },
+    {
+      "space_s": true
+    },
+    {
+      "links": [
+        {
+          "text": "任意テキストリンクリスト同窓",
+          "link": {
+            "href": "#",
+            "target": "_self"
+          }
+        },
+        {
+          "text": "任意テキストリンクリスト別窓",
+          "link": {
+            "href": "/",
+            "target": "_blank"
+          }
+        }
+      ]
+    },
+    {
+      "space_l": true
+    },
+    {
+      "image": {
+        "img": {
+          "src": "case/detail/dummy_fig",
+          "extension": "png",
+          "width": {
+            "pc": 820
+          },
+          "height": {
+            "pc": 546
+          },
+          "alt": "事例ダミー"
+        },
+        "caption": "1カラム画像"
+      }
+    },
+    {
+      "space_s": true
+    },
+    {
+      "image": {
+        "type": "sp-scroll",
+        "img": {
+          "src": "case/detail/dummy_fig",
+          "extension": "png",
+          "width": {
+            "pc": 820
+          },
+          "height": {
+            "pc": 546
+          },
+          "alt": "事例ダミー"
+        },
+        "caption": "SP時スクロールする画像"
+      }
+    },
+    {
+      "space_l": true
+    },
+    {
+      "list": [
+        "ドットリスト_ダミーテキスト",
+        "ドットリスト_ダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキスト",
+        "ドットリスト_ダミーテキスト"
+      ]
+    },
+    {
+      "space_s": true
+    },
+    {
+      "number_list": [
+        "番号付きリスト_ダミーテキスト",
+        "番号付きリスト_ダミーテキスト",
+        "番号付きリスト_ダミーテキスト",
+        "番号付きリスト_ダミーテキスト"
+      ]
+    },
+    {
+      "space_s": true
+    },
+    {
+      "list_col2": [
+        "2カラムリスト_ダミーテキスト",
+        "2カラムリスト_ダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキスト",
+        "2カラムリスト_ダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキスト",
+        "2カラムリスト_ダミーテキスト",
+        "2カラムリスト_ダミーテキスト",
+        "2カラムリスト_ダミーテキスト",
+        "2カラムリスト_ダミーテキスト"
+      ]
+    },
+    {
+      "space_l": true
+    },
+    {
+      "buttons": [
+        {
+          "text": "ダミーボタン_固定",
+          "design": "capsule",
+          "type": "flex",
+          "link": {
+            "href": "#",
+            "target": "_self"
+          }
+        }
+      ]
+    },
+    {
+      "space_s": true
+    },
+    {
+      "buttons_grd": [
+        {
+          "catch": "かんたん1分入力",
+          "text": "グラデーションボタン",
+          "design": "capsule",
+          "type": "cv-gradation01",
+          "link": {
+            "href": "#",
+            "target": "_self"
+          },
+          "arrow": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 14 14\"><path d=\"M1.3,3.33c.32-.39,.9-.45,1.29-.12l.12,.12,4.31,4.91L11.34,3.33c.36-.36,.94-.37,1.3,0,.04,.04,.08,.09,.12,.14,.32,.44,.32,1.04,0,1.49l-5.03,5.72c-.32,.39-.9,.45-1.29,.12-.04-.04-.09-.08-.12-.12L1.28,4.95c-.38-.47-.38-1.15,.02-1.61h0Z\"/><rect width=\"14\" height=\"14\" style=\"fill:none;\"/></svg>"
+        }
+      ]
+    },
+    {
+      "space_s": true
+    },
+    {
+      "buttons_grd": [
+        {
+          "size": "min",
+          "text": "予約する",
+          "design": "capsule",
+          "type": "cv-gradation01",
+          "link": {
+            "href": "#",
+            "target": "_self"
+          },
+          "arrow": ""
+        }
+      ]
+    },
+    {
+      "space_l": true
+    },
+    {
+      "profile": {
+        "heading": "プロフィール要素",
+        "text": [
+          "ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキストが入ります。"
+        ],
+        "list": [
+          {
+            "img": {
+              "src": "case/detail/dummy_customer",
+              "extension": "png",
+              "width": {
+                "pc": 160
+              },
+              "height": {
+                "pc": 160
+              },
+              "alt": "事例ダミー"
+            },
+            "company": "会社名ダミー",
+            "job": "仕事や役職など",
+            "name": "ダミーネーム 様",
+            "text": "説明テキストが入ります説明テキストが入ります説明テキストが入ります説明テキストが入ります説明テキストが入ります説明テキストが入ります説明テキストが入ります説明テキストが入ります説明テキストが入ります説明テキストが入ります説明テキストが入ります説明テキストが入ります"
+          }
+        ]
+      }
+    },
+    {
+      "space_l": true
+    },
+    {
+      "video": {
+        "src": "eqd430wcus.eq.webcdn.stream.ne.jp/www50/eqd430wcus/jmc_pub/jmc_swf/player/",
+        "id": "MjI0OA=="
+      }
+    },
+    {
+      "space_l": true
+    },
+    {
+      "bg_list": [
+        {
+          "title": "導入の背景",
+          "list": [
+            "循環型社会の形成に向けた省資源・省エネルギーへの取り組みの一環として環境負荷低減のシステムを検討していた",
+            "コンベア搬送中に書換処理ができる、現場に合ったSCMラベルを探していた"
+          ]
+        },
+        {
+          "title": "導入の決めて",
+          "list": [
+            "リストエレメントダミーのリストです。",
+            "リストエレメントダミーのリストです。",
+            "リストエレメントダミーのリストです。"
+          ]
+        },
+        {
+          "title": "導入後の効果",
+          "list": [
+            "リストエレメントダミーのリストです。",
+            "リストエレメントダミーのリストです。",
+            "リストエレメントダミーのリストです。"
+          ]
+        }
+      ]
+    },
+    {
+      "space_l": true
+    },
+    {
+      "point_list": [
+        {
+          "num": "01",
+          "heading": {
+            "one": "3カラム装飾連番リスト"
+          },
+          "text": [
+            "本文・リード文_16px_Regular｜3カラムの場合、308px幅の段落テキスト。本文・リード文_"
+          ]
+        },
+        {
+          "num": "02",
+          "heading": {
+            "one": "ポカミス防止"
+          },
+          "text": [
+            "本文・リード文_16px_Regular｜3カラムの場合、308px幅の段落テキスト。本文・リード文_"
+          ]
+        },
+        {
+          "num": "03",
+          "heading": {
+            "one": "教育時間の削減"
+          },
+          "text": [
+            "本文・リード文_16px_Regular｜3カラムの場合、308px幅の段落テキスト。本文・リード文_"
+          ]
+        },
+        {
+          "num": "04",
+          "heading": {
+            "one": "商品探し不要"
+          },
+          "text": [
+            "本文・リード文_16px_Regular｜3カラムの場合、308px幅の段落テキスト。本文・リード文_"
+          ]
+        },
+        {
+          "num": "05",
+          "heading": {
+            "one": "最短距離で該当アイテムへ直行"
+          },
+          "text": [
+            "本文・リード文_16px_Regular｜3カラムの場合、308px幅の段落テキスト。本文・リード文_"
+          ]
+        },
+        {
+          "num": "06",
+          "heading": {
+            "one": "取り付け、取り外しが簡単"
+          },
+          "text": [
+            "本文・リード文_16px_Regular｜3カラムの場合、308px幅の段落テキスト。本文・リード文_"
+          ]
+        }
+      ]
+    },
+    {
+      "space_m": true
+    },
+    {
+      "point_list": [
+        {
+          "num": "01",
+          "heading": {
+            "one": "3カラム装飾連番リスト画像付き"
+          },
+          "text": [
+            "本文・リード文_16px_Regular｜3カラムの場合、308px幅の段落テキスト。本文・リード文_"
+          ],
+          "img": {
+            "src": "products/detail/lineup_fig01",
+            "extension": "png",
+            "width": {
+              "pc": 312
+            },
+            "height": {
+              "pc": 180
+            },
+            "alt": "製品ダミー"
+          }
+        },
+        {
+          "num": "02",
+          "heading": {
+            "one": "ポカミス防止"
+          },
+          "text": [
+            "本文・リード文_16px_Regular｜3カラムの場合、308px幅の段落テキスト。本文・リード文_"
+          ],
+          "img": {
+            "src": "products/detail/lineup_fig01",
+            "extension": "png",
+            "width": {
+              "pc": 312
+            },
+            "height": {
+              "pc": 180
+            },
+            "alt": "製品ダミー"
+          }
+        },
+        {
+          "num": "03",
+          "heading": {
+            "one": "教育時間の削減"
+          },
+          "text": [
+            "本文・リード文_16px_Regular｜3カラムの場合、308px幅の段落テキスト。本文・リード文_"
+          ],
+          "img": {
+            "src": "products/detail/lineup_fig01",
+            "extension": "png",
+            "width": {
+              "pc": 312
+            },
+            "height": {
+              "pc": 180
+            },
+            "alt": "製品ダミー"
+          }
+        }
+      ]
+    },
+    {
+      "space_l": true
+    },
+    {
+      "panel_list": [
+        {
+          "heading": {
+            "one": "パネルリスト"
+          },
+          "text": [
+            "ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキ"
+          ],
+          "img": {
+            "src": "products/detail/panel_fig01",
+            "extension": "png",
+            "width": {
+              "pc": 110
+            },
+            "height": {
+              "pc": 110
+            },
+            "alt": "製品ダミー"
+          },
+          "link": {
+            "href": "#",
+            "target": "_self"
+          }
+        },
+        {
+          "heading": {
+            "one": "パネルリスト"
+          },
+          "text": [
+            "ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキ"
+          ],
+          "img": {
+            "src": "products/detail/panel_fig02",
+            "extension": "png",
+            "width": {
+              "pc": 110
+            },
+            "height": {
+              "pc": 110
+            },
+            "alt": "製品ダミー"
+          },
+          "link": {
+            "href": "#",
+            "target": "_self"
+          }
+        },
+        {
+          "heading": {
+            "one": "パネルリスト"
+          },
+          "text": [
+            "ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキ"
+          ],
+          "img": {
+            "src": "products/detail/panel_fig03",
+            "extension": "png",
+            "width": {
+              "pc": 110
+            },
+            "height": {
+              "pc": 110
+            },
+            "alt": "製品ダミー"
+          },
+          "link": {
+            "href": "#",
+            "target": "_self"
+          }
+        }
+      ]
+    },
+    {
+      "space_l": true
+    },
+    {
+      "lineup": [
+        {
+          "img": {
+            "src": "products/detail/lineup_fig01",
+            "extension": "png",
+            "width": {
+              "pc": 232
+            },
+            "height": {
+              "pc": 180
+            },
+            "alt": "ラインナップ"
+          },
+          "text": "ラインナップ",
+          "number": "サブテキスト",
+          "link": {
+            "href": "/products/digital-picking/#",
+            "target": "_self"
+          }
+        },
+        {
+          "img": {
+            "src": "products/detail/lineup_fig02",
+            "extension": "png",
+            "width": {
+              "pc": 232
+            },
+            "height": {
+              "pc": 180
+            },
+            "alt": "ラインナップ"
+          },
+          "text": "ラインナップ",
+          "number": "サブテキスト",
+          "link": {
+            "href": "/products/digital-picking/#",
+            "target": "_self"
+          }
+        },
+        {
+          "img": {
+            "src": "products/detail/lineup_fig03",
+            "extension": "png",
+            "width": {
+              "pc": 232
+            },
+            "height": {
+              "pc": 180
+            },
+            "alt": "ラインナップ"
+          },
+          "text": "ラインナップ",
+          "number": "サブテキスト",
+          "link": {
+            "href": "/products/digital-picking/#",
+            "target": "_self"
+          }
+        },
+        {
+          "img": {
+            "src": "products/detail/lineup_fig04",
+            "extension": "png",
+            "width": {
+              "pc": 232
+            },
+            "height": {
+              "pc": 180
+            },
+            "alt": "ラインナップ"
+          },
+          "text": "ラインナップ",
+          "number": "サブテキスト",
+          "link": {
+            "href": "/products/digital-picking/#",
+            "target": "_self"
+          }
+        },
+        {
+          "img": {
+            "src": "products/detail/lineup_fig01",
+            "extension": "png",
+            "width": {
+              "pc": 232
+            },
+            "height": {
+              "pc": 180
+            },
+            "alt": "ラインナップ"
+          },
+          "text": "ラインナップ",
+          "number": "サブテキスト",
+          "link": {
+            "href": "/products/digital-picking/#",
+            "target": "_self"
+          }
+        },
+        {
+          "img": {
+            "src": "products/detail/lineup_fig02",
+            "extension": "png",
+            "width": {
+              "pc": 232
+            },
+            "height": {
+              "pc": 180
+            },
+            "alt": "ラインナップ"
+          },
+          "text": "ラインナップ",
+          "number": "サブテキスト",
+          "link": {
+            "href": "/products/digital-picking/#",
+            "target": "_self"
+          }
+        },
+        {
+          "img": {
+            "src": "products/detail/lineup_fig03",
+            "extension": "png",
+            "width": {
+              "pc": 232
+            },
+            "height": {
+              "pc": 180
+            },
+            "alt": "ラインナップ"
+          },
+          "text": "ラインナップ",
+          "number": "サブテキスト",
+          "link": {
+            "href": "/products/digital-picking/#",
+            "target": "_self"
+          }
+        },
+        {
+          "img": {
+            "src": "products/detail/lineup_fig04",
+            "extension": "png",
+            "width": {
+              "pc": 232
+            },
+            "height": {
+              "pc": 180
+            },
+            "alt": "ラインナップ"
+          },
+          "text": "ラインナップ",
+          "number": "サブテキスト",
+          "link": {
+            "href": "/products/digital-picking/#",
+            "target": "_self"
+          }
+        },
+        {
+          "img": {
+            "src": "products/detail/lineup_fig01",
+            "extension": "png",
+            "width": {
+              "pc": 232
+            },
+            "height": {
+              "pc": 180
+            },
+            "alt": "ラインナップ"
+          },
+          "text": "ラインナップ",
+          "number": "サブテキスト",
+          "link": {
+            "href": "/products/digital-picking/#",
+            "target": "_self"
+          }
+        },
+        {
+          "img": {
+            "src": "products/detail/lineup_fig02",
+            "extension": "png",
+            "width": {
+              "pc": 232
+            },
+            "height": {
+              "pc": 180
+            },
+            "alt": "ラインナップ"
+          },
+          "text": "ラインナップ",
+          "number": "サブテキスト",
+          "link": {
+            "href": "/products/digital-picking/#",
+            "target": "_self"
+          }
+        },
+        {
+          "img": {
+            "src": "products/detail/lineup_fig03",
+            "extension": "png",
+            "width": {
+              "pc": 232
+            },
+            "height": {
+              "pc": 180
+            },
+            "alt": "ラインナップ"
+          },
+          "text": "ラインナップ",
+          "number": "サブテキスト",
+          "link": {
+            "href": "/products/digital-picking/#",
+            "target": "_self"
+          }
+        },
+        {
+          "img": {
+            "src": "products/detail/lineup_fig04",
+            "extension": "png",
+            "width": {
+              "pc": 232
+            },
+            "height": {
+              "pc": 180
+            },
+            "alt": "ラインナップ"
+          },
+          "text": "ラインナップ",
+          "number": "サブテキスト",
+          "link": {
+            "href": "/products/digital-picking/#",
+            "target": "_self"
+          }
+        },
+        {
+          "img": {
+            "src": "products/detail/lineup_fig01",
+            "extension": "png",
+            "width": {
+              "pc": 232
+            },
+            "height": {
+              "pc": 180
+            },
+            "alt": "ラインナップ"
+          },
+          "text": "ラインナップ",
+          "number": "サブテキスト",
+          "link": {
+            "href": "/products/digital-picking/#",
+            "target": "_self"
+          }
+        },
+        {
+          "img": {
+            "src": "products/detail/lineup_fig02",
+            "extension": "png",
+            "width": {
+              "pc": 232
+            },
+            "height": {
+              "pc": 180
+            },
+            "alt": "ラインナップ"
+          },
+          "text": "ラインナップ",
+          "number": "サブテキスト",
+          "link": {
+            "href": "/products/digital-picking/#",
+            "target": "_self"
+          }
+        },
+        {
+          "img": {
+            "src": "products/detail/lineup_fig03",
+            "extension": "png",
+            "width": {
+              "pc": 232
+            },
+            "height": {
+              "pc": 180
+            },
+            "alt": "ラインナップ"
+          },
+          "text": "ラインナップ",
+          "number": "サブテキスト",
+          "link": {
+            "href": "/products/digital-picking/#",
+            "target": "_self"
+          }
+        },
+        {
+          "img": {
+            "src": "products/detail/lineup_fig04",
+            "extension": "png",
+            "width": {
+              "pc": 232
+            },
+            "height": {
+              "pc": 180
+            },
+            "alt": "ラインナップ"
+          },
+          "text": "ラインナップ",
+          "number": "サブテキスト",
+          "link": {
+            "href": "/products/digital-picking/#",
+            "target": "_self"
+          }
+        }
+      ]
+    },
+    {
+      "space_l": true
+    },
+    {
+      "media_colum": {
+        "ratio": "quarter",
+        "reverse": true,
+        "img": {
+          "src": "products/category/about_fig02",
+          "extension": "png",
+          "width": {
+            "pc": 347
+          },
+          "height": {
+            "pc": 260
+          },
+          "alt": "製品ダミー"
+        },
+        "text": [
+          "画像＋テキスト2カラム反転_ダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキスト"
+        ]
+      }
+    },
+    {
+      "space_m": true
+    },
+    {
+      "media_colum": {
+        "ratio": "one-third",
+        "reverse": false,
+        "img": {
+          "src": "products/category/system_fig01",
+          "extension": "png",
+          "width": {
+            "pc": 347
+          },
+          "height": {
+            "pc": 260
+          },
+          "alt": "製品ダミー"
+        },
+        "text": [
+          "画像＋テキスト2カラム_ダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキスト"
+        ]
+      }
+    },
+    {
+      "space_l": true
+    },
+    {
+      "col2_card": [
+        {
+          "img": {
+            "src": "products/category/pattern_fig01",
+            "extension": "png",
+            "width": {
+              "pc": 480
+            },
+            "height": {
+              "pc": 276
+            },
+            "alt": "製品ダミー"
+          },
+          "heading": {
+            "one": "2カラムカード"
+          },
+          "text": [
+            "ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキストが入ります。"
+          ]
+        },
+        {
+          "img": {
+            "src": "products/category/pattern_fig02",
+            "extension": "png",
+            "width": {
+              "pc": 480
+            },
+            "height": {
+              "pc": 276
+            },
+            "alt": "製品ダミー"
+          },
+          "heading": {
+            "one": "2カラムカード"
+          },
+          "text": [
+            "ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキストが入ります。"
+          ]
+        }
+      ]
+    },
+    {
+      "space_l": true
+    },
+    {
+      "col4_card": [
+        {
+          "img": {
+            "src": "products/category/scene_fig01",
+            "extension": "png",
+            "width": {
+              "pc": 232
+            },
+            "height": {
+              "pc": 180
+            },
+            "alt": "製品ダミー"
+          },
+          "heading": {
+            "one": "4カラムカード"
+          },
+          "text": [
+            "ダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキスト"
+          ]
+        },
+        {
+          "img": {
+            "src": "products/category/scene_fig02",
+            "extension": "png",
+            "width": {
+              "pc": 232
+            },
+            "height": {
+              "pc": 180
+            },
+            "alt": "製品ダミー"
+          },
+          "heading": {
+            "one": "4カラムカード"
+          },
+          "text": [
+            "ダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキスト"
+          ]
+        },
+        {
+          "img": {
+            "src": "products/category/scene_fig03",
+            "extension": "png",
+            "width": {
+              "pc": 232
+            },
+            "height": {
+              "pc": 180
+            },
+            "alt": "製品ダミー"
+          },
+          "heading": {
+            "one": "4カラムカード"
+          },
+          "text": [
+            "ダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキスト"
+          ]
+        },
+        {
+          "img": {
+            "src": "products/category/scene_fig04",
+            "extension": "png",
+            "width": {
+              "pc": 232
+            },
+            "height": {
+              "pc": 180
+            },
+            "alt": "製品ダミー"
+          },
+          "heading": {
+            "one": "4カラムカード"
+          },
+          "text": [
+            "ダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキスト"
+          ]
+        }
+      ]
+    },
+    {
+      "space_l": true
+    },
+    {
+      "bg_check_list": [
+        "背景付きチェックボックスリスト",
+        "背景付きチェックボックスリスト",
+        "背景付きチェックボックスリスト",
+        "背景付きチェックボックスリスト"
+      ]
+    },
+    {
+      "space_l": true
+    },
+    {
+      "bg_col2": [
+        {
+          "h4": {
+            "text": "背景付き2カラム"
+          },
+          "list": [
+            "ダミーテキストダミーテキスト",
+            "ダミーテキストダミーテキスト",
+            "ダミーテキストダミーテキスト"
+          ]
+        },
+        {
+          "h4": {
+            "text": "背景付き2カラム"
+          },
+          "list": [
+            "ダミーテキストダミーテキスト",
+            "ダミーテキストダミーテキスト",
+            "ダミーテキストダミーテキストダミーテキストダミーテキスト"
+          ]
+        }
+      ]
+    },
+    {
+      "space_l": true
+    },
+    {
+      "point_col_media": [
+        {
+          "num": "01",
+          "heading": {
+            "one": "装飾連番2カラム画像＋テキスト"
+          },
+          "text": [
+            "本文・リード文_16px_Regular｜本文・リード文_ダミーテキスト本文・リード文_16px_Regular｜本文・リード文_ダミーテキスト"
+          ],
+          "caption": [
+            "※ダミーキャプションダミーキャプションダミーキャプションダミーキャプションダミーキャプションダミーキャプション"
+          ],
+          "img": {
+            "src": "products/detail/feature_fig01",
+            "extension": "png",
+            "width": {
+              "pc": 312
+            },
+            "height": {
+              "pc": 180
+            },
+            "alt": "製品ダミー"
+          }
+        },
+        {
+          "num": "02",
+          "heading": {
+            "one": "装飾連番2カラム画像＋テキスト"
+          },
+          "text": [
+            "本文・リード文_16px_Regular｜本文・リード文_ダミーテキスト本文・リード文_16px_Regular｜本文・リード文_ダミーテキスト"
+          ],
+          "caption": [
+            "※ダミーキャプションダミーキャプションダミーキャプションダミーキャプションダミーキャプションダミーキャプション"
+          ],
+          "img": {
+            "src": "products/detail/feature_fig01",
+            "extension": "png",
+            "width": {
+              "pc": 312
+            },
+            "height": {
+              "pc": 180
+            },
+            "alt": "製品ダミー"
+          }
+        }
+      ]
+    },
+    {
+      "space_l": true
+    },
+    {
+      "difference": {
+        "head": [
+          "",
+          "リストピッキング",
+          "デジタルピッキング"
+        ],
+        "body": [
+          {
+            "th": "伝票読み",
+            "td": [
+              "必要",
+              "不要"
+            ]
+          },
+          {
+            "th": "商品探し",
+            "td": [
+              "必要",
+              "不要"
+            ]
+          },
+          {
+            "th": "ピッキング",
+            "td": [
+              "必要",
+              "必要"
+            ]
+          },
+          {
+            "th": "再度の伝票読み",
+            "td": [
+              "必要",
+              "不要"
+            ]
+          },
+          {
+            "th": "伝票の消しこみチェック",
+            "td": [
+              "必要",
+              "不要"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "space_l": true
+    },
+    {
+      "orange_table": {
+        "head": [
+          "",
+          "紙ラベル",
+          "スマートタグ・スマートカード"
+        ],
+        "body": [
+          {
+            "th": "コスト",
+            "td": [
+              "使い捨てが基本、長期的にはコスト増",
+              "再利用可能で長期的にコスト削減に貢献"
+            ]
+          },
+          {
+            "th": "耐久性",
+            "td": [
+              "水や摩擦に弱く、損傷しやすい",
+              "堅牢で耐環境性が高く、長期間使用可能"
+            ]
+          },
+          {
+            "th": "情報更新",
+            "td": [
+              "更新のたびに書き換えや貼り替えが必要",
+              "簡単に更新可能"
+            ]
+          },
+          {
+            "th": "情報容量",
+            "td": [
+              "情報を多く載せると見づらくなる",
+              "16KBのユーザーメモリーを保有"
+            ]
+          },
+          {
+            "th": "環境影響",
+            "td": [
+              "多量の使用で環境負荷が大きい",
+              "再利用性が高く、環境負荷を軽減"
+            ]
+          },
+          {
+            "th": "運用",
+            "td": [
+              "貼り剥がし作業が必要",
+              "リーダーライタ等による書換で、搬送系マテハン機器との連動も可能"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "space_l": true
+    },
+    {
+      "small_video": {
+        "heading": {
+          "one": "見出し+動画＋テキスト820幅"
+        },
+        "video": {
+          "src": "eqd430wcus.eq.webcdn.stream.ne.jp/www50/eqd430wcus/jmc_pub/jmc_swf/player/",
+          "item": ""
+        },
+        "text": [
+          "ダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキスト"
+        ]
+      }
+    },
+    {
+      "space_l": true
+    },
+    {
+      "block_arrow": true
+    }
+  ]
+}

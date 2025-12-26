@@ -1,0 +1,54 @@
+{
+  "id": "contact",
+  "dir": "other",
+  "meta":{
+    "title":"お問い合わせフォーム",
+    "description":"説明文",
+    "keywords":"キーワード",
+    "url":"/contact/",
+    "ogp_image": "",
+    "breadcrumb": [
+      {
+        "text": "HOME",
+        "link": {
+          "href": "/",
+          "target": "_self"
+        }
+      },
+      {
+        "text": "お問い合わせフォーム",
+        "link": {
+          "href": "/contact/",
+          "target": "_self"
+        }
+      }
+    ]
+  },
+  "mainvisual": {
+    "type": "single",
+    "heading": {
+      "one": "お問い合わせフォーム"
+    },
+    "text": [
+      ""
+    ],
+    "caption": ""
+  },
+  "heading": {
+    "one": "お問い合わせいただき誠にありがとうございます。"
+  },
+  "text": [
+    "お問い合わせのご返信に関しては、土日祝日以外でのご対応となります。<br>何卒ご了承の程宜しくお願い申し上げます。<br>今しばらくお待ちくださいませ。"
+  ],
+  "buttons": [
+    {
+      "text": "プリモグローバルホールディングス TOP",
+      "link": {
+        "href": "/",
+        "target": "_self"
+      },
+      "design": "capsule",
+      "type": "solid" 
+    }
+  ]
+}

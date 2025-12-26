@@ -1,0 +1,60 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+.o-common-tel {
+  display: flex;
+  flex-direction: column;
+  gap: VAL(10);
+  align-items: center;
+  width: 100%;
+
+  @include MQ {
+    flex-direction: row;
+    gap: VAL(24);
+    justify-content: center;
+    width: auto;
+  }
+
+  &_heading {
+    font-weight: 700;
+  }
+
+  &_button {
+    display: flex;
+    align-items: center;
+    color: var(--color-primary);
+
+    @include MQ("sp") {
+      gap: VAL(10);
+      justify-content: center;
+      width: 100%;
+      height: VAL(56);
+      font-size: VAL(24);
+      color: var(--color-primary);
+      background-color: var(--color-white);
+      border: solid 2px var(--color-primary);
+      border-radius: VAL(60);
+      box-shadow: 0 2px 2px 0 rgb(0 109 108 / 40%);
+
+      svg {
+        width: VAL(22);
+        height: VAL(22);
+        fill: var(--color-primary);
+      }
+    }
+
+    @include MQ {
+      gap: VAL(5);
+      align-items: center;
+      font-size: VAL(24);
+      letter-spacing: 0.02em;
+      pointer-events: none;
+
+      svg {
+        width: VAL(18);
+        height: VAL(18);
+        fill: var(--color-primary);
+      }
+    }
+  }
+}

@@ -1,0 +1,211 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/******************************************************************************
+* mainvisual
+*******************************************************************************/
+
+.o-mainvisual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: auto;
+  padding: VAL(125) VAL(24) VAL(250);
+  margin-top: VAL(-60);
+
+  @include MQ {
+    padding: VAL(142) VAL(36) VAL(98);
+    margin-top: VAL(-80);
+  }
+
+  &.is-logo {
+    .o-mainvisual_bg-visual {
+      .a-image {
+        position: absolute;
+        right: VAL(-50);
+        bottom: VAL(-10);
+        width: VAL(400);
+
+        @include MQ {
+          top: 0;
+          right: VAL(-400);
+          width: VAL(795);
+        }
+      }
+    }
+  }
+
+  &.is-single {
+    padding: VAL(125) VAL(24) VAL(70);
+
+    @include MQ {
+      padding: VAL(142) VAL(36) VAL(98);
+    }
+  }
+
+  &.is-mask {
+    @include MQ("sp") {
+      padding: VAL(300) 0 0;
+
+      .o-mainvisual_content {
+        padding: VAL(40) VAL(24) VAL(20);
+        background-color: var(--color-white);
+        border-radius: VAL(20) VAL(20) 0 0;
+
+        &-inner {
+          padding-bottom: VAL(60);
+          border-bottom: solid VAL(1) var(--color-gray-e5);
+        }
+      }
+
+      &::before {
+        position: absolute;
+        top: 0;
+        right: 0;
+        left: 0;
+        display: block;
+        height: VAL(130);
+        content: "";
+        background: linear-gradient(0deg, rgb(255 255 255 / 0%) 0%, rgb(255 255 255 / 90%) 100%);
+      }
+    }
+
+    .o-mainvisual_bg-visual {
+      .a-image {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 100%;
+
+        @include MQ("sp") {
+          height: VAL(330);
+
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+          }
+        }
+
+        @include MQ {
+          top: 0;
+          right: VAL(-400);
+          width: VAL(795);
+
+          img {
+            clip-path: url("#mv-mask");
+          }
+        }
+      }
+    }
+  }
+
+  &.is-simple {
+    @include MQ {
+      background: url("/assets/img/common/mv_simple_logo.png") no-repeat top center;
+    }
+
+    .o-mainvisual {
+      &_bg {
+        @include MQ {
+          display: none;
+        }
+      }
+    }
+  }
+
+  &_bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    isolation: isolate;
+
+    &-inner {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+
+      .a-image {
+        &.is-fit {
+          @include MQ {
+            img {
+              object-position: top;
+            }
+          }
+
+          @include MQ("sp") {
+            img {
+              object-position: bottom;
+            }
+          }
+        }
+      }
+    }
+
+    &-visual {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      isolation: isolate;
+
+      &-inner {
+        position: relative;
+        width: 100%;
+        max-width: VAL(1200);
+      }
+    }
+  }
+
+  &_content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: VAL(1200);
+  }
+
+  &_button {
+    display: flex;
+    flex-direction: column;
+    gap: VAL(12);
+
+    @include MQ {
+      flex-direction: row;
+      gap: VAL(8);
+    }
+
+    &-item {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: VAL(8);
+
+      &-shoulder {
+        display: flex;
+        gap: VAL(6);
+        align-items: center;
+        justify-content: center;
+      }
+
+      &_inner {
+        width: 100%;
+        min-height: VAL(60);
+
+        @include MQ {
+          min-width: VAL(240);
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,63 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+.o-common-middle-cta {
+  position: relative;
+  overflow: hidden;
+  border-radius: VAL(16);
+  box-shadow: 0 4px 8px rgb(0 0 0 / 16%);
+  transition:
+    box-shadow 300ms ease-out,
+    transform 300ms ease-out;
+
+  @include MQ {
+    height: VAL(188);
+  }
+
+  @include HOVER {
+    box-shadow: 0 0 0 rgb(0 0 0 / 6%);
+    transform: translateY(VAL(4));
+
+    .o-common-middle-cta_button {
+      button.a-button {
+        background-position: -100% 0;
+      }
+    }
+  }
+
+  &_inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: VAL(20);
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: VAL(46) VAL(32) VAL(60);
+
+    @include MQ {
+      flex-direction: row;
+      gap: VAL(32);
+      padding: VAL(32) VAL(48);
+    }
+  }
+
+  &_button {
+    width: 100%;
+    height: VAL(60);
+
+    @include MQ {
+      width: VAL(212);
+    }
+  }
+
+  &_bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+  }
+}

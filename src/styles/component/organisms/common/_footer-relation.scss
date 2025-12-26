@@ -1,0 +1,48 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+.o-footer-relation {
+  position: relative;
+
+  &_list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: VAL(12);
+
+    @include MQ {
+      grid-template-columns: repeat(auto-fit, minmax(VAL(200), 1fr));
+      gap: VAL(5);
+    }
+
+    li {
+      min-width: 0;
+    }
+  }
+
+  &_link {
+    display: flex;
+    gap: VAL(18);
+    align-items: center;
+    padding: VAL(6) VAL(18) VAL(6) VAL(6);
+    background-color: var(--color-white);
+    border-radius: var(--border-radius-s);
+
+    .a-image {
+      flex-shrink: 0;
+      width: VAL(100);
+      height: VAL(68);
+      border-radius: VAL(4);
+
+      @include MQ {
+        width: VAL(86);
+      }
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+    }
+  }
+}

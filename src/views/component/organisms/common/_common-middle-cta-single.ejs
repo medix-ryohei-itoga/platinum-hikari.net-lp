@@ -1,0 +1,60 @@
+<%# 
+  @param {object} contentData - common.jsonのデータ
+-%>
+
+<section class="l-section o-common-middle-cta<%= typeof addClasses !== 'undefined' ? ' ' + addClasses : '' %>">
+  <div class="l-wrap">
+    <div class="l-content is-w-1000">
+      <div class="l-inner is-pd-x-triple">
+        <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+          level: 2,
+          addClasses: 'tw-text-center',
+          addClassesIcon: '',
+          addClassesOneText: 'tw-text-4 md:tw-text-5 tw-font-bold tw-text-white',
+          addClassesTwoText: '',
+          addClassesThreeText: '',
+          icon: false,
+          text: contentData.common_middle_cta_single.heading,
+        }) %>
+      </div>
+
+      <div class="l-inner tw-mt-7 is-pd-x-double">
+        <ul class="o-common-middle-cta_list">
+          <li>
+            <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
+              tag: 'a',
+              addClasses: `is-design-${contentData.common_cta.buttons[0].design} is-type-${contentData.common_cta.buttons[0].type} tw-font-bold`,
+              addClassesInner: '',
+              href: contentData.common_cta.buttons[0].link.href,
+              arrow: false,
+              text: contentData.common_cta.buttons[0].text,
+              shoulder: contentData.common_cta.buttons[0].shoulder,
+              icon: false,
+              target: contentData.common_cta.buttons[0].link.target,
+            }) %>
+          </li>
+        </ul>
+      </div>
+
+      <div class="l-inner tw-mt-4 md:tw-mt-6 is-pd-x-double">
+        <div class="tw-flex tw-justify-center tw-flex-wrap tw-gap-4 md:tw-gap-7">
+          <div class="o-common-middle-cta_tel">
+            <h3 class="o-common-middle-cta_tel-heading">
+              <%- contentData.common_cta.tel.heading %>
+            </h3>
+            <a href="<%- contentData.common_cta.tel.link.href %>" class="o-common-middle-cta_tel-button">
+              <svg xmlns="http://www.w3.org/2000/svg" width="13px" height="12px" viewBox="0 0 13 12">
+                <path d="M12.105,10.209 C12.101,10.214 12.97,10.219 12.92,10.224 L11.635,10.680 C11.218,11.97 10.865,11.450 10.843,11.472 C10.493,11.822 9.981,11.999 9.321,11.999 C7.603,11.999 5.273,10.780 3.386,8.893 C1.991,7.498 0.973,5.909 0.520,4.418 C0.121,3.104 0.225,2.17 0.807,1.436 L1.412,0.831 L2.63,0.181 C2.65,0.177 2.68,0.176 2.70,0.173 C2.186,0.60 2.338,0.0 2.500,0.0 C2.663,0.0 2.816,0.61 2.932,0.174 C2.934,0.177 2.935,0.178 2.937,0.181 L4.338,1.580 C4.578,1.822 4.578,2.213 4.338,2.454 C4.337,2.454 4.337,2.455 4.336,2.455 L4.336,2.455 L3.77,3.714 C2.792,4.0 2.792,4.462 3.77,4.748 L7.530,9.200 C7.667,9.337 7.853,9.414 8.47,9.414 C8.241,9.414 8.427,9.337 8.564,9.200 L9.815,7.948 C9.819,7.944 9.824,7.940 9.828,7.936 C9.944,7.821 10.98,7.759 10.261,7.759 C10.426,7.759 10.580,7.822 10.697,7.940 L12.94,9.335 L12.97,9.339 C12.98,9.340 12.100,9.342 12.101,9.344 C12.339,9.582 12.340,9.969 12.105,10.209 Z"></path>
+              </svg>
+              <span class="is-en"><%- contentData.common_cta.tel.text %></span>
+            </a>
+            <p class="tw-text-[--color-white] tw-text-3.5 md:tw-pt-0.5">
+              <%- contentData.common_cta.tel.caption %>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- /section -->

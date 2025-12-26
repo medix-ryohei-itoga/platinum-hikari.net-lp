@@ -1,0 +1,59 @@
+<div class="o-media-column<%= typeof addClasses !== 'undefined' ? ' ' + addClasses : '' %>">
+  <div class="o-media-column_visual">
+    <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+      addClasses: addClassesImg,
+      addClassesImg: '',
+      pictureType: mediaType,
+      src: imgPath + img.src,
+      extension: img.extension,
+      width: {
+        pc: img.width.pc,
+      },
+      height: {
+        pc: img.height.pc,
+      },
+      alt: img.alt,
+      lazy: true,
+      async: true 
+    }) %>
+  </div>
+  <div class="o-media-column_content">
+    <div class="o-media-column_content-inner">
+      <% if(heading) { %>
+      <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+        level: 3,
+        addClasses: addClassesHeading.wrap,
+        addClassesIcon: addClassesHeading.icon,
+        addClassesOneText: addClassesHeading.one,
+        addClassesTwoText: addClassesHeading.two,
+        addClassesThreeText: addClassesHeading.three,
+        icon: false,
+        text: heading,
+      }) %>
+      <% } %>
+      <div class="o-media-column_content-text">
+        <% text.forEach((val) => { %>
+        <p class="a-text<%- addClassesText ? ' ' + addClassesText : '' %>">
+          <%- val %>
+        </p>
+        <% }) %>
+      </div>
+      <% if(buttons) { %>
+      <div class="o-media-column_content-button tw-mt-4">
+        <% buttons.forEach((val) => { %>
+        <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
+          tag: 'a',
+          addClasses: `is-border is-content-fit is-design-${val.design} is-type-${val.type} tw-font-bold`,
+          addClassesInner: '',
+          href: val.link.href,
+          arrow:'\<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">\<path d="M11.24,7.36L6.03,2.15c-.34-.34-.93-.34-1.27,0-.17,.17-.26,.4-.26,.64s.09,.47,.26,.64l4.57,4.57-4.57,4.57c-.17,.17-.26,.4-.26,.64s.09,.47,.26,.64c.17,.17,.4,.26,.64,.26s.47-.09,.64-.26l5.21-5.21c.35-.35,.35-.92,0-1.27Z"/>\<rect width="16" height="16" style="fill:none;"/>\</svg>',
+          text: val.text,
+          icon:false,
+          target: val.link.target,
+        }) %>
+        <% }) %>
+      </div>
+      <% } %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,122 @@
+<%# 
+  @param {string} addClasses - コンポーネントのルートに付与するクラス。
+%>
+
+<section class="l-section p-solution<%= typeof addClasses !== 'undefined' ? ' ' + addClasses : '' %>">
+  <div class="l-wrap">
+    <div class="l-content is-w-1200">
+      <div class="l-inner is-pd-x-triple">
+        <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+          level: 2,
+          addClasses: 'o-heading-unique',
+          addClassesIcon: '',
+          addClassesOneText: 'is-en o-heading-unique_en',
+          addClassesTwoText: 'o-heading-unique_jp',
+          addClassesThreeText: '',
+          icon: false,
+          text: contentData.heading,
+        }) %>
+        <% if(contentData.text) { %>
+        <div class="tw-grid tw-grid-cols-1 tw-gap-4 md:tw-gap-5 tw-mt-9">
+          <% contentData.text.forEach((val) => { %>
+          <p class="tw-text-left md:tw-text-center tw-text-[--color-white]">
+            <%- val %>
+          </p>
+          <% }) %>
+        </div>
+        <% } %>
+      </div>
+
+      <div class="l-inner tw-mt-10 md:tw-mt-14 is-pd-x-double">
+        <div class="p-solution-problem">
+          <ul class="p-solution-problem_list">
+            <% contentData.list.forEach((val) => { %>
+            <li>
+              <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+                level: 3,
+                addClasses: 'tw-text-[--color-white] tw-text-center tw-leading-tight',
+                addClassesIcon: '',
+                addClassesOneText: 'tw-text-5',
+                addClassesTwoText: '',
+                addClassesThreeText: '',
+                icon: false,
+                text: val.heading,
+              }) %>
+              <% if(val.text) { %>
+              <div class="tw-grid tw-grid-cols-1 tw-gap-4 md:tw-gap-5">
+                <% val.text.forEach((item) => { %>
+                <p class="tw-text-left tw-text-4 md:tw-text-5 tw-text-[--color-white]">
+                  <%- item %>
+                </p>
+                <% }) %>
+              </div>
+              <% } %>
+              <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+                tag: 'div',
+                addClasses: '',
+                addClassesImg: '',
+                pictureType: 'no-picture',
+                src: imgPath + val.img.src,
+                extension: val.img.extension,
+                width: {
+                  pc: val.img.width.pc,
+                },
+                height: {
+                  pc: val.img.height.pc,
+                },
+                alt: val.img.alt,
+                lazy: false,
+                async: false 
+              }) %>
+            </li>
+            <% }) %>
+          </ul>
+        </div>
+      </div>
+
+      <div class="l-inner tw-mt-1 md:tw-mt-2.5 is-pd-x-double">
+        <div class="p-solution-content">
+          <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+            level: 3,
+            addClasses: 'tw-text-center tw-leading-tight',
+            addClassesIcon: '',
+            addClassesOneText: 'tw-text-6 md:tw-text-9 tw-font-bold tw-leading-snug',
+            addClassesTwoText: '',
+            addClassesThreeText: '',
+            icon: false,
+            text: contentData.content.heading,
+          }) %>
+          <% if(contentData.content.text) { %>
+          <div class="tw-grid tw-grid-cols-1 tw-gap-4 md:tw-gap-5 tw-mt-8 tw-max-w-250 tw-mx-auto">
+            <% contentData.content.text.forEach((val) => { %>
+            <p class="tw-font-bold">
+              <%- val %>
+            </p>
+            <% }) %>
+          </div>
+          <% } %>
+          <div class="tw-mt-10 tw-flex tw-justify-center">
+            <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+              tag: 'div',
+              addClasses: '',
+              addClassesImg: '',
+              pictureType: 'media',
+              src: imgPath + contentData.content.img.src,
+              extension: contentData.content.img.extension,
+              width: {
+                pc: contentData.content.img.width.pc,
+              },
+              height: {
+                pc: contentData.content.img.height.pc,
+              },
+              alt: contentData.content.img.alt,
+              lazy: true,
+              async: false 
+            }) %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- /section -->

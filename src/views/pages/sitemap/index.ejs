@@ -1,0 +1,260 @@
+<%_
+  const __dirname = process.cwd(); 
+  const pageData = JSON.parse(include(`${__dirname}/src/views/data/sitemap/data.json`));
+  const commonData = JSON.parse(include(`${__dirname}/src/views/data/common.json`));
+  const pageName = pageData.id;
+  const imgPath = commonData.imgPath;
+-%>
+<?php
+$data = array(
+  "id" =>"<%= pageName %>",
+  "title" => "<%= pageData.meta.title %>",
+  "description" => "<%= pageData.meta.description %>",
+  "keywords" => "<%= pageData.meta.keywords %>",
+  "url" => "<%= pageData.meta.url %>",
+  "ogp_image" => "<%= pageData.meta.ogp_image %>",
+  "styles" => array("/assets/css/<%= pageData.dir %>/index.css"),
+  "breadcrumb" => array(
+    <% pageData.meta.breadcrumb.forEach((val) => { %>
+    array("url" => "<%= val.link.href %>", "name" => "<%= val.text %>"),
+    <% }) %>
+  ),
+);
+?>
+<% function content(__append) { %>
+  <main class="l-main">
+    <?php include( $_SERVER['DOCUMENT_ROOT'] . '/assets/inc/common/breadcrumb.php'); ?>
+
+    <section class="l-section">
+      <div class="l-wrap">
+
+        <div class="l-content is-w-full">
+          <div class="l-inner">
+            <%- include(`${__dirname}/src/views/component/organisms/elements/_mainvisual`, param = {
+              imgPath: imgPath,
+              __dirname: __dirname,
+              contentData: pageData.mainvisual,
+              addClasses: "",
+              addClassesHeading: "",
+              addClassesText: "",
+            }) %>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- /section -->
+
+    <section class="l-section tw-bg-[--color-bg02] tw-pt-10 tw-pb-20 is-heel-top">
+      <div class="l-wrap">
+        <div class="l-content is-w-1000 is-pd-x-double">
+          <% pageData.list.forEach((val, index) => { %>
+          <div class="l-inner<%- index !== 0 ? ' tw-mt-10 md:tw-mt-15' : '' %>">
+            <div class="tw-grid tw-grid-cols-1 tw-gap-6 md:tw-gap-10">
+            <% if(val.heading) { %>
+              <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+                level: 2,
+                addClasses: '',
+                addClassesIcon: '',
+                addClassesOneText: 'tw-text-5 tw-font-bold tw-leading-relaxed tw-tracking-normal',
+                addClassesTwoText: '',
+                addClassesThreeText: '',
+                icon: false,
+                text: val.heading,
+              }) %> 
+            <% } %>
+            <% if(val.type == 'unique') { %>
+            <ul class="tw-grid tw-grid-cols-1 md:tw-grid-cols-[1fr_33%] tw-gap-8 md:tw-gap-10">
+              <% val.list.forEach((val, index) => { %>
+              <li class="tw-flex tw-flex-col tw-gap-4 md:tw-gap-8">
+                <div>
+                <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
+                  tag: 'a',
+                  addClasses: `is-design-none is-type-text tw-text-4.5`,
+                  addClassesInner: '',
+                  addClassesText: 'anime-text-line-reverse tw-font-bold',
+                  text: val.text,
+                  icon: false,
+                  href: val.link.href,
+                  target: val.link.target,
+                  arrow: ""
+                }) %>
+                </div>
+                <% if(val.child) { %>
+                <% if(index == 0) { %>
+                <ul class="tw-grid tw-grid-cols-1 md:tw-grid-cols-2 tw-gap-6 md:tw-gap-10">
+                <% } else { %>
+                <ul class="tw-grid tw-grid-cols-1 tw-gap-3 md:tw-gap-4">
+                <% } %>
+                  <% val.child.forEach((val) => { %>
+                  <li class="tw-flex tw-flex-col tw-gap-3 md:tw-gap-4">
+                    <div>
+                    <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
+                      tag: 'a',
+                      addClasses: `is-design-none is-type-text`,
+                      addClassesInner: '',
+                      addClassesText: 'anime-text-line-reverse',
+                      text: val.text,
+                      icon: false,
+                      href: val.link.href,
+                      target: val.link.target,
+                      arrow: ""
+                    }) %>
+                    </div>
+                    <% if(val.children) { %>
+                    <ul class="tw-grid tw-grid-cols-1 tw-gap-2">
+                      <% val.children.forEach((val) => { %>
+                      <li>
+                        <div class="tw-flex tw-items-start tw-gap-1 tw-leading-[1.4]">
+                        <span>-</span>
+                        <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
+                          tag: 'a',
+                          addClasses: `is-design-none is-type-text`,
+                          addClassesInner: '',
+                          addClassesText: 'anime-text-line-reverse',
+                          text: val.text,
+                          icon: false,
+                          href: val.link.href,
+                          target: val.link.target,
+                          arrow: ""
+                        }) %>
+                        </div>
+                      </li>
+                      <% }) %>
+                    </ul>
+                    <% } %>
+                  </li>
+                  <% }) %>
+                </ul>
+                <% } %>
+                <% if(val.children) { %>
+                <ul class="tw-grid tw-grid-cols-1 tw-gap-2">
+                  <% val.children.forEach((val) => { %>
+                  <li>
+                    <div class="tw-flex tw-items-start tw-gap-1 tw-leading-[1.4]">
+                    <span>-</span>
+                    <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
+                      tag: 'a',
+                      addClasses: `is-design-none is-type-text`,
+                      addClassesInner: '',
+                      addClassesText: 'anime-text-line-reverse',
+                      text: val.text,
+                      icon: false,
+                      href: val.link.href,
+                      target: val.link.target,
+                      arrow: ""
+                    }) %>
+                    </div>
+                  </li>
+                  <% }) %>
+                </ul>
+                <% } %>
+              </li>
+              <% }) %>
+            </ul>
+            <% } else { %>
+            <ul class="tw-grid tw-grid-cols-1 md:tw-grid-cols-3 tw-gap-8 md:tw-gap-10">
+              <% val.list.forEach((val, index) => { %>
+              <li class="tw-flex tw-flex-col tw-gap-4 md:tw-gap-6">
+                <div>
+                <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
+                  tag: 'a',
+                  addClasses: `is-design-none is-type-text tw-text-4.5`,
+                  addClassesInner: '',
+                  addClassesText: 'anime-text-line-reverse tw-font-bold',
+                  text: val.text,
+                  icon: false,
+                  href: val.link.href,
+                  target: val.link.target,
+                  arrow: ""
+                }) %>
+                </div>
+                <% if(val.child) { %>
+                <ul class="tw-grid tw-grid-cols-1 tw-gap-3 md:tw-gap-4">
+                  <% val.child.forEach((val) => { %>
+                  <li class="tw-flex tw-flex-col tw-gap-3 md:tw-gap-4">
+                    <div>
+                    <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
+                      tag: 'a',
+                      addClasses: `is-design-none is-type-text`,
+                      addClassesInner: '',
+                      addClassesText: 'anime-text-line-reverse',
+                      text: val.text,
+                      icon: false,
+                      href: val.link.href,
+                      target: val.link.target,
+                      arrow: ""
+                    }) %>
+                    </div>
+                    <% if(val.children) { %>
+                    <ul class="tw-grid tw-grid-cols-1 tw-gap-2">
+                      <% val.children.forEach((val) => { %>
+                      <li>
+                        <div class="tw-flex tw-items-start tw-gap-1 tw-leading-[1.4]">
+                        <span>-</span>
+                        <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
+                          tag: 'a',
+                          addClasses: `is-design-none is-type-text`,
+                          addClassesInner: '',
+                          addClassesText: 'anime-text-line-reverse',
+                          text: val.text,
+                          icon: false,
+                          href: val.link.href,
+                          target: val.link.target,
+                          arrow: ""
+                        }) %>
+                        </div>
+                      </li>
+                      <% }) %>
+                    </ul>
+                    <% } %>
+                  </li>
+                  <% }) %>
+                </ul>
+                <% } %>
+                <% if(val.children) { %>
+                <ul class="tw-grid tw-grid-cols-1 tw-gap-2">
+                  <% val.children.forEach((val) => { %>
+                  <li class="tw-flex tw-flex-col tw-gap-3 md:tw-gap-4">
+                    <div class="tw-flex tw-items-start tw-gap-1 tw-leading-[1.4]">
+                    <span>-</span>
+                    <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
+                      tag: 'a',
+                      addClasses: `is-design-none is-type-text`,
+                      addClassesInner: '',
+                      addClassesText: 'anime-text-line-reverse',
+                      text: val.text,
+                      icon: false,
+                      href: val.link.href,
+                      target: val.link.target,
+                      arrow: ""
+                    }) %>
+                    </div>
+                  </li>
+                  <% }) %>
+                </ul>
+                <% } %>
+              </li>
+              <% }) %>
+            </ul>
+            <% } %>
+            </div>
+          </div>
+          <% }) %>
+        </div>
+      </div>
+    </section>
+    <!-- /section -->
+
+    <?php include( $_SERVER['DOCUMENT_ROOT'] . '/assets/inc/common/footer-relation.php'); ?>
+  </main>
+
+<% } %>
+<%- include(`${__dirname}/src/views/settings/_default`, {
+  content,
+  template_type: commonData.template_type,
+  commonData: commonData,
+  pageData: pageData,
+  pageName: pageName,
+  __dirname: __dirname,
+  imgPath: imgPath
+}) %>

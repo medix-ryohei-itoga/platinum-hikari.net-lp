@@ -1,0 +1,4 @@
+@forward "./text-wrap"; 
+@forward "./note-wrap" with(// ifを使うときの例として
+  $NOTE_BOOL: false
+);

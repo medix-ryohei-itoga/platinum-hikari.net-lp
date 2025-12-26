@@ -1,0 +1,102 @@
+<%_
+  const __dirname = process.cwd(); 
+  const pageData = JSON.parse(include(`${__dirname}/src/views/data/contact/thanks/data.json`));
+  const commonData = JSON.parse(include(`${__dirname}/src/views/data/common.json`));
+  const pageName = pageData.id;
+  const imgPath = commonData.imgPath;
+-%>
+<?php
+$data = array(
+  "id" =>"<%= pageName %>",
+  "title" => "<%= pageData.meta.title %>",
+  "description" => "<%= pageData.meta.description %>",
+  "keywords" => "<%= pageData.meta.keywords %>",
+  "url" => "<%= pageData.meta.url %>",
+  "ogp_image" => "<%= pageData.meta.ogp_image %>",
+  "styles" => array("/assets/css/<%= pageData.dir %>/index.css"),
+  "breadcrumb" => array(
+    <% pageData.meta.breadcrumb.forEach((val) => { %>
+    array("url" => "<%= val.link.href %>", "name" => "<%= val.text %>"),
+    <% }) %>
+  ),
+);
+?>
+<% function content(__append) { %>
+  <main class="l-main">
+    <?php include( $_SERVER['DOCUMENT_ROOT'] . '/assets/inc/common/breadcrumb.php'); ?>
+
+    <section class="l-section">
+      <div class="l-wrap">
+
+        <div class="l-content is-w-full">
+          <div class="l-inner">
+            <%- include(`${__dirname}/src/views/component/organisms/elements/_mainvisual`, param = {
+              imgPath: imgPath,
+              __dirname: __dirname,
+              contentData: pageData.mainvisual,
+              addClasses: "",
+              addClassesHeading: "",
+              addClassesText: "",
+            }) %>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- /section -->
+
+    <section class="l-section tw-bg-[--color-bg02] tw-pt-25 tw-pb-30 is-heel-top">
+      <div class="l-wrap">
+        <div class="l-content is-w-820 is-pd-x-double">
+          <div class="l-inner">
+            <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+              level: 2,
+              addClasses: 'tw-text-center',
+              addClassesIcon: '',
+              addClassesOneText: 'tw-text-5 md:tw-text-6 tw-font-bold tw-leading-relaxed tw-tracking-normal',
+              addClassesTwoText: '',
+              addClassesThreeText: '',
+              icon: false,
+              text: pageData.heading,
+            }) %>
+            <div class="tw-grid tw-grid-cols-1 tw-gap-4 md:tw-gap-5 tw-mt-5">
+              <% pageData.text.forEach((val) => { %>
+              <p class="tw-text-4 tw-leading-loose tw-text-left md:tw-text-center">
+                <%- val %>
+              </p>
+              <% }) %>
+            </div>
+          </div>
+
+          <div class="l-inner tw-mt-10 md:tw-mt-10">
+            <div class="tw-flex tw-justify-center tw-gap-3">
+              <% pageData.buttons.forEach((val) => { %>
+              <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
+                tag: 'a',
+                addClasses: `is-content-fit is-design-${val.design} is-type-${val.type} is-shadow tw-font-bold`,
+                addClassesInner: '',
+                href: val.link.href,
+                arrow: '',
+                text: val.text,
+                icon: false,
+                target: val.link.target,
+              }) %>
+              <% }) %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- /section -->
+
+  </main>
+
+<% } %>
+<%- include(`${__dirname}/src/views/settings/_default`, {
+  content,
+  template_type: commonData.template_type,
+  commonData: commonData,
+  pageData: pageData,
+  pageName: pageName,
+  __dirname: __dirname,
+  imgPath: imgPath
+}) %>

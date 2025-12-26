@@ -1,0 +1,38 @@
+{
+  "parser": {
+    "\\.njk$": "@markuplint/nunjucks-parser"
+  },
+  "rules": {
+    "attr-value-quotes": "double",
+    "character-reference": false,
+    "case-sensitive-tag-name": "lower",
+    "class-naming": false,
+    "case-sensitive-attr-name": "lower",
+    "attr-duplication": true,
+    "deprecated-attr": true,
+    "disallowed-element": true,
+    "doctype": "always",
+    "deprecated-element": true,
+    "ineffective-attr": false,
+    "id-duplication": true,
+    "invalid-attr": true,
+    "label-has-control": false,
+    "landmark-roles": false,
+    "no-default-value": false,
+    "no-boolean-attr-value": false,
+    "no-empty-palpable-content": false,
+    "permitted-contents": true,
+    "no-hard-code-id": false,
+    "no-refer-to-non-existent-id": true,
+    "no-use-event-handler-attr": false,
+    "require-accessible-name": true,
+    "required-attr": true,
+    "placeholder-label-option": true,
+    "require-datetime": true,
+    "required-h1": true,
+    "use-list": false,
+    "end-tag": false,
+    "required-element": true,
+    "wai-aria": true
+  }
+}

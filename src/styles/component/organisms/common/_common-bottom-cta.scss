@@ -1,0 +1,132 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+.o-common-bottom-cta {
+  padding: VAL(60) 0;
+  background: url("/assets/img/common/bottom_cta_bg_sp.webp") no-repeat center center / cover;
+
+  @include MQ {
+    padding: VAL(60) 0 VAL(80);
+    background: url("/assets/img/common/bottom_cta_bg.webp") no-repeat center center / cover;
+  }
+
+  &_list {
+    display: flex;
+    flex-direction: column;
+    gap: VAL(14);
+
+    @include MQ {
+      flex-direction: row;
+      gap: VAL(14);
+      justify-content: center;
+    }
+
+    li {
+      width: 100%;
+      height: VAL(80);
+
+      @include MQ {
+        width: VAL(360);
+        height: VAL(80);
+      }
+
+      .a-button {
+        font-size: VAL(20);
+
+        @include MQ {
+          font-size: VAL(20);
+        }
+
+        small {
+          font-size: VAL(16);
+
+          @include MQ {
+            font-size: VAL(18);
+
+            svg {
+              width: VAL(18);
+              height: VAL(18);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  &_tel {
+    display: flex;
+    flex-direction: column;
+    gap: VAL(10);
+    align-items: center;
+    width: 100%;
+    color: var(--color-white);
+
+    @include MQ {
+      flex-direction: row;
+      gap: VAL(24);
+      justify-content: center;
+      width: auto;
+    }
+
+    &-heading {
+      font-weight: 700;
+    }
+
+    &-button {
+      display: flex;
+      align-items: center;
+      color: var(--color-white);
+
+      @include MQ("sp") {
+        gap: VAL(10);
+        justify-content: center;
+        width: 100%;
+        height: VAL(56);
+        font-size: VAL(24);
+        color: var(--color-primary);
+        background-color: var(--color-white);
+        border: solid 2px var(--color-primary);
+        border-radius: VAL(60);
+        box-shadow: 0 2px 2px 0 rgb(0 109 108 / 40%);
+
+        svg {
+          width: VAL(22);
+          height: VAL(22);
+          fill: var(--color-primary);
+        }
+      }
+
+      @include MQ {
+        gap: VAL(5);
+        align-items: center;
+        font-size: VAL(24);
+        letter-spacing: 0.02em;
+        pointer-events: none;
+
+        svg {
+          width: VAL(18);
+          height: VAL(18);
+          fill: var(--color-white);
+        }
+      }
+    }
+  }
+
+  &_contact {
+    display: flex;
+    align-items: center;
+
+    &-button {
+      &.a-button.is-design-none {
+        height: auto;
+        color: var(--color-white);
+
+        .a-button_inner {
+          svg {
+            fill: var(--color-white);
+          }
+        }
+      }
+    }
+  }
+}

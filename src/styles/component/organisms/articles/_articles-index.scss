@@ -1,0 +1,256 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/* =========================================================
+o-articles-index
+========================================================= */
+.o-articles-index {
+  position: relative;
+
+  &.is-type-list {
+    &.is-search-result {
+      .o-articles-index_content-headline {
+        margin-top: 0;
+
+        @include MQ {
+          margin-top: 0;
+        }
+      }
+    }
+
+    .o-articles-index_list {
+      width: 100%;
+
+      &-item {
+        border-top: solid 1px var(--color-gray-e5);
+
+        &:last-of-type {
+          border-bottom: solid 1px var(--color-gray-e5);
+        }
+      }
+    }
+
+    .o-articles-index_link {
+      display: flex;
+      flex-direction: column;
+      gap: VAL(20);
+      padding: VAL(30) 0;
+      transition: background-color 500ms ease-out;
+
+      @include MQ {
+        flex-direction: row;
+        gap: 0;
+        padding: VAL(30) VAL(20);
+      }
+
+      .o-articles-index_visual {
+        width: 100%;
+
+        @include MQ {
+          width: VAL(250);
+        }
+
+        &-inner {
+          position: relative;
+          z-index: 1;
+          width: 100%;
+          padding-top: 56.4%;
+          overflow: hidden;
+          isolation: isolate;
+          border-radius: VAL(5);
+        }
+      }
+
+      .o-articles-index_content {
+        flex: 1;
+
+        @include MQ {
+          .a-articles-category {
+            &.is-capsule {
+              a,
+              span {
+                font-size: VAL(12);
+              }
+            }
+          }
+
+          .a-articles-date {
+            font-size: VAL(12);
+          }
+        }
+
+        &:not(:first-child) {
+          padding-left: 0;
+
+          @include MQ {
+            padding-left: VAL(30);
+          }
+        }
+      }
+
+      @include HOVER {
+        background-color: var(--color-bg);
+      }
+    }
+  }
+
+  &.is-type-card {
+    &.is-half {
+      .o-articles-index_list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: VAL(20) VAL(15);
+
+        @include MQ {
+          display: block;
+
+          &-item {
+            border-top: solid 1px var(--color-gray-e5);
+          }
+        }
+      }
+
+      .o-articles-index_link {
+        @include MQ {
+          display: flex;
+          padding: VAL(30) VAL(20);
+          transition: background-color 500ms ease-out;
+        }
+      }
+
+      .o-articles-index_visual {
+        width: VAL(220);
+
+        @include MQ {
+          width: 100%;
+        }
+
+        &-inner {
+          position: relative;
+          z-index: 1;
+          width: 100%;
+          padding-top: 56.4%;
+          overflow: hidden;
+          isolation: isolate;
+          border-radius: VAL(4);
+        }
+      }
+
+      .o-articles-index_content {
+        margin-top: VAL(20);
+
+        @include MQ {
+          flex: 1;
+          padding-left: VAL(20);
+          margin-top: 0;
+
+          .a-articles-category {
+            &.is-capsule {
+              a,
+              span {
+                font-size: VAL(20);
+              }
+            }
+          }
+
+          .a-articles-date {
+            font-size: VAL(20);
+          }
+        }
+      }
+    }
+  }
+}
+
+.o-articles-index_content-head {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  margin-top: -2px;
+  line-height: 1;
+
+  @include MQ {
+    flex-flow: row wrap;
+  }
+
+  & > div {
+    width: fit-content;
+
+    @include MQ {
+      width: auto;
+    }
+
+    &:not(:first-of-type) {
+      position: relative;
+      padding-left: 1em;
+      margin-left: 1em;
+
+      &::before {
+        position: absolute;
+        left: 0;
+        display: block;
+        width: 1px;
+        height: 1em;
+        content: "";
+        background-color: var(--color-gray-e5);
+      }
+    }
+  }
+
+  &-category {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: VAL(5);
+
+    @include MQ {
+      margin-top: 0;
+    }
+
+    & > div {
+      margin-top: VAL(2);
+      margin-bottom: VAL(2);
+
+      &:not(:last-of-type) {
+        position: relative;
+        margin-right: VAL(4);
+      }
+    }
+  }
+}
+
+.o-articles-index_content-headline {
+  margin-top: VAL(10);
+
+  @include MQ {
+    margin-top: VAL(15);
+  }
+
+  .a-heading {
+    display: -webkit-box;
+    overflow: hidden;
+    line-height: 1.5;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+  }
+
+  .a-text {
+    display: -webkit-box;
+    margin-top: VAL(7);
+    overflow: hidden;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+
+    @include MQ {
+      margin-top: VAL(10);
+    }
+  }
+}
+
+.o-articles-index_content-tag {
+  margin-top: VAL(20);
+
+  @include MQ {
+    margin-top: VAL(20);
+  }
+}

@@ -1,0 +1,36 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/* =========================================================
+a-articles-date
+========================================================= */
+.a-articles-date {
+  position: relative;
+  display: flex;
+  align-items: center;
+  font-size: VAL(12);
+  color: var(--color-gray-99);
+
+  @include MQ {
+    font-size: VAL(14);
+  }
+
+  &.is-detail {
+    line-height: 1;
+    color: var(--color-black);
+
+    .a-articles-date_release {
+      margin-left: VAL(5);
+    }
+
+    .a-articles-date_update {
+      padding-left: VAL(10);
+      margin-left: VAL(10);
+      border-left: solid 1px var(--color-gray-99);
+    }
+  }
+
+  svg {
+    fill: var(--color-primary);
+  }
+}

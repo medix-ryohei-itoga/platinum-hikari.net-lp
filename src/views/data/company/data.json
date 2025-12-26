@@ -1,0 +1,96 @@
+{
+  "id": "company_about",
+  "dir": "other",
+  "meta":{
+    "title":"会社概要",
+    "description":"説明文",
+    "keywords":"キーワード",
+    "url":"/company/about/",
+    "ogp_image": "",
+    "breadcrumb": [
+      {
+        "text": "HOME",
+        "link": {
+          "href": "/",
+          "target": "_self"
+        }
+      },
+      {
+        "text": "企業情報",
+        "link": {
+          "href": "/company/",
+          "target": "_self"
+        }
+      }
+    ]
+  },
+  "mainvisual": {
+    "type": "single",
+    "heading": {
+      "one": "会社概要"
+    },
+    "text": "",
+    "caption": "",
+    "buttons": ""
+  },
+  "outline": {
+    "table": [
+      {
+        "th": "会社名",
+        "td": "<p class=\"a-text\">プリモグローバルホールディングス株式会社</p>"
+      },
+      {
+        "th": "英文名",
+        "td": "<p class=\"a-text\">Primo Global Holdings Co., Ltd.</p>"
+      },
+      {
+        "th": "事業内容",
+        "td": "<p class=\"a-text\">ブライダルジュエリーの企画・販売</p>"
+      },
+      {
+        "th": "設立",
+        "td": "<p class=\"a-text\">1999年4月15日</p>"
+      },
+      {
+        "th": "所在地",
+        "td": "<p class=\"a-text\"><strong>本社</strong><br>〒104-0061 東京都中央区銀座5-12-5 白鶴ビル4F<br><a href=\"https://maps.app.goo.gl/iZogK8AXYVQqDEfv8\" class=\"a-text-link\" target=\"_blank\"><span class=\"anime-text-line-reverse\">Googlemap</span></a></p>"
+      },
+      {
+        "th": "運営店舗",
+        "td": "<p class=\"a-text\">132店舗（国内：87店舗、海外：45店舗）</p><p class=\"a-text tw-text-3\">※2024年9月末時点</p>"
+      },
+      {
+        "th": "資本金",
+        "td": "<p class=\"a-text\">1億円</p>"
+      },
+      {
+        "th": "代表者",
+        "td": "<p class=\"a-text\">代表取締役社長　澤野 直樹</p>"
+      },
+      {
+        "th": "従業員数",
+        "td": "<p class=\"a-text\">連1,090名（日本：699名　海外：391名）</p><p class=\"a-text tw-text-3\">※2024年8月末時点</p>"
+      },
+      {
+        "th": "連結売上収益",
+        "td": "<p class=\"a-text\">24,900百万円（2024年8月期）</p>"
+      },
+      {
+        "th": "グループ会社",
+        "td": "<p class=\"a-text\"><a href=\"#\" class=\"a-text-link\" target=\"_blank\"><span class=\"anime-text-line-reverse\">プリモ・ジャパン株式会社</span></a></p><p class=\"a-text\"><a href=\"#\" class=\"a-text-link\" target=\"_blank\"><span class=\"anime-text-line-reverse\">璞琳梦（上海）珠宝商业有限公司（Primo Diamond Shanghai Trading Co.,LTD.）</span></a></p><p class=\"a-text\"><a href=\"##\" class=\"a-text-link\" target=\"_blank\"><span class=\"anime-text-line-reverse\">璞琳夢鑽石股份有限公司（Primo Diamond Taiwan Inc.）</span></a></p><p class=\"a-text\"><a href=\"#\" class=\"a-text-link\" target=\"_blank\"><span class=\"anime-text-line-reverse\">璞琳夢鑽石香港有限公司（Primo Diamond Hong Kong Ltd.）</span></a></p><p class=\"a-text\"><a href=\"#\" class=\"a-text-link\" target=\"_blank\"><span class=\"anime-text-line-reverse\">Primo Diamond Singapore Pte. Ltd.</span></a></p>"
+      }
+    ]
+  },
+  "access": {
+    "heading": {
+      "one": "アクセス"
+    },
+    "map": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3241.3028750014687!2d139.76381357636754!3d35.66954363061507!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188bdd77d7e441%3A0x37dac5a5ba18d97!2z44OX44Oq44Oi44O744K444Oj44OR44Oz5qCq5byP5Lya56S-!5e0!3m2!1sja!2sjp!4v1742618211231!5m2!1sja!2sjp\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+    "table": [
+      {
+        "th": "最寄駅",
+        "td": "<p class=\"a-text\">東京メトロ日比谷線「東銀座」駅A1番出口より徒歩1分<br>都営地下鉄浅草線「東銀座」駅A1番出口より徒歩1分<br>東京メトロ銀座線「銀座」駅A4番出口より徒歩5分</p>"
+      }
+    ]
+  }
+}

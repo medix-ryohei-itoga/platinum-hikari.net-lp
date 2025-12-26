@@ -1,0 +1,41 @@
+<%# 
+  @param {string} tag - a | button | other
+  @param {string} addClasses - コンポーネントに付与するクラス。
+  @param {string} addClassesInner - a-button_inner に付与するクラス。
+  @param {string} href - aタグのときいれる href の値
+  @param {string | boolean} arrow - 矢印相当となるコードをいれる。
+  @param {string } text - ボタン内の文字。
+  @param {string | boolean} text - アイコンのコードをいれる。
+-%>
+<%
+  typeof pictureType !== 'undefined'? pictureType = pictureType: pictureType = 'media';
+  typeof shoulder !== 'undefined'? shoulder = shoulder: shoulder = '';
+-%>
+
+<%_ if(tag === 'a') {%>
+<a href="<%= href %>" class="a-button<%= typeof addClasses !== 'undefined' ? ' ' + addClasses : '' %>"<% if(target) { %><%- target == "_blank" ? " target=\"_blank\"" : "" %><%}%>>
+  <%_ if(icon){%><%- icon %><%}%>
+  <span class="a-button_inner<%= typeof addClassesInner !== 'undefined' ? ' ' + addClassesInner : '' %>">
+    <%_ if(shoulder){%>
+      <small><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12"><rect width="12" height="12" style="fill:none;"/><path d="M8.39,10.82c-.33,0-.66-.17-.85-.47l-.53-.85c-.29-.47-.15-1.08,.32-1.38,.47-.29,1.08-.15,1.38,.32l.53,.85c.29,.47,.15,1.08-.32,1.38-.16,.1-.35,.15-.53,.15Zm-2.12-3.39c-.33,0-.66-.17-.85-.47l-.53-.85c-.29-.47-.15-1.09,.32-1.38,.47-.29,1.09-.15,1.38,.32l.53,.85c.29,.47,.15,1.09-.32,1.38-.16,.1-.35,.15-.53,.15Zm-2.12-3.39c-.33,0-.66-.17-.85-.47l-.53-.85c-.29-.47-.15-1.09,.32-1.38s1.09-.15,1.38,.32l.53,.85c.29,.47,.15,1.09-.32,1.38-.16,.1-.35,.15-.53,.15Z"/></svg><%- shoulder %><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12"><rect width="12" height="12" style="fill:none;"/><path d="M8.39,10.82c-.33,0-.66-.17-.85-.47l-.53-.85c-.29-.47-.15-1.08,.32-1.38,.47-.29,1.08-.15,1.38,.32l.53,.85c.29,.47,.15,1.08-.32,1.38-.16,.1-.35,.15-.53,.15Zm-2.12-3.39c-.33,0-.66-.17-.85-.47l-.53-.85c-.29-.47-.15-1.09,.32-1.38,.47-.29,1.09-.15,1.38,.32l.53,.85c.29,.47,.15,1.09-.32,1.38-.16,.1-.35,.15-.53,.15Zm-2.12-3.39c-.33,0-.66-.17-.85-.47l-.53-.85c-.29-.47-.15-1.09,.32-1.38s1.09-.15,1.38,.32l.53,.85c.29,.47,.15,1.09-.32,1.38-.16,.1-.35,.15-.53,.15Z"/></svg></small>
+    <%}%>
+    <span class="a-button_text<%= typeof addClassesText !== 'undefined' ? ' ' + addClassesText : '' %>"><%- text %></span><%_ if(arrow){%><%- arrow %><%}%>
+  </span>
+</a>
+<%}%>
+<%_ if(tag === 'button') {%>
+  <button type="button" class="a-button<%= typeof addClasses !== 'undefined' ? ' ' + addClasses : '' %>">
+    <%_ if(icon){%><%- icon %><%}%>
+    <span class="a-button_inner<%= typeof addClassesInner !== 'undefined' ? ' ' + addClassesInner : '' %>">
+      <span class="a-button_text<%= typeof addClassesText !== 'undefined' ? ' ' + addClassesText : '' %>"><%- text %></span><%_ if(arrow){%><%- arrow %><%}%>
+    </span>
+  </button>
+<%}%>
+<%_ if(tag !== 'button' && tag !== 'a') {%>
+  <<%= tag %> class="a-button<%= typeof addClasses !== 'undefined' ? ' ' + addClasses : '' %>">
+    <%_ if(icon){%><%- icon %><%}%>
+    <span class="a-button_inner<%= typeof addClassesInner !== 'undefined' ? ' ' + addClassesInner : '' %>">
+      <span class="a-button_text<%= typeof addClassesText !== 'undefined' ? ' ' + addClassesText : '' %>"></span><%- text %></span><%_ if(arrow){%><%- arrow %><%}%>
+    </span>
+  </<%= tag %>>
+<%}%>

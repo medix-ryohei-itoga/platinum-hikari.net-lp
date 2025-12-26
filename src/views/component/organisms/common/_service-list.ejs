@@ -1,0 +1,39 @@
+<div class="l-section tw-mt-20">
+  <div class="l-wrap">
+
+    <div class="l-content is-w-1200 is-pd-x-double">
+      <div class="l-inner">
+        <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+          level: 2,
+          addClasses: 'tw-text-center',
+          addClassesIcon: '',
+          addClassesOneText: 'tw-text-5 tw-font-bold',
+          addClassesTwoText: '',
+          addClassesThreeText: '',
+          icon: false,
+          text: contentData.service.heading,
+        }) %>
+      </div>
+
+      <div class="l-inner tw-mt-8">
+        <ul class="o-relation-buttons is-col3">
+          <% contentData.service.list.forEach((val) => { %>
+          <li>
+            <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
+              tag: 'a',
+              addClasses: `is-content-fit is-design-square is-type-border02 tw-font-bold`,
+              addClassesInner: '',
+              href: val.link.href,
+              arrow:'\<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14">\<rect width="14" height="14" style="fill:none;"/>\<path d="M11.8,6.44L7.29,1.23c-.13-.15-.3-.23-.48-.23s-.36,.08-.48,.23l-.41,.47c-.13,.15-.2,.35-.2,.56s.07,.42,.2,.57l2.63,3.04H2.68c-.38,0-.68,.34-.68,.78v.67c0,.44,.3,.81,.68,.81h5.9l-2.66,3.06c-.13,.15-.2,.34-.2,.55s.07,.41,.2,.56l.41,.47c.13,.15,.3,.23,.48,.23s.36-.08,.48-.23l4.51-5.21c.13-.15,.2-.35,.2-.56,0-.21-.07-.41-.2-.56"/>\</svg>',
+              text: val.text,
+              icon: false,
+              target: val.link.target,
+            }) %>
+          </li>
+          <% }) %>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,78 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+.o-anchor {
+  position: relative;
+
+  @include MQ("sp") {
+    padding: 0 VAL(12);
+  }
+
+  &_list {
+    @include MQ {
+      display: flex !important;
+      flex-wrap: wrap;
+      gap: VAL(20) VAL(40);
+      justify-content: center;
+    }
+
+    li {
+      .a-button.is-design-none {
+        @include HOVER {
+          color: var(--color-primary);
+        }
+
+        .a-button_inner {
+          display: flex;
+          gap: VAL(4);
+          align-items: center;
+
+          @include MQ {
+            gap: VAL(8);
+          }
+
+          svg {
+            width: VAL(12);
+            height: VAL(12);
+            fill: var(--color-primary);
+          }
+        }
+      }
+    }
+  }
+
+  &.splide {
+    .splide {
+      &__arrow {
+        width: VAL(18);
+        height: VAL(18);
+        background-color: transparent;
+        box-shadow: none;
+
+        svg {
+          width: VAL(16);
+          height: VAL(16);
+          fill: var(--color-black);
+        }
+
+        &[disabled] {
+          opacity: 0;
+        }
+
+        &--next {
+          right: VAL(-16);
+        }
+
+        &--prev {
+          left: VAL(-16);
+        }
+      }
+    }
+  }
+}
+
+.o-anchor-button {
+  .a-button {
+    line-height: 1.2;
+  }
+}

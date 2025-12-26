@@ -1,0 +1,520 @@
+{
+  "id": "index",
+  "dir": "top",
+  "meta":{
+    "title":"TOP",
+    "description":"説明文",
+    "keywords":"キーワード",
+    "url": "/",
+    "ogp_image": "",
+    "breadcrumb": [
+      {
+        "text": "HOME",
+        "link": {
+          "href": "/",
+          "target": "_self"
+        }
+      }
+    ]
+  },
+  "hero": {
+    "main": {
+      "list": [
+        {
+          "img": {
+            "src": "top/hero_fig01",
+            "extension": "png",
+            "width": {
+              "pc": 1072
+            },
+            "height": {
+              "pc": 680
+            },
+            "alt": "イメージ"
+          }
+        }
+      ],
+      "heading": {
+        "one": "ダミーサービスを通じて、<br>お客様の「ご要望」を「かたち」にする。",
+        "two": "ダミーコーポレーション<br class=\"sp-only\">ホールディングス"
+      },
+      "buttons": [
+        {
+          "text": "事業紹介",
+          "design": "capsule",
+          "type": "solid02",
+          "link": {
+            "href": "/business/",
+            "target": "_self"
+          }
+        }
+      ]
+    },
+    "sub": [
+      {
+        "img": {
+          "src": "top/hero_banner01",
+          "extension": "png",
+          "width": {
+            "pc": 398
+          },
+          "height": {
+            "pc": 335
+          },
+          "alt": "イメージ"
+        },
+        "heading": {
+          "one": "サステナビリティについて"
+        },
+        "buttons": [
+          {
+            "text": "サステナビリティ",
+            "design": "capsule",
+            "type": "solid02",
+            "link": {
+              "href": "/sustainability/",
+              "target": "_self"
+            }
+          }
+        ]
+      },
+      {
+        "img": {
+          "src": "top/hero_banner02",
+          "extension": "png",
+          "width": {
+            "pc": 398
+          },
+          "height": {
+            "pc": 335
+          },
+          "alt": "イメージ"
+        },
+        "heading": {
+          "one": "企業情報について"
+        },
+        "buttons": [
+          {
+            "text": "企業情報",
+            "design": "capsule",
+            "type": "solid02",
+            "link": {
+              "href": "/sustainability/",
+              "target": "_self"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "news": {
+    "heading": {
+      "one": "ニュース"
+    },
+    "tab": [
+      {
+        "text": "ニュース",
+        "slag": "all"
+      },
+      {
+        "text": "IR情報",
+        "slag": "news"
+      }
+    ],
+    "list": [
+      {
+        "link": {
+          "href": "#",
+          "target": "_self"
+        },
+        "category": {
+          "href": "#",
+          "name": "カテゴリー"
+        },
+        "heading": {
+          "one": "16●●●●グループの事業戦略を発表が入ります。文字量は最大00文字入ります。"
+        },
+        "date": "2022.12.12"
+      },
+      {
+        "link": {
+          "href": "#",
+          "target": "_self"
+        },
+        "category": {
+          "href": "#",
+          "name": "カテゴリー"
+        },
+        "heading": {
+          "one": "16●●●●グループの事業戦略を発表が入ります。文字量は最大00文字入ります。"
+        },
+        "date": "2022.12.12"
+      },
+      {
+        "link": {
+          "href": "#",
+          "target": "_self"
+        },
+        "category": {
+          "href": "#",
+          "name": "カテゴリー"
+        },
+        "heading": {
+          "one": "16●●●●グループの事業戦略を発表が入ります。文字量は最大00文字入ります。"
+        },
+        "date": "2022.12.12"
+      },
+      {
+        "link": {
+          "href": "#",
+          "target": "_self"
+        },
+        "category": {
+          "href": "#",
+          "name": "カテゴリー"
+        },
+        "heading": {
+          "one": "16●●●●グループの事業戦略を発表が入ります。文字量は最大00文字入ります。"
+        },
+        "date": "2022.12.12"
+      },
+      {
+        "link": {
+          "href": "#",
+          "target": "_self"
+        },
+        "category": {
+          "href": "#",
+          "name": "カテゴリー"
+        },
+        "heading": {
+          "one": "16●●●●グループの事業戦略を発表が入ります。文字量は最大00文字入ります。"
+        },
+        "date": "2022.12.12"
+      }
+    ],
+    "buttons": [
+      {
+        "text": "一覧を見る",
+        "design": "capsule",
+        "type": "solid",
+        "link": {
+          "href": "/news/",
+          "target": "_self"
+        }
+      }
+    ]
+  },
+  "company": {
+    "heading": {
+      "one": "企業情報"
+    },
+    "text": [
+      "ダミーサービス専門店として、国内最大規模の店舗数を誇るダミーコーポレーションホールディングス。日本で培ったサポートを成長著しいアジア各地域でも積極的に店舗展開し、高い評価をいただいております。"
+    ],
+    "list": [
+      {
+        "img": {
+          "src": "top/company_fig01",
+          "extension": "png",
+          "width": {
+            "pc": 250
+          },
+          "height": {
+            "pc": 166
+          },
+          "alt": "トップメッセージ"
+        },
+        "text": "トップメッセージ",
+        "link": {
+          "href": "/company/message/",
+          "target": "_self"
+        }
+      },
+      {
+        "img": {
+          "src": "top/company_fig02",
+          "extension": "png",
+          "width": {
+            "pc": 250
+          },
+          "height": {
+            "pc": 166
+          },
+          "alt": "企業理念・行動指針"
+        },
+        "text": "企業理念・行動指針",
+        "link": {
+          "href": "/company/philosophy/",
+          "target": "_self"
+        }
+      },
+      {
+        "img": {
+          "src": "top/company_fig03",
+          "extension": "png",
+          "width": {
+            "pc": 250
+          },
+          "height": {
+            "pc": 166
+          },
+          "alt": "会社概要"
+        },
+        "text": "会社概要",
+        "link": {
+          "href": "/company/outline/",
+          "target": "_self"
+        }
+      },
+      {
+        "img": {
+          "src": "top/company_fig04",
+          "extension": "png",
+          "width": {
+            "pc": 250
+          },
+          "height": {
+            "pc": 166
+          },
+          "alt": "グループ会社"
+        },
+        "text": "グループ会社",
+        "link": {
+          "href": "/company/group/",
+          "target": "_self"
+        }
+      },
+      {
+        "img": {
+          "src": "top/company_fig05",
+          "extension": "png",
+          "width": {
+            "pc": 250
+          },
+          "height": {
+            "pc": 166
+          },
+          "alt": "役員体制"
+        },
+        "text": "役員体制",
+        "link": {
+          "href": "/company/executives/",
+          "target": "_self"
+        }
+      },
+      {
+        "img": {
+          "src": "top/company_fig06",
+          "extension": "png",
+          "width": {
+            "pc": 250
+          },
+          "height": {
+            "pc": 166
+          },
+          "alt": "沿革"
+        },
+        "text": "沿革",
+        "link": {
+          "href": "/company/history/",
+          "target": "_self"
+        }
+      }
+    ],
+    "buttons": [
+      {
+        "text": "企業情報を見る",
+        "design": "capsule",
+        "type": "solid",
+        "link": {
+          "href": "/company/",
+          "target": "_self"
+        }
+      }
+    ]
+  },
+  "business": {
+    "heading": {
+      "one": "事業紹介"
+    },
+    "text": [
+      "最高の顧客体験を提供したい。私たちは、ダミーサービスという「商品」を販売することにとどまらず、お客様の「ご要望」に寄り添い、一生の記念として「かたち」にすることを事業の柱としております。"
+    ],
+    "list": [
+      {
+        "img": {
+          "src": "top/business_fig01",
+          "extension": "png",
+          "width": {
+            "pc": 250
+          },
+          "height": {
+            "pc": 166
+          },
+          "alt": "ブランド紹介"
+        },
+        "text": "ブランド紹介",
+        "link": {
+          "href": "/business/brand/",
+          "target": "_self"
+        }
+      },
+      {
+        "img": {
+          "src": "top/business_fig02",
+          "extension": "png",
+          "width": {
+            "pc": 250
+          },
+          "height": {
+            "pc": 166
+          },
+          "alt": "事業の特長"
+        },
+        "text": "事業の特長",
+        "link": {
+          "href": "/business/features/",
+          "target": "_self"
+        }
+      },
+      {
+        "img": {
+          "src": "top/business_fig03",
+          "extension": "png",
+          "width": {
+            "pc": 250
+          },
+          "height": {
+            "pc": 166
+          },
+          "alt": "海外事業について"
+        },
+        "text": "海外事業について",
+        "link": {
+          "href": "/business/global/",
+          "target": "_self"
+        }
+      },
+      {
+        "img": {
+          "src": "top/business_fig04",
+          "extension": "png",
+          "width": {
+            "pc": 250
+          },
+          "height": {
+            "pc": 166
+          },
+          "alt": "人財力について"
+        },
+        "text": "人財力について",
+        "link": {
+          "href": "/business/resource/",
+          "target": "_self"
+        }
+      }
+    ],
+    "buttons": [
+      {
+        "text": "事業紹介を見る",
+        "design": "capsule",
+        "type": "solid",
+        "link": {
+          "href": "/business/",
+          "target": "_self"
+        }
+      }
+    ]
+  },
+  "sustainability": {
+    "heading": {
+      "one": "サステナビリティ"
+    },
+    "text": [
+      "持続可能な社会の実現に向けて環境・社会・ガバナンスの3つの観点から、さまざまな取り組みを行っています。"
+    ],
+    "list": [
+      {
+        "img": {
+          "src": "top/sustainability_fig01",
+          "extension": "png",
+          "width": {
+            "pc": 350
+          },
+          "height": {
+            "pc": 224
+          },
+          "alt": "マテリアリティ"
+        },
+        "heading": {
+          "one": "マテリアリティ"
+        },
+        "text": [
+          "5つのマテリアリティ（重点課題）を特定し、持続可能な社会に貢献します。"
+        ],
+        "link": {
+          "href": "/sustainability/materiality/",
+          "target": "_self"
+        }
+      },
+      {
+        "img": {
+          "src": "top/sustainability_fig02",
+          "extension": "png",
+          "width": {
+            "pc": 350
+          },
+          "height": {
+            "pc": 224
+          },
+          "alt": "ESGへの取り組み"
+        },
+        "heading": {
+          "one": "ESGへの取り組み"
+        },
+        "text": [
+          "環境・社会・ガバナンスの観点で、持続可能な社会の実現に向けて取り組んでいます。"
+        ],
+        "link": {
+          "href": "/sustainability/#esg",
+          "target": "_self"
+        }
+      },
+      {
+        "img": {
+          "src": "top/sustainability_fig03",
+          "extension": "png",
+          "width": {
+            "pc": 350
+          },
+          "height": {
+            "pc": 224
+          },
+          "alt": "〇〇〇〇 PROJECT"
+        },
+        "heading": {
+          "one": "〇〇〇〇 PROJECT"
+        },
+        "text": [
+          "CSR活動を通して、一人でも多くの方々の夢を叶え、幸せを形にします。"
+        ],
+        "link": {
+          "href": "/sustainability/project/",
+          "target": "_self"
+        }
+      }
+    ],
+    "buttons": [
+      {
+        "text": "サステナビリティを見る",
+        "design": "capsule",
+        "type": "solid",
+        "link": {
+          "href": "/sustainability/",
+          "target": "_self"
+        }
+      }
+    ]
+  }
+}

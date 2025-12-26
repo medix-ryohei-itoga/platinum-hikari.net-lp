@@ -1,0 +1,43 @@
+@use "./variable" as VAR;
+@use "sass:math";
+
+// 独自関数を追加したら、.stylelintrc.cjs の function-name-case ignoreFunctions に追加すること
+
+// 値の取得
+@function VAL($SIZE: 16, $UNITS: "rem") {
+  @if $SIZE == 0 {
+    @return 0;
+  } @else if $SIZE == "1px" {
+    @return 1px;
+  } @else if $SIZE == "2px" {
+    @return 2px;
+  } @else if $SIZE == "auto" {
+    @return "auto";
+  } @else if $SIZE == "fit" {
+    @return "fit-content";
+  } @else if $UNITS == "rem" {
+    @return calc(#{$SIZE} / 16 * 1rem);
+  } @else if $UNITS == "vw" {
+    @return calc(#{$SIZE}/#{VAR.$SP_WIDTH_BASE} * 100vw);
+  } @else if $UNITS == "px" {
+    @return calc(#{$SIZE} * 1px);
+  }
+}
+
+// vw の取得式
+@function VW($SIZE, $VIEWPORT: VAR.$SP_WIDTH_BASE) {
+  @if $SIZE == 0 {
+    @return 0;
+  } @else {
+    @return calc(#{$SIZE}/#{$VIEWPORT} * 100vw);
+  }
+}
+
+// rem の取得式
+@function REM($SIZE: 16) {
+  @if $SIZE == 0 {
+    @return 0;
+  } @else {
+    @return calc(#{$SIZE} / 16 * 1rem);
+  }
+}

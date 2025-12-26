@@ -1,0 +1,28 @@
+<div class="o-sort-simple<%= typeof addClasses !== 'undefined' ? ' ' + addClasses : '' %>">
+  <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+    level: 3,
+    addClasses: 'tw-flex tw-items-center tw-gap-2',
+    addClassesIcon: 'tw-flex tw-items-center',
+    addClassesOneText: 'tw-font-bold tw-text-4',
+    addClassesTwoText: '',
+    addClassesThreeText: '',
+    icon: '\<svg xmlns="http://www.w3.org/2000/svg" width="20" height="16" viewBox="0 0 20 16">\<path d="M16,8c-1.86,0-3.43-1.28-3.87-3H1c-.55,0-1-.45-1-1s.45-1,1-1H12.13c.44-1.73,2.01-3,3.87-3,2.21,0,4,1.79,4,4s-1.79,4-4,4Zm0-6c-1.1,0-2,.9-2,2s.9,2,2,2,2-.9,2-2-.9-2-2-2ZM4,8c1.86,0,3.43,1.27,3.87,3h11.13c.55,0,1,.45,1,1s-.45,1-1,1H7.87c-.44,1.73-2.01,3-3.87,3-2.21,0-4-1.79-4-4s1.79-4,4-4Zm0,6c1.1,0,2-.9,2-2s-.9-2-2-2-2,.9-2,2,.9,2,2,2Z" style="fill-rule:evenodd;"/>\</svg>',
+    text: contentData.heading,
+  }) %>
+  <ul class="o-sort-simple_list">
+    <% contentData.list.forEach((val) => { %>
+    <li>
+      <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
+        tag: 'a',
+        addClasses: `o-sort-simple_button${val.current ? ' is-current' : ''}`,
+        addClassesInner: '',
+        href: val.link.href,
+        arrow: '',
+        text: val.slag.text,
+        icon: false,
+        target: '',
+      }) %>
+    </li>
+    <% }) %>
+  </ul>
+</div>

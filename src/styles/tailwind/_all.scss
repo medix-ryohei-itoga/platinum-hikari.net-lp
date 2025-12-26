@@ -1,0 +1,3 @@
+@use "../global/all" as *;
+@tailwind components; // tailwind components を使うときにはコメントアウトを外す
+@tailwind utilities;

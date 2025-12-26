@@ -1,0 +1,191 @@
+
+<div class="o-mainvisual is-<%- contentData.type %><%= typeof addClasses !== 'undefined' ? ' ' + addClasses : '' %>">
+  <div class="o-mainvisual_content">
+    <div class="o-mainvisual_content-inner">
+      <div class="o-mainvisual_content-main">
+        <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+          level: 1,
+          addClasses: addClassesHeading,
+          addClassesIcon: '',
+          addClassesOneText: 'tw-text-6.5 md:tw-text-6.5 tw-font-bold tw-text-left tw-tracking-widest',
+          addClassesTwoText: '',
+          addClassesThreeText: '',
+          icon: false,
+          text: contentData.heading,
+        }) %>
+        <% if(contentData.text) { %>
+        <div class="tw-grid tw-grid-cols-1 tw-gap-4 md:tw-gap-5 tw-mt-3 md:tw-mt-5">
+          <% contentData.text.forEach((val) => { %>
+          <p class="tw-text-4 md:tw-text-4.5<%- addClassesText ? ' ' + addClassesText : '' %>">
+            <%- val %>
+          </p>
+          <% }) %>
+        </div>
+        <% } %>
+        <% if(contentData.buttons) { %>
+        <div class="o-mainvisual_button tw-mt-7 md:tw-mt-6">
+          <% contentData.buttons.forEach((val) => { %>
+          <div class="o-mainvisual_button-item">
+            <% if(val.catch) { %>
+            <div class="o-mainvisual_button-item-shoulder">
+              <svg xmlns="http://www.w3.org/2000/svg" width="10" height="18" viewBox="0 0 10 18"><line x1="1" y1="1" x2="9" y2="17" style="fill:none; stroke:var(--color-primary); stroke-linecap:round; stroke-width:2px;"/></svg>
+              <p class="tw-text-3.5 tw-font-bold tw-text-[--color-primary]">
+                <%- val.catch %>
+              </p>
+              <svg xmlns="http://www.w3.org/2000/svg" width="10" height="18" viewBox="0 0 10 18"><line x1="1" y1="17" x2="9" y2="1" style="fill:none; stroke:var(--color-primary); stroke-linecap:round; stroke-width:2px;"/></svg>
+            </div>
+            <% } %>
+            <div class="o-mainvisual_button-item_inner">
+              <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
+                tag: 'a',
+                addClasses: `is-design-${val.design} is-type-${val.type} tw-font-bold${val.arrow ? ' is-right-arrow' : ''}${val.link.href.includes('form') ? ' js-scroll' : ''}`,
+                addClassesInner: '',
+                href: val.link.href,
+                arrow: val.arrow ? val.arrow : false,
+                text: val.text,
+                shoulder: val.shoulder,
+                icon: val.icon,
+                target: val.link.target,
+              }) %>
+            </div>
+          </div>
+          <% }) %>
+        </div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+
+  <% if(contentData.type == 'simple') { %>
+  <div class="o-mainvisual_bg">
+    <div class="o-mainvisual_bg-inner">
+      <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+        addClasses: 'is-fit',
+        addClassesImg: '',
+        pictureType: 'media',
+        src: imgPath + 'common/mv_simple_logo',
+        extension: 'png',
+        width: {
+          pc: 1920,
+        },
+        height: {
+          pc: 755,
+        },
+        alt: '',
+        lazy: false,
+        async: true 
+      }) %>
+    </div>
+  </div>
+  <% } else if(contentData.type == 'single') { %>
+  <div class="o-mainvisual_bg">
+    <div class="o-mainvisual_bg-inner">
+      <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+        addClasses: 'is-fit',
+        addClassesImg: '',
+        pictureType: 'media',
+        src: imgPath + 'common/mv_single',
+        extension: 'png',
+        width: {
+          pc: 1920,
+        },
+        height: {
+          pc: 755,
+        },
+        alt: '',
+        lazy: false,
+        async: true 
+      }) %>
+    </div>
+  </div>
+  <% } else if(contentData.type == 'logo') { %>
+  <div class="o-mainvisual_bg">
+    <div class="o-mainvisual_bg-inner">
+      <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+        addClasses: 'is-fit',
+        addClassesImg: '',
+        pictureType: 'media',
+        src: imgPath + 'common/common_mv_grd',
+        extension: 'png',
+        width: {
+          pc: 1920,
+        },
+        height: {
+          pc: 700,
+        },
+        alt: '',
+        lazy: false,
+        async: true 
+      }) %>
+    </div>
+    <div class="o-mainvisual_bg-visual">
+      <div class="o-mainvisual_bg-visual-inner">
+        <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+          addClasses: '',
+          addClassesImg: '',
+          pictureType: 'no-media',
+          src: imgPath + 'common/common_mv_logo',
+          extension: 'png',
+          width: {
+            pc: 795,
+          },
+          height: {
+            pc: 470,
+          },
+          alt: '',
+          lazy: false,
+          async: true 
+        }) %>
+      </div>
+    </div>
+  </div>
+  <% } else if(contentData.type == 'mask') { %>
+  <div class="o-mainvisual_bg">
+    <div class="o-mainvisual_bg-inner">
+      <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+        addClasses: 'is-fit',
+        addClassesImg: '',
+        pictureType: 'media',
+        src: imgPath + 'common/common_mv_grd',
+        extension: 'png',
+        width: {
+          pc: 1920,
+        },
+        height: {
+          pc: 700,
+        },
+        alt: '',
+        lazy: false,
+        async: true 
+      }) %>
+    </div>
+    <div class="o-mainvisual_bg-visual">
+      <div class="o-mainvisual_bg-visual-inner">
+        <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" viewBox="0 0 795 470">
+          <clipPath id="mv-mask" clipPathUnits="objectBoundingBox" style="transform: scale(calc(1/795), calc(1/470));">
+            <path d="M235,0h325c129.79,0,235,105.21,235,235h0c0,129.79-105.21,235-235,235H235C105.21,470,0,364.79,0,235H0C0,105.21,105.21,0,235,0Z"/>
+          </clipPath>
+        </svg>
+        <% if(contentData.img) { %>
+        <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+          addClasses: '',
+          addClassesImg: '',
+          pictureType: 'no-media',
+          src: imgPath + contentData.img.src,
+          extension: contentData.img.extension,
+          width: {
+            pc: contentData.img.width.pc,
+          },
+          height: {
+            pc: contentData.img.height.pc,
+          },
+          alt: contentData.img.alt,
+          lazy: false,
+          async: true 
+        }) %>
+        <% } %>
+      </div>
+    </div>
+  </div>
+  <% } %>
+</div>

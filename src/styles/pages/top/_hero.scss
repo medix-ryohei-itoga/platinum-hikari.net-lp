@@ -1,0 +1,126 @@
+@use "../global" as *;
+@use "sass:meta";
+
+.p-top-hero {
+  margin-top: VAL(12);
+
+  @include MQ {
+    padding-bottom: VAL(20);
+    margin-top: VAL(24);
+  }
+}
+
+.p-hero {
+  position: relative;
+  width: 100%;
+  height: VAL(570);
+  padding: 0;
+
+  @include MQ {
+    width: 100%;
+    max-width: VAL(1768);
+    height: VAL(560);
+    padding: 0 VAL(24);
+    margin: 0 auto;
+  }
+
+  .splide {
+    height: 100%;
+
+    &__track {
+      height: 100%;
+    }
+
+    &__list {
+      height: 100%;
+    }
+
+    &__slide {
+      height: 100%;
+    }
+  }
+
+  &_bg {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background-color: var(--color-black);
+
+    @include MQ("sp") {
+      inset: 0 VAL(12) 0 VAL(12);
+      overflow: hidden;
+      border-radius: VAL(12);
+    }
+  }
+
+  &_slide {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+
+    @include MQ {
+      border-radius: VAL(12);
+    }
+  }
+
+  &_content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    height: 100%;
+    padding-bottom: VAL(40);
+
+    @include MQ {
+      align-items: flex-end;
+      padding: VAL(32) VAL(48);
+    }
+
+    &-inner {
+      width: 100%;
+    }
+  }
+
+  &_heading {
+    font-size: VAL(20);
+    font-weight: 700;
+
+    // @include MQ("sp") {
+    //   position: absolute;
+    //   top: 50%;
+    //   right: VAL(14);
+    //   line-height: 2;
+    //   transform: translateY(-50%);
+    // }
+
+    @include MQ("sp") {
+      padding: 0 VAL(32);
+    }
+
+    @include MQ {
+      font-size: VAL(36);
+      line-height: 1.8;
+    }
+
+    strong {
+      font-weight: 700;
+
+      &.a-text-gradient {
+        background: linear-gradient(270deg, #2672da 27.68%, #003f70 64.73%);
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+    }
+
+    span {
+      display: inline-block;
+      padding: 0 VAL(6);
+      background-color: var(--color-white);
+
+      @include MQ {
+        padding: 0 VAL(16);
+      }
+    }
+  }
+}

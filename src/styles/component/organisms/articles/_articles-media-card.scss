@@ -1,0 +1,84 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/* =========================================================
+o-articles-media-card
+========================================================= */
+.o-articles-media-card {
+  position: relative;
+  display: flex;
+
+  &:not(:first-child) {
+    margin-top: VAL(40);
+  }
+
+  @include MQ {
+    display: flex;
+  }
+
+  &.is-full {
+    display: flex;
+    justify-content: center;
+
+    .o-articles-media-card_item {
+      max-width: 100%;
+    }
+
+    & + p {
+      margin-top: VAL(20);
+
+      @include MQ {
+        margin-top: VAL(40);
+      }
+    }
+  }
+
+  &.is-half {
+    .o-articles-media-card_item {
+      width: 48.125%;
+
+      &:not(:nth-of-type(2n)) {
+        margin-right: 3.75%;
+      }
+
+      &:not(:nth-of-type(-n + 2)) {
+        margin-top: VAL(40);
+      }
+    }
+
+    .o-articles-media-card_content {
+      margin-top: VAL(20);
+
+      h3 + p {
+        margin-top: 0.6em;
+      }
+
+      @include MQ {
+        margin-top: VAL(20);
+
+        h3 + p {
+          margin-top: VAL(15);
+        }
+      }
+
+      .a-button-text {
+        font-size: VAL(12);
+
+        @include MQ {
+          font-size: VAL(14);
+        }
+      }
+    }
+  }
+
+  &_visual {
+    position: relative;
+
+    &-caption {
+      position: relative;
+      margin-top: 0.8em;
+      font-size: VAL(12);
+      color: var(--color-gray-99);
+    }
+  }
+}

@@ -1,0 +1,27 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/* =========================================================
+o-articles-attention
+========================================================= */
+.o-articles-attention {
+  position: relative;
+
+  &:not(:first-child) {
+    margin-top: VAL(40);
+
+    @include MQ {
+      margin-top: VAL(40);
+    }
+  }
+
+  &_inner {
+    position: relative;
+    padding: VAL(40) VAL(30);
+    background-color: var(--color-gray-f4);
+
+    @include MQ {
+      padding: VAL(40) VAL(30);
+    }
+  }
+}

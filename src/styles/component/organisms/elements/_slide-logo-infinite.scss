@@ -1,0 +1,26 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/* =========================================================
+o-slide-logo-infinite
+========================================================= */
+.o-slide-logo-infinite {
+  position: relative;
+
+  &_item {
+    position: relative;
+    width: 100%;
+  }
+
+  &_visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    overflow: hidden;
+    text-align: center;
+    background-color: var(--color-white);
+    border-radius: VAL(8);
+    box-shadow: 0 VAL(4) VAL(8) 0 rgb(0 0 0 / 10%);
+  }
+}

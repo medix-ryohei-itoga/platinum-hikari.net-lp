@@ -1,0 +1,40 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/******************************************************************************
+* a-select-wrap
+*******************************************************************************/
+
+.a-select-wrap {
+  position: relative;
+  width: fit-content;
+
+  &::after {
+    position: absolute;
+    top: 50%;
+    right: VAL(12);
+    z-index: 2;
+    width: VAL(8);
+    height: VAL(7);
+    clip-path: polygon(100% 0, 0 0, 50% 100%);
+    content: "";
+    background-color: var(--color-primary);
+    transform: translateY(-50%);
+  }
+
+  select {
+    position: relative;
+    z-index: 1;
+    padding: VAL(8) VAL(64) VAL(8) VAL(32);
+    font-family: var(--font-family);
+    font-size: VAL(14);
+    appearance: none;
+    background-color: #fff;
+    border-color: var(--color-gray-e5);
+    border-radius: VAL(8);
+
+    @include MQ {
+      font-size: VAL(16);
+    }
+  }
+}

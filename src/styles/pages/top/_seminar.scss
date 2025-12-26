@@ -1,0 +1,46 @@
+@use "../global" as *;
+@use "sass:meta";
+
+.p-seminar-section {
+  margin-top: VAL(80);
+
+  @include MQ {
+    margin-top: VAL(100);
+  }
+}
+
+.p-seminar {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: VAL(30);
+
+  @include MQ {
+    grid-template-columns: repeat(3, 1fr);
+    gap: VAL(50) VAL(30);
+  }
+
+  .o-media-card {
+    &_visual {
+      position: static;
+      overflow: hidden;
+      border: solid 1px #dde3ee;
+      border-radius: VAL(20);
+      box-shadow: 0 7px 20px 0 rgb(0 86 85 / 10%);
+
+      @include MQ("sp") {
+        margin: 0 VAL(-12);
+      }
+    }
+
+    &_link {
+      &::before {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        content: "";
+      }
+    }
+  }
+}

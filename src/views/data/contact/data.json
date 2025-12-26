@@ -1,0 +1,174 @@
+{
+  "id": "contact",
+  "dir": "other",
+  "meta":{
+    "title":"お問い合わせフォーム",
+    "description":"説明文",
+    "keywords":"キーワード",
+    "url":"/contact/",
+    "ogp_image": "",
+    "breadcrumb": [
+      {
+        "text": "HOME",
+        "link": {
+          "href": "/",
+          "target": "_self"
+        }
+      },
+      {
+        "text": "お問い合わせフォーム",
+        "link": {
+          "href": "/contact/",
+          "target": "_self"
+        }
+      }
+    ]
+  },
+  "mainvisual": {
+    "type": "single",
+    "heading": {
+      "one": "お問い合わせフォーム"
+    },
+    "text": [
+      ""
+    ],
+    "caption": ""
+  },
+  "text": [
+    "お問い合わせの内容によっては、返信に時間がかかる場合がございますので、あらかじめご了承ください。<br>土・日・祝日、夏期、年末年始等の当社休業日にいただいたお問い合わせにつきましては、翌営業日以降に返信いたします。<br>商品に関するお急ぎのお問い合わせにつきましては、お客様相談室（フリーダイヤル：0120-622-630 受付時間：平日9：00～17：30）にてお電話でも承ります。",
+    "お客様の情報を下記に入力し、「入力確認画面へ」ボタンを押してください。"
+  ],
+  "form": {
+    "list": [
+      {
+        "id": "type",
+        "type": "select",
+        "label": "お問い合わせ種別",
+        "required": true,
+        "options": [
+          {
+            "text": "採用・人事全般",
+            "value": "採用・人事全般"
+          },
+          {
+            "text": "広告宣伝・販売促進",
+            "value": "広告宣伝・販売促進"
+          },
+          {
+            "text": "企業広報",
+            "value": "企業広報"
+          },
+          {
+            "text": "その他",
+            "value": "その他"
+          }
+        ],
+        "error": "お問い合わせ種別を選択してください。"
+      },
+      {
+        "id": "name",
+        "label": "お名前",
+        "type": "text",
+        "placeholder": "例）山田太郎",
+        "required": true,
+        "error": "お名前を入力してください。"
+      },
+      {
+        "id": "name_kana",
+        "label": "お名前（ふりがな）",
+        "type": "text",
+        "placeholder": "例）ヤマダタロウ",
+        "required": true,
+        "error": "お名前（ふりがな）を入力してください。"
+      },
+      {
+        "id": "email",
+        "label": "メールアドレス",
+        "type": "email",
+        "placeholder": "example@primoghd.co.jp",
+        "required": true,
+        "notes": "※メールアドレスを入力してください。ドメイン指定受信を設定している方は「primoghd.co.jp」のドメインを指定してください。",
+        "error": "メールアドレスを入力してください。"
+      },
+      {
+        "id": "company",
+        "label": "会社・組織名",
+        "type": "text",
+        "placeholder": "プリモグローバルホールディングス株式会社",
+        "required": false
+      },
+      {
+        "id": "tel",
+        "label": "電話番号",
+        "type": "tel",
+        "placeholder": "例）03-1234-5678",
+        "required": true,
+        "error": "電話番号を入力してください。"
+      },
+      {
+        "id": "postcode",
+        "label": "郵便番号",
+        "type": "text",
+        "placeholder": "例）104-0061",
+        "required": false
+      },
+      {
+        "id": "prefecture",
+        "label": "住所（都道府県）",
+        "type": "select",
+        "required": true,
+        "options": [
+          {
+            "text": "ご選択ください",
+            "value": "ご選択ください"
+          },
+          {
+            "text": "北海道",
+            "value": "北海道"
+          }
+        ]
+      },
+      {
+        "id": "city",
+        "label": "住所（市区町村）",
+        "type": "text",
+        "placeholder": "例）中央区銀座",
+        "required": false
+      },
+      {
+        "id": "address",
+        "label": "住所（番地）",
+        "type": "text",
+        "placeholder": "例）5-12-5 白鶴ビル4F",
+        "required": false
+      },
+      {
+        "id": "building",
+        "label": "住所（建物名）",
+        "type": "text",
+        "placeholder": "例）プリモビル",
+        "required": false
+      },
+      {
+        "id": "message",
+        "label": "お問い合わせ内容",
+        "type": "textarea",
+        "placeholder": "お問い合わせ内容を入力してください。",
+        "required": true,
+        "error": "お問い合わせ内容を入力してください。"
+      }
+    ],
+    "agree": "<a href=\"/privacy/\" class=\"a-text-link\" target=\"_blank\"><span class=\"anime-text-line-reverse\">プライバシーポリシー</span></a>に同意したものとします。",
+    "buttons": [
+      {
+        "text": "この内容で問い合わせる",
+        "design": "capsule",
+        "type": "solid",
+        "link": {
+          "href": "#",
+          "target": "_self"
+        }
+      }
+    ]
+  }
+}

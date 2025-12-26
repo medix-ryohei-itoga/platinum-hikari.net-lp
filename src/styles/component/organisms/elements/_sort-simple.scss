@@ -1,0 +1,72 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/******************************************************************************
+* o-sort-simple
+*******************************************************************************/
+.o-sort-simple {
+  display: flex;
+  flex-direction: column;
+  gap: VAL(8);
+
+  @include MQ {
+    flex-direction: row;
+    gap: VAL(24);
+    align-items: flex-start;
+  }
+
+  .a-heading {
+    @include MQ {
+      flex-shrink: 0;
+      min-height: VAL(40);
+    }
+  }
+
+  &_list {
+    display: flex;
+    gap: VAL(8);
+    min-width: 0;
+    padding: 0 VAL(24) VAL(4);
+    margin: 0 VAL(-24);
+    overflow: auto;
+
+    @include MQ("sp") {
+      li {
+        &:last-child {
+          margin-right: VAL(24);
+        }
+      }
+    }
+
+    @include MQ {
+      flex: 1;
+      padding: 0;
+      margin: 0;
+    }
+  }
+
+  &_button {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    height: VAL(40);
+    padding: 0 VAL(18);
+    white-space: nowrap;
+    background-color: var(--color-white);
+    border: solid 2px var(--color-gray-cc);
+    border-radius: VAL(40);
+
+    &.is-current {
+      color: var(--color-white);
+      pointer-events: none;
+      background-color: var(--color-primary);
+      border-color: var(--color-primary);
+    }
+
+    @include HOVER {
+      --change-color-bg: var(--color-gray-f5);
+      --change-color-text: var(--color-button-solid);
+      --change-color-border: var(--color-gray-cc);
+    }
+  }
+}

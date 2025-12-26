@@ -1,0 +1,46 @@
+<%# 
+  @param {string} addClasses - コンポーネントのルートに付与するクラス。
+%>
+
+<section class="l-section p-function<%= typeof addClasses !== 'undefined' ? ' ' + addClasses : '' %>">
+  <div class="l-wrap">
+    <div class="l-content is-w-1200">
+      <div class="l-inner">
+        <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+          level: 1,
+          addClasses: 'tw-text-center',
+          addClassesIcon: '',
+          addClassesOneText: 'tw-text-4 tw-font-bold tw-text-[--color-primary] is-en',
+          addClassesTwoText: 'tw-text-6 md:tw-text-9 tw-font-bold',
+          addClassesThreeText: '',
+          icon: false,
+          text: contentData.function.heading,
+        }) %>
+      </div>
+
+      <div class="l-inner tw-mt-8 md:tw-mt-10">
+        <div class="tw-grid tw-grid-cols-1 md:tw-gap-20 tw-gap-12">
+          <% contentData.function.list.forEach((val, index) => { %>
+            <%- include(`${__dirname}/src/views/component/organisms/elements/_media-card`, param = {
+              reverse: index / 2 === 0 ? false : true,
+              imgPath: imgPath,
+              img: val.img,
+              addClassesImg: '',
+              addHeadingClasses: {
+                wrap: '',
+                icon: '',
+                one: 'tw-text-4.5 md:tw-text-8 tw-font-bold',
+                two: 'tw-text-4 md:tw-text-5 tw-font-bold tw-text-[--color-primary] md:tw-mt-7',
+                three: '',
+              },
+              heading: val.heading,
+              text: val.text,
+              buttons: val.buttons,
+            }) %>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- /section -->

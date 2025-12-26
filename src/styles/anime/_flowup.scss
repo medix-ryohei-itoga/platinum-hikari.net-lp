@@ -1,0 +1,15 @@
+@use "../global/all" as *;
+@use "sass:meta";
+
+.js-flow-up {
+  opacity: 0;
+  transition:
+    opacity var(--transition-time) var(--transition-ease),
+    transform var(--transition-time) var(--transition-ease);
+  transform: translateY(VAL(40));
+
+  &.is-flow-up {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,73 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/* =========================================================
+o-articles-media-col
+========================================================= */
+.o-articles-media-col {
+  position: relative;
+  margin-top: VAL(50);
+
+  &.is-center {
+    .o-articles-media-col_item {
+      align-items: center;
+    }
+  }
+
+  &_item {
+    position: relative;
+    display: block;
+
+    &:not(:first-of-type) {
+      margin-top: VAL(50);
+
+      @include MQ {
+        margin-top: VAL(30);
+      }
+    }
+
+    @include MQ {
+      display: flex;
+    }
+  }
+
+  &_visual {
+    width: 100%;
+
+    @include MQ {
+      width: VAL(395);
+    }
+
+    &-inner {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      padding-top: 65.82%;
+      overflow: hidden;
+      isolation: isolate;
+    }
+  }
+
+  &_content {
+    flex: 1;
+    padding-left: 3.75%;
+
+    @include MQ {
+      width: 100%;
+      padding-left: 0;
+      margin-top: VAL(20);
+
+      h3 + p {
+        margin-top: 0.6em !important;
+      }
+    }
+
+    .a-button-text {
+      font-size: VAL(14);
+
+      @include MQ {
+        font-size: VAL(14);
+      }
+    }
+  }
+}

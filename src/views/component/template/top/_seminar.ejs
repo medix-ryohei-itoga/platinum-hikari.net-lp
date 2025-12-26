@@ -1,0 +1,133 @@
+<%# 
+  @param {string} addClasses - コンポーネントのルートに付与するクラス。
+%>
+
+<section class="l-section p-seminar<%= typeof addClasses !== 'undefined' ? ' ' + addClasses : '' %>">
+  <div class="l-wrap">
+    <div class="l-content is-w-1000">
+      <div class="l-inner is-pd-x-triple">
+        <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+          level: 2,
+          addClasses: 'tw-text-center',
+          addClassesIcon: '',
+          addClassesOneText: 'tw-text-4 tw-font-bold tw-text-[--color-primary] is-en',
+          addClassesTwoText: 'tw-text-6 md:tw-text-9 tw-font-bold',
+          addClassesThreeText: '',
+          icon: false,
+          text: contentData.heading,
+        }) %>
+        <% if(contentData.text) { %>
+        <div class="tw-grid tw-grid-cols-1 tw-gap-4 md:tw-gap-5 tw-mt-3 md:tw-mt-5">
+          <% contentData.text.forEach((val) => { %>
+          <p class="tw-text-left md:tw-text-center tw-text-4 md:tw-text-6 tw-font-bold">
+            <%- val %>
+          </p>
+          <% }) %>
+        </div>
+        <% } %>
+      </div>
+
+      <div class="l-inner tw-mt-8 md:tw-mt-14 is-pd-x-double">
+        <div class="tw-grid tw-grid-cols-1 tw-gap-5">
+          <% contentData.list.forEach((val) => { %>
+          <div class="o-media-seminar is-horizontal">
+            <a href="<%= val.link.href %>" class="o-media-seminar_link anime-text-line-parent<%- val.reception !== '終了' ? ' anime-scale' : ' is-disabled' %>">
+              <div class="o-media-seminar_visual">
+                <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+                  addClasses: 'is-aspect-16-9 tw-rounded-1.25 tw-overflow-hidden',
+                  addClassesImg: '',
+                  pictureType: 'no-media',
+                  src: imgPath + val.img.src,
+                  extension: val.img.extension,
+                  width: {
+                    pc: val.img.width.pc,
+                  },
+                  height: {
+                    pc: val.img.height.pc,
+                  },
+                  alt: val.img.alt,
+                  lazy: true,
+                  async: true 
+                }) %>
+                <% if(val.reception == '受付中') { %>
+                <div class="o-media-seminar_badge tw-bg-[--color-primary]">
+                  <span><%- val.reception %></span>
+                </div>
+                <% } else if(val.reception == '開催予定') { %>
+                <div class="o-media-seminar_badge tw-bg-[--color-primary-thin]">
+                  <span><%- val.reception %></span>
+                </div>
+                <% } else { %>
+                <div class="o-media-seminar_badge tw-bg-[--color-gray-99]">
+                  <span><%- val.reception %></span>
+                </div>
+                <% } %>
+              </div>
+              <div class="o-media-seminar_content">
+                <div class="o-media-seminar_content-inner">
+                  <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+                    level: 3,
+                    addClasses: '',
+                    addClassesIcon: '',
+                    addClassesOneText: 'tw-text-5 tw-font-bold tw-leading-tight',
+                    addClassesTwoText: '',
+                    addClassesThreeText: '',
+                    icon: false,
+                    text: val.heading,
+                  }) %>
+                  <dl class="tw-mt-4 md:tw-mt-5 tw-flex">
+                    <dt class="tw-text-3.25 md:tw-text-4 tw-text-[--color-gray-99]">
+                      開催日時：
+                    </dt>
+                    <dd class="tw-text-3.25 md:tw-text-4 tw-text-[--color-gray-99]"><%- val.open_time %></dd>
+                  </dl>
+                  <dl class="tw-flex">
+                    <dt class="tw-text-3.25 md:tw-text-4 tw-text-[--color-gray-99]">
+                      開催場所：
+                    </dt>
+                    <dd class="tw-text-3.25 md:tw-text-4 tw-text-[--color-gray-99]"><%- val.venue %></dd>
+                  </dl>
+                  <% if(val.reception !== '終了') { %>
+                  <div class="o-media-seminar_button">
+                    <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
+                      tag: 'button',
+                      addClasses: `is-design-${val.button.design} is-type-${val.button.type}`,
+                      addClassesInner: 'tw-text-4',
+                      addClassesText: 'anime-text-line',
+                      href: val.link.href,
+                      arrow:'\<svg xmlns="http://www.w3.org/2000/svg" width="18px" height="19px" viewBox="0 0 18 19">\<path d="M17.999,9.977 C17.999,5.6 13.969,0.977 8.999,0.977 C4.28,0.977 0.0,5.6 0.0,9.977 C0.0,14.948 4.28,18.976 8.999,18.976 C13.969,18.976 17.999,14.948 17.999,9.977 ZM6.898,14.290 C6.605,13.997 6.605,13.518 6.898,13.225 L10.140,9.986 L6.898,6.740 C6.626,6.425 6.664,5.947 6.980,5.679 C7.263,5.436 7.681,5.436 7.963,5.679 L11.742,9.454 C12.35,9.752 12.35,10.224 11.742,10.520 L7.963,14.301 C7.666,14.588 7.190,14.586 6.898,14.290 Z"/>\</svg>',
+                      text: val.button.text,
+                      shoulder: '',
+                      icon: '',
+                      target: val.link.target,
+                    }) %>
+                  </div>
+                  <% } %>
+                </div>
+              </div>
+            </a>
+          </div>
+          <% }) %>
+        </div>
+      </div>
+
+      <div class="l-inner tw-mt-10 md:tw-mt-15 is-pd-x-double">
+        <div class="tw-flex tw-justify-center tw-gap-3">
+          <% contentData.buttons.forEach((val) => { %>
+            <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
+              tag: 'a',
+              addClasses: `is-border is-content-fit is-design-${val.design} is-type-${val.type} tw-font-bold`,
+              addClassesInner: '',
+              href: val.link.href,
+              arrow:'\<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">\<path d="M11.24,7.36L6.03,2.15c-.34-.34-.93-.34-1.27,0-.17,.17-.26,.4-.26,.64s.09,.47,.26,.64l4.57,4.57-4.57,4.57c-.17,.17-.26,.4-.26,.64s.09,.47,.26,.64c.17,.17,.4,.26,.64,.26s.47-.09,.64-.26l5.21-5.21c.35-.35,.35-.92,0-1.27Z"/>\<rect width="16" height="16" style="fill:none;"/>\</svg>',
+              text: val.text,
+              icon:false,
+              target: val.link.target,
+            }) %>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- /section -->

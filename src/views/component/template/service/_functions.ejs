@@ -1,0 +1,190 @@
+<div class="o-function">
+  <% contentData.forEach((val, index) => { %>
+  <div class="o-function_item" id="<%- val.id %>">
+    <div class="o-function_item-inner">
+      <div class="o-media-column is-one-third tw-items-start md:tw-items-center">
+        <div class="o-media-column_visual">
+          <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+            addClasses: 'tw-overflow-hidden tw-rounded-[--border-radius-m]',
+            addClassesImg: '',
+            pictureType: 'no-media',
+            src: imgPath + val.img.src,
+            extension: val.img.extension,
+            width: {
+              pc: val.img.width.pc,
+            },
+            height: {
+              pc: val.img.height.pc,
+            },
+            alt: val.img.alt,
+            lazy: true,
+            async: true 
+          }) %>
+        </div>
+        <div class="o-media-column_content">
+          <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+            level: 3,
+            addClasses: '',
+            addClassesIcon: '',
+            addClassesOneText: 'tw-text-6 md:tw-text-6.5 tw-font-bold tw-leading-snug',
+            addClassesTwoText: '',
+            addClassesThreeText: '',
+            icon: false,
+            text: val.heading,
+          }) %>
+          <div class="tw-grid tw-grid-cols-1 tw-gap-4 tw-mt-4 md:tw-mt-5">
+            <% val.text.forEach((val) => { %>
+            <p class="a-text tw-text-4">
+              <%- val %>
+            </p>
+            <% }) %>
+          </div>
+          <% if(val.text_list) { %>
+          <ul class="tw-mt-4 o-functions-text-list">
+            <% val.text_list.forEach((val) => { %>
+            <li>
+              <span>
+                <%- val %>
+              </span>
+            </li>
+            <% }) %>
+          </ul>
+          <% } %>
+          <% if(val.caption) { %>
+          <p class="a-text tw-text-3 tw-text-[--color-gray-99] tw-mt-4"><%- val.caption %></p>
+          <% } %>
+          <% if(val.buttons) { %>
+          <div class="tw-flex tw-gap-3 tw-mt-5">
+            <% val.buttons.forEach((val) => { %>
+              <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
+                tag: 'a',
+                addClasses: `is-content-fit is-design-${val.design} is-type-${val.type} tw-font-bold`,
+                addClassesInner: '',
+                href: val.link.href,
+                arrow: val.link.target == '_blank' ? '\<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">\<g>\<path d="M14,11H5V2H14V11Zm0-10H5c-.55,0-1,.45-1,1V11c0,.55,.45,1,1,1H14c.55,0,1-.45,1-1V2c0-.55-.45-1-1-1" fill="%2300c3c1"/>\<path d="M9,14.01v1H2c-.55,0-1-.45-1-1V7.01h1v7h7Z" fill="%2300c3c1"/>\</g>\</svg>' : '\<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14">\<rect width="14" height="14" style="fill:none;"/>\<path d="M11.8,6.44L7.29,1.23c-.13-.15-.3-.23-.48-.23s-.36,.08-.48,.23l-.41,.47c-.13,.15-.2,.35-.2,.56s.07,.42,.2,.57l2.63,3.04H2.68c-.38,0-.68,.34-.68,.78v.67c0,.44,.3,.81,.68,.81h5.9l-2.66,3.06c-.13,.15-.2,.34-.2,.55s.07,.41,.2,.56l.41,.47c.13,.15,.3,.23,.48,.23s.36-.08,.48-.23l4.51-5.21c.13-.15,.2-.35,.2-.56,0-.21-.07-.41-.2-.56"/>\</svg>',
+                text: val.text,
+                icon:false,
+                target: val.link.target,
+              }) %>
+            <% }) %>
+          </div>
+          <% } %>
+        </div>
+      </div>
+      <% if(val.sub_content) { %>
+      <div class="o-function-sub">
+        <% if(val.sub_content.heading) { %>
+        <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+          level: 3,
+          addClasses: '',
+          addClassesIcon: '',
+          addClassesOneText: 'tw-text-6 md:tw-text-6.5 tw-font-bold tw-leading-snug',
+          addClassesTwoText: '',
+          addClassesThreeText: '',
+          icon: false,
+          text: val.sub_content.heading,
+        }) %>
+        <% } %>
+        <div class="o-function-sub_list">
+          <% val.sub_content.list.forEach((val, index) => { %>
+            <div class="o-function-sub_item">
+              <div class="o-media-column is-one-third tw-items-center" id="<%= val.id %>">
+                <div class="o-media-column_visual">
+                  <% if(val.video) { %>
+                  <button class="a-image tw-rounded-5 tw-overflow-hidden js-modal" data-modal="function-video<%= val.index %>">
+                    <picture>
+                      <source type="image/webp" srcset="<%- imgPath + val.video.img.src %>.webp" width="520" height="300">
+                      <img src="<%- imgPath + val.video.img.src %>.<%- val.video.img.extension %>" class="" width="<%- val.video.img.width.pc %>" height="<%- val.video.img.height.sp %>" alt="<%- val.video.img.alt %>" loading="lazy" decoding="async">
+                    </picture>
+                  </button>
+                  <div class="o-modal" data-modal-id="function-video<%= val.index %>">
+                    <div class="o-modal_wrap">
+                      <div class="o-modal_inner">
+                        <div class="o-modal_video">
+                          <div class="o-modal_video-inner">
+                            <%- val.video.iframe %>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="o-modal_close js-modal__close"></div>
+                    </div>
+                    <div class="o-modal_bg js-modal__close"></div>
+                  </div>
+                  <% } %>
+                  <% if(val.img) { %>
+                  <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+                    addClasses: 'tw-overflow-hidden tw-rounded-[--border-radius-m]',
+                    addClassesImg: '',
+                    pictureType: 'no-media',
+                    src: imgPath + val.img.src,
+                    extension: val.img.extension,
+                    width: {
+                      pc: val.img.width.pc,
+                    },
+                    height: {
+                      pc: val.img.height.pc,
+                    },
+                    alt: val.img.alt,
+                    lazy: true,
+                    async: true 
+                  }) %>
+                  <% } %>
+                </div>
+                <div class="o-media-column_content">
+                  <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+                    level: 3,
+                    addClasses: '',
+                    addClassesIcon: '',
+                    addClassesOneText: 'tw-text-4 tw-font-bold tw-leading-snug',
+                    addClassesTwoText: '',
+                    addClassesThreeText: '',
+                    icon: false,
+                    text: val.heading,
+                  }) %>
+                  <div class="tw-grid tw-grid-cols-1 tw-gap-4 tw-mt-4 md:tw-mt-5">
+                    <% val.text.forEach((val) => { %>
+                    <p class="a-text tw-text-4">
+                      <%- val %>
+                    </p>
+                    <% }) %>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <% }) %>
+  
+        </div>
+      </div>
+      <% } %>
+      <% if(val.list_content) { %>
+      <div class="o-function-list">
+        <% if(val.list_content.heading) { %>
+        <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+          level: 4,
+          addClasses: '',
+          addClassesIcon: '',
+          addClassesOneText: 'tw-text-4 tw-font-bold tw-leading-snug',
+          addClassesTwoText: '',
+          addClassesThreeText: '',
+          icon: false,
+          text: val.heading,
+        }) %>
+        <% } %>
+        <ul class="o-function-list_content">
+          <% val.list_content.list.forEach((val) => { %>
+            <li>
+              <span>
+                <%- val %>
+              </span>
+            </li>
+          <% }) %>
+          <li>
+            <span>など</span>
+          </li>
+        </ul>
+      </div>
+      <% } %>
+    </div>
+  </div>
+  <% }) %>
+</div>

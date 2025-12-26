@@ -1,0 +1,13 @@
+@use "sass:meta";
+@use "../global" as *;
+
+// articles
+@use "../../component/organisms/articles/all" as ARTICLES;
+
+// pages
+@include meta.load-css("../solution/_detail.scss");
+@include meta.load-css("./_page.scss");
+@include meta.load-css("./_body.scss");
+@include meta.load-css("./_articles-content.scss");
+@include meta.load-css("../company/_page.scss");
+@include meta.load-css("../other/_parts.scss");

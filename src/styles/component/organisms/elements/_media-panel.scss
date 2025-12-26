@@ -1,0 +1,130 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/******************************************************************************
+* media-panel
+*******************************************************************************/
+
+.o-media-panel {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  overflow: hidden;
+  background-color: var(--color-white);
+  border-radius: var(--border-radius-m);
+
+  &.is-horizontal {
+    flex-direction: row;
+    box-shadow: 0 VAL(4) VAL(8) rgb(0 0 0 / 12%);
+
+    &.is-icon {
+      flex-direction: column;
+
+      @include MQ("sp") {
+        align-items: center;
+      }
+
+      @include MQ {
+        flex-direction: row;
+      }
+
+      .o-media-panel {
+        &_visual {
+          padding: VAL(24) 0 0 0;
+
+          @include MQ {
+            padding: VAL(32) 0 VAL(32) VAL(34);
+          }
+
+          .a-image {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: VAL(150);
+            height: VAL(150);
+            background-color: var(--color-bg);
+            border-radius: 50%;
+
+            @include MQ("sp") {
+              margin: 0 auto;
+            }
+
+            @include MQ {
+              width: VAL(110);
+              height: VAL(110);
+            }
+          }
+        }
+
+        &_content {
+          padding: VAL(24) VAL(28) VAL(32) VAL(28);
+
+          @include MQ {
+            padding: VAL(34) VAL(34) VAL(34) VAL(30);
+          }
+        }
+      }
+    }
+  }
+
+  &.is-vertical {
+    flex-direction: column;
+    box-shadow: 0 VAL(5) VAL(8) 0 rgb(0 0 0 / 10%);
+
+    &.is-icon {
+      .o-media-panel_visual {
+        display: flex;
+        justify-content: center;
+        padding-top: VAL(24);
+
+        @include MQ {
+          padding-top: VAL(45);
+        }
+
+        .a-image {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: VAL(64);
+          height: VAL(64);
+          border-radius: 50%;
+
+          @include MQ {
+            width: VAL(90);
+            height: VAL(90);
+          }
+        }
+      }
+    }
+  }
+
+  &.is-link {
+    transition:
+      background-color 300ms ease-out,
+      box-shadow 300ms ease-out;
+
+    @include HOVER {
+      background-color: var(--color-bg);
+      box-shadow: 0 0 0 0 rgb(0 0 0 / 10%);
+    }
+
+    &.is-icon {
+      @include HOVER {
+        .o-media-panel_visual {
+          .a-image {
+            background-color: var(--color-white);
+          }
+        }
+      }
+    }
+  }
+
+  &_visual {
+    flex-shrink: 0;
+  }
+
+  &_content {
+    flex: 1;
+    min-width: 0;
+  }
+}

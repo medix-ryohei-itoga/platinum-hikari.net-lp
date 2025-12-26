@@ -1,0 +1,369 @@
+/******************************************************************************
+* solution_detail
+*******************************************************************************/
+@use "../global" as *;
+@use "sass:meta";
+
+// 導入
+.p-intro-worries {
+  position: relative;
+
+  &_inner {
+    padding: VAL(32) VAL(24) VAL(40);
+    background-color: var(--color-bg);
+    border-radius: var(--border-radius-m);
+
+    @include MQ {
+      padding: VAL(60) VAL(90);
+    }
+  }
+
+  &_content {
+    width: 100%;
+
+    .o-list-check {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: VAL(28);
+      letter-spacing: var(--letter-spacing-min);
+
+      @include MQ {
+        grid-template-columns: repeat(2, 1fr);
+        gap: VAL(24) VAL(60);
+      }
+
+      li {
+        position: relative;
+        display: flex;
+        line-height: 2;
+
+        &::before {
+          position: absolute;
+          top: 0.3em;
+          left: 0;
+          display: block;
+          width: VAL(24);
+          height: VAL(24);
+          content: "";
+          background: url("data:image/svg+xml;charset=utf8,%20%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22m19%2C0H5C2.24%2C0%2C0%2C2.24%2C0%2C5v14c0%2C2.76%2C2.24%2C5%2C5%2C5h14c2.76%2C0%2C5-2.24%2C5-5V5c0-2.76-2.24-5-5-5Zm-2.3%2C10.1l-4.99%2C5.72c-.32.39-.89.45-1.28.13-.05-.04-.09-.08-.13-.13l-2.99-3.43c-.4-.46-.41-1.14-.03-1.62.31-.4.88-.47%2C1.28-.16.05.04.09.08.13.13%2C0%2C0%2C.02.02.02.03l2.29%2C2.62%2C4.28-4.91c.32-.38.9-.43%2C1.28-.11.05.04.09.08.13.13.37.46.37%2C1.12%2C0%2C1.59h0Z%22%20fill%3D%22%23323bcc%22%20stroke-width%3D%220%22%2F%3E%3Cpath%20d%3D%22m16.7%2C8.51s-.08-.09-.13-.13c-.38-.32-.96-.28-1.28.11l-4.28%2C4.91-2.29-2.62s-.02-.02-.02-.03c-.04-.05-.08-.09-.13-.13-.4-.31-.97-.24-1.28.16-.38.47-.37%2C1.15.03%2C1.62l2.99%2C3.43s.08.09.13.13c.39.32.96.26%2C1.28-.13l4.99-5.72h0c.37-.47.37-1.13%2C0-1.59Z%22%20fill%3D%22%23fff%22%20stroke-width%3D%220%22%2F%3E%3C%2Fsvg%3E")
+            no-repeat center center;
+          background-size: contain;
+        }
+
+        .a-text {
+          padding-left: VAL(36);
+        }
+      }
+    }
+  }
+}
+
+// 改善ポイント
+.p-point {
+  &_list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: VAL(40);
+
+    @include MQ {
+      grid-template-columns: repeat(3, 1fr);
+      gap: VAL(70) VAL(32);
+    }
+  }
+
+  li {
+    display: grid;
+    grid-template-rows: auto auto;
+    grid-template-columns: auto 1fr;
+    gap: VAL(16) VAL(12);
+    align-items: center;
+  }
+
+  &_balloon {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: VAL(12);
+    align-items: center;
+    border: VAL(1) dashed var(--color-primary);
+    border-radius: 50%;
+
+    @include MQ {
+      flex-direction: row;
+      gap: VAL(16);
+      justify-content: space-between;
+    }
+
+    &-inner {
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: VAL(40);
+      height: VAL(40);
+      background: var(--color-primary);
+      border: VAL(2) solid var(--color-white);
+      border-radius: 50%;
+
+      p {
+        font-size: VAL(12);
+        font-weight: 700;
+        line-height: 1.1;
+        color: var(--color-white);
+        text-align: center;
+
+        strong {
+          display: block;
+          font-size: VAL(16);
+        }
+      }
+    }
+  }
+
+  &_content {
+    grid-column: 1 / 3;
+
+    @include MQ {
+      grid-column: 2 / 3;
+    }
+  }
+}
+
+// 提案事例
+.p-offer {
+  padding: VAL(80) 0 VAL(120);
+  background-color: var(--color-bg);
+  border-radius: VAL(40) VAL(40) 0 0;
+}
+
+.p-offer-panel {
+  padding: VAL(60) VAL(24);
+  background-color: var(--color-white);
+  border-radius: var(--border-radius-m);
+
+  @include MQ {
+    padding: VAL(60) VAL(100);
+  }
+
+  // 課題
+  &-issue {
+    display: flex;
+    flex-direction: column;
+    gap: VAL(20);
+    padding: 0;
+    margin-top: VAL(40);
+    background-color: #f5f5f5;
+    border-radius: var(--border-radius-m);
+
+    @include MQ {
+      flex-direction: row;
+      padding: VAL(20) VAL(90) VAL(20) VAL(20);
+      margin-top: VAL(40);
+    }
+
+    &_head {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: VAL(20);
+
+      @include MQ {
+        grid-template-columns: VAL(160) 1fr;
+        gap: VAL(32);
+      }
+
+      &-inner {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: VAL(10);
+        color: var(--color-white);
+        background-color: var(--color-black);
+        border-radius: var(--border-radius-m);
+      }
+
+      &-content {
+        @include MQ("sp") {
+          padding: 0 VAL(20) VAL(20);
+        }
+      }
+    }
+
+    .o-list-dot {
+      li {
+        &::before {
+          background-color: var(--color-black);
+        }
+      }
+
+      @include MQ("sp") {
+        gap: VAL(16);
+      }
+    }
+  }
+
+  // 矢印
+  &-arrow {
+    display: flex;
+    justify-content: center;
+    margin: VAL(12) 0;
+
+    @include MQ {
+      margin: VAL(8) 0;
+    }
+  }
+
+  // 提案内容
+  &-details {
+    padding: 0 0 VAL(40);
+    background-color: var(--color-bg);
+    border-radius: var(--border-radius-m);
+
+    @include MQ {
+      padding: VAL(20) VAL(20) VAL(60);
+    }
+
+    &_head {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: VAL(20);
+      padding-bottom: VAL(20);
+
+      @include MQ {
+        grid-template-columns: VAL(160) 1fr;
+        gap: VAL(32);
+      }
+
+      &::before {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: VAL(278);
+        height: VAL(1);
+        content: "";
+        background-color: #ccc;
+        transform: translateX(-50%);
+
+        @include MQ {
+          width: 100%;
+        }
+      }
+
+      &-inner {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: VAL(10);
+        color: var(--color-white);
+        background-color: var(--color-primary);
+        border-radius: var(--border-radius-m);
+      }
+
+      &-content {
+        @include MQ("sp") {
+          padding: 0 VAL(20) VAL(20);
+        }
+      }
+    }
+
+    &_content {
+      width: 100%;
+      max-width: VAL(278);
+      padding-top: VAL(20);
+      margin: 0 auto;
+
+      @include MQ {
+        max-width: VAL(820);
+        padding-top: VAL(40);
+      }
+
+      &-visual {
+        display: flex;
+        justify-content: center;
+      }
+    }
+
+    &_foot {
+      margin: VAL(40) auto 0;
+
+      &-heading {
+        padding-bottom: VAL(16);
+        border-bottom: VAL(1) solid var(--color-primary);
+      }
+
+      &-content {
+        margin-top: VAL(32);
+      }
+    }
+  }
+
+  // 効果
+  &-result {
+    width: 100%;
+    margin: VAL(40) auto 0;
+
+    @include MQ {
+      margin: VAL(60) auto 0;
+    }
+
+    &_head {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: VAL(20);
+
+      @include MQ {
+        grid-template-columns: VAL(160) 1fr;
+        gap: VAL(32);
+      }
+
+      &-inner {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: VAL(10);
+        color: var(--color-white);
+        background-color: var(--color-primary);
+        border-radius: var(--border-radius-m);
+      }
+    }
+  }
+}
+
+// 製品ラインナップ
+.p-products-lineup {
+  position: relative;
+
+  &_list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: VAL(28) VAL(24);
+
+    @include MQ {
+      grid-template-columns: repeat(4, 1fr);
+      gap: VAL(40) VAL(24);
+    }
+  }
+
+  &_link {
+    .a-image {
+      box-shadow: 0 VAL(4) VAL(8) rgb(0 0 0 / 12%);
+      transition: box-shadow 300ms ease-out;
+    }
+
+    @include HOVER {
+      .a-image {
+        box-shadow: 0 0 VAL(4) rgb(0 0 0 / 12%);
+      }
+    }
+  }
+
+  &_text {
+    @include MQ("sp") {
+      margin-top: VAL(14);
+    }
+
+    @include MQ {
+      margin-top: VAL(16);
+    }
+  }
+}

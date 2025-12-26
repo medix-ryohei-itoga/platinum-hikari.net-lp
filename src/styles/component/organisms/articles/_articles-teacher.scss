@@ -1,0 +1,140 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/* =========================================================
+o-articles-teacher
+========================================================= */
+.o-articles-teacher {
+  position: relative;
+  margin-top: VAL(50);
+
+  @include MQ {
+    margin-top: VAL(50);
+  }
+
+  &_item {
+    position: relative;
+    display: flex;
+
+    &:not(:first-of-type) {
+      margin-top: VAL(100);
+
+      @include MQ {
+        margin-top: VAL(50);
+      }
+    }
+
+    @include MQ {
+      display: block;
+    }
+  }
+
+  &_visual {
+    width: VAL(280);
+
+    @include MQ {
+      width: 19.5122%;
+      margin: 0 auto;
+    }
+
+    &-inner {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      padding-top: 100%;
+      overflow: hidden;
+      isolation: isolate;
+      border-radius: 50%;
+    }
+  }
+
+  &_content {
+    flex: 1;
+    padding-left: 4%;
+
+    @include MQ {
+      width: 100%;
+      padding-left: 0;
+      margin-top: VAL(30);
+    }
+
+    h3 {
+      font-size: VAL(16);
+
+      @include MQ {
+        font-size: VAL(20);
+        text-align: center;
+      }
+
+      & + h4 {
+        margin-top: 0.5em;
+      }
+
+      & + p {
+        margin-top: 0.5em;
+      }
+    }
+
+    h4 {
+      font-size: VAL(16);
+
+      & + p {
+        margin-top: 1.2em;
+      }
+    }
+  }
+
+  &_bio {
+    padding: VAL(20);
+    margin-top: VAL(20);
+    background-color: var(--color-gray-f5);
+
+    @include MQ {
+      padding: VAL(30) VAL(20);
+      margin-top: VAL(30);
+    }
+
+    &-content {
+      margin-top: 1em;
+    }
+
+    &-item {
+      position: relative;
+      display: flex;
+      padding-left: 1.1em;
+      font-size: VAL(13);
+
+      @include MQ {
+        font-size: VAL(14);
+      }
+
+      &:not(:first-of-type) {
+        margin-top: VAL(10);
+      }
+
+      &::before {
+        position: absolute;
+        top: 0.55em;
+        left: 0;
+        display: block;
+        width: VAL(6);
+        height: VAL(6);
+        content: "";
+        background-color: var(--color-primary);
+        border-radius: 50%;
+      }
+
+      dt {
+        width: VAL(100);
+
+        @include MQ {
+          width: VAL(100);
+        }
+      }
+
+      dd {
+        flex: 1;
+      }
+    }
+  }
+}

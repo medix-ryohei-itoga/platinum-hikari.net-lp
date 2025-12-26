@@ -1,0 +1,170 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/* =========================================================
+o-hero-two-stage
+========================================================= */
+.o-hero-two-stage {
+  position: relative;
+  width: 100%;
+
+  &_first {
+    position: relative;
+    width: 100%;
+    height: VAL(440);
+
+    @include MQ {
+      height: VAL(440);
+    }
+
+    &-visual {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+    }
+
+    &-content {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      padding: 0 VAL(20);
+
+      @include MQ {
+        align-items: center;
+        justify-content: center;
+        padding: 0 VAL(20);
+      }
+
+      &-inner {
+        width: 100%;
+        color: var(--color-white);
+
+        @include MQ {
+          max-width: VAL(1200);
+        }
+      }
+
+      &-button {
+        .a-button {
+          @include MQ {
+            width: fit-content;
+            padding: VAL(14) VAL(30);
+          }
+        }
+      }
+    }
+  }
+
+  &_second {
+    display: none;
+
+    @include MQ {
+      position: relative;
+      z-index: 2;
+      display: block;
+      width: 100%;
+      padding: VAL(20) VAL(20) 0;
+    }
+
+    &-inner {
+      position: relative;
+      display: flex;
+      width: 100%;
+      margin: 0 auto;
+
+      @include MQ {
+        max-width: VAL(1200);
+      }
+    }
+
+    &-main {
+      flex: 1;
+    }
+
+    &-sub {
+      position: relative;
+
+      @include MQ {
+        width: VAL(474);
+      }
+
+      &-image {
+        position: absolute;
+        right: 0;
+
+        @include MQ {
+          bottom: VAL(-40);
+        }
+      }
+    }
+  }
+
+  &_caption {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: VAL(5);
+    margin-top: VAL(15);
+  }
+}
+
+/* =========================================================
+o-authority
+========================================================= */
+.o-authority {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &::before,
+  &::after {
+    display: block;
+    width: VAL(40);
+    height: VAL(60);
+    content: "";
+    background: url("/assets/img/common/icon/icon_laurel.svg") no-repeat center;
+    background-size: contain;
+
+    @include MQ {
+      width: VAL(40);
+      height: VAL(60);
+    }
+  }
+
+  &::after {
+    transform: scaleX(-1);
+  }
+
+  &_inner {
+    line-height: 1.1;
+    text-align: center;
+  }
+
+  &_shoulder {
+    font-size: VAL(14);
+    font-weight: 700;
+
+    @include MQ {
+      font-size: VAL(14);
+    }
+  }
+
+  &_main {
+    margin-top: 5px;
+    font-size: VAL(20);
+    font-weight: 700;
+    color: var(--color-primary);
+
+    @include MQ {
+      font-size: VAL(20);
+    }
+
+    b {
+      font-size: 1.7em;
+    }
+  }
+}

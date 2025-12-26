@@ -1,0 +1,42 @@
+<%# 
+  @param {object} contentData - common.jsonのデータ
+-%>
+
+<section class="l-section tw-py-10 tw-bg-[--color-footer-bg] tw-mt-20 md:tw-mt-25<%= typeof addClasses !== 'undefined' ? ' ' + addClasses : '' %>">
+  <div class="l-wrap">
+    <div class="l-content is-w-1200">
+      <div class="l-inner is-pd-x-double">
+        <div class="o-footer-relation">
+          <ul class="o-footer-relation_list">
+            <% contentData.footer_relation.list.forEach((val) => { %>
+            <li>
+              <a href="<%- val.link.href %>" class="o-footer-relation_link anime-scale"<%- val.link.target == '_blank' ? ' target="_blank"' : '' %>>
+                <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+                  addClasses: 'tw-overflow-hidden',
+                  addClassesImg: 'tw-w-full',
+                  pictureType: 'no-media',
+                  src: imgPath + val.img.src,
+                  extension: val.img.extension,
+                  width: {
+                    pc: val.img.width.pc,
+                  },
+                  height: {
+                    pc: val.img.height.pc,
+                  },
+                  alt: val.img.alt,
+                  lazy: true,
+                  async: true 
+                }) %>
+                <p class="tw-text-4 tw-font-medium tw-leading-snug">
+                  <%- val.text %>
+                </p>
+              </a>
+            </li>
+            <% }) %>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- /section -->

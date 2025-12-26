@@ -1,0 +1,16 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+.o-single-image {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 VAL(-12);
+  overflow: hidden;
+  border-radius: var(--border-radius-m);
+
+  @include MQ {
+    margin: 0;
+  }
+}

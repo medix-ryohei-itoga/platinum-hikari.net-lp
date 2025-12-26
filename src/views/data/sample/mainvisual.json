@@ -1,0 +1,83 @@
+{
+  "mainvisual_simple": {
+    "type": "simple",
+    "heading": {
+      "one": "導入事例"
+    },
+    "text": [
+      "AIOI製品やソリューションをご利用いただき、成果をあげられた事例をご紹介します。"
+    ],
+    "caption": "",
+    "buttons": [
+      {
+        "catch": "キャッチーなコピー",
+        "text": "ダミーのボタンだよ",
+        "design": "capsule",
+        "type": "cv-gradation01",
+        "link": {
+          "href": "#",
+          "target": "_self"
+        },
+        "arrow": "<svg class=\"arrow\" xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 14 14\"><path d=\"M3.33,12.7c-.39-.32-.45-.9-.12-1.29,.04-.04,.08-.08,.12-.12l4.91-4.31L3.33,2.66c-.36-.36-.37-.94-.01-1.3,.04-.04,.09-.08,.14-.12,.44-.32,1.04-.32,1.49,0l5.72,5.03c.39,.32,.45,.9,.12,1.29-.04,.04-.08,.09-.12,.12l-5.72,5.04c-.47,.38-1.15,.38-1.61-.02Z\"/><rect width=\"14\" height=\"14\" style=\"fill:none;\"/></svg>"
+      }
+    ]
+  },
+  "mainvisual_logo": {
+    "type": "logo",
+    "heading": {
+      "one": "導入事例"
+    },
+    "text": [
+      "AIOI製品やソリューションをご利用いただき、成果をあげられた事例をご紹介します。"
+    ],
+    "caption": "",
+    "buttons": [
+      {
+        "catch": "キャッチーなコピー",
+        "text": "ダミーのボタンだよ",
+        "design": "capsule",
+        "type": "cv-gradation01",
+        "link": {
+          "href": "#",
+          "target": "_self"
+        },
+        "arrow": "<svg class=\"arrow\" xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 14 14\"><path d=\"M3.33,12.7c-.39-.32-.45-.9-.12-1.29,.04-.04,.08-.08,.12-.12l4.91-4.31L3.33,2.66c-.36-.36-.37-.94-.01-1.3,.04-.04,.09-.08,.14-.12,.44-.32,1.04-.32,1.49,0l5.72,5.03c.39,.32,.45,.9,.12,1.29-.04,.04-.08,.09-.12,.12l-5.72,5.04c-.47,.38-1.15,.38-1.61-.02Z\"/><rect width=\"14\" height=\"14\" style=\"fill:none;\"/></svg>"
+      }
+    ]
+  }
+  ,
+  "mainvisual_mask": {
+    "type": "mask",
+    "heading": {
+      "one": "導入事例"
+    },
+    "text": [
+      "AIOI製品やソリューションをご利用いただき、成果をあげられた事例をご紹介します。"
+    ],
+    "caption": "",
+    "buttons": [
+      {
+        "catch": "キャッチーなコピー",
+        "text": "ダミーのボタンだよ",
+        "design": "capsule",
+        "type": "cv-gradation01",
+        "link": {
+          "href": "#",
+          "target": "_self"
+        },
+        "arrow": "<svg class=\"arrow\" xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 14 14\"><path d=\"M3.33,12.7c-.39-.32-.45-.9-.12-1.29,.04-.04,.08-.08,.12-.12l4.91-4.31L3.33,2.66c-.36-.36-.37-.94-.01-1.3,.04-.04,.09-.08,.14-.12,.44-.32,1.04-.32,1.49,0l5.72,5.03c.39,.32,.45,.9,.12,1.29-.04,.04-.08,.09-.12,.12l-5.72,5.04c-.47,.38-1.15,.38-1.61-.02Z\"/><rect width=\"14\" height=\"14\" style=\"fill:none;\"/></svg>"
+      }
+    ],
+    "img": {
+      "src": "common/mv_image_sample",
+      "extension": "png",
+      "width": {
+        "pc": 795
+      },
+      "height": {
+        "pc": 470
+      },
+      "alt": "MVダミー"
+    }
+  }
+}

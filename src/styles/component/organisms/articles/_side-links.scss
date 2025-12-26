@@ -1,0 +1,41 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/* =========================================================
+o-side-links
+========================================================= */
+.o-side-links {
+  position: relative;
+
+  &_list {
+    border-bottom: solid 1px var(--color-gray-e5);
+
+    &-item {
+      border-top: solid 1px var(--color-gray-e5);
+    }
+  }
+
+  &_link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: VAL(15) VAL(20);
+    font-size: VAL(14);
+    font-weight: 700;
+    transition: background-color 300ms ease-out;
+
+    @include HOVER {
+      background-color: var(--color-bg);
+
+      i {
+        transform: translateX(5px);
+      }
+    }
+
+    i {
+      display: block;
+      line-height: 0;
+      transition: transform 300ms ease-out;
+    }
+  }
+}

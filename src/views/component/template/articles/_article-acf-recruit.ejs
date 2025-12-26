@@ -1,0 +1,134 @@
+<div class="p-articles-content is-recruit">
+  <% contentData.forEach((val) => { %>
+    <% if(val.main_image) { %>
+      <!-- メイン画像 -->
+      <div class="p-articles-content_main-image">
+        <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+          addClasses: '',
+          addClassesImg: '',
+          pictureType: 'no-media',
+          src: imgPath + val.main_image.img.src,
+          extension: val.main_image.img.extension,
+          width: {
+            pc: val.main_image.img.width.pc,
+          },
+          height: {
+            pc: val.main_image.img.height.pc,
+          },
+          alt: val.main_image.img.alt,
+          lazy: true,
+          async: true 
+        }) %>
+      </div>
+      <% } %>
+    <% if(val.profile) { %>
+    <!-- プロフィール -->
+    <div class="p-articles-content_profile">
+      <div class="p-articles-content_profile-wrap">
+        <% val.profile.list.forEach((item) => { %>
+        <div class="p-articles-content_profile-content">
+          <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+            level: 4,
+            addClasses: '',
+            addClassesIcon: '',
+            addClassesOneText: 'tw-font-bold tw-text-5.5 md:tw-text-7',
+            addClassesTwoText: '',
+            addClassesThreeText: '',
+            icon: false,
+            text: {
+              one: item.job
+            },
+          }) %>
+          <p class="a-text tw-font-bold tw-text-3.5 md:tw-text-4"><%- item.name %></p>
+        </div>
+        <% }) %>
+      </div>
+    </div>
+    <% } %>
+    <% if(val.h2) { %>
+    <% if(val.h2.type == 'normal') { %>
+    <!-- H2見出し -->
+    <h2 class="a-heading tw-font-bold tw-text-6 md:tw-text-8 tw-text-center md:tw-text-left tw-leading-normal"><%- val.h2.text %></h2>
+    <% } else { %>
+    <!-- H2見出し -->
+    <h2 class="a-heading is-type-bottom-border tw-font-bold tw-text-6 md:tw-text-8 tw-leading-normal"><%- val.h2.text %></h2>
+    <% } %>
+    <% } %>
+    <% if(val.h3) { %>
+    <% if(val.h3.type == 'normal') { %> 
+    <!-- H3見出し -->
+    <h3 class="tw-font-bold tw-text-4.5 md:tw-text-5"><%- val.h3.text %></h3>
+    <% } else { %>
+    <!-- H3見出し -->
+    <h3 class="tw-font-bold tw-text-4.5 md:tw-text-5"><%- val.h3.text %></h3>
+    <% } %>
+    <% } %>
+    <% if(val.h4) { %>
+    <% if(val.h4.type == 'normal') { %>
+    <!-- H4見出し -->
+    <h4 class="tw-font-bold tw-text-5"><%- val.h4.text %></h4>
+    <% } else { %>
+    <!-- H4見出し -->
+    <h4 class="tw-font-bold tw-text-5"><%- val.h4 %></h4>
+    <% } %>
+    <% } %>
+    <% if(val.text) { %>
+    <!-- 本文1カラム -->
+    <% val.text.forEach((item) => { %>
+    <p class="a-text tw-text-3.5 md:tw-text-4">
+      <%- item %>
+    </p>
+    <% }) %>
+    <% } %>
+    <% if(val.image) { %>
+    <!-- 画像1カラム -->
+    <div class="p-articles-content_image">
+      <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+        addClasses: '',
+        addClassesImg: '',
+        pictureType: 'no-media',
+        src: imgPath + val.image.img.src,
+        extension: val.image.img.extension,
+        width: {
+          pc: val.image.img.width.pc,
+        },
+        height: {
+          pc: val.image.img.height.pc,
+        },
+        alt: val.image.img.alt,
+        lazy: true,
+        async: true 
+      }) %>
+      <% if(val.image.caption) { %>
+      <p class="a-text tw-text-3 tw-text-[--color-gray-66] tw-leading-snug tw-mt-2">
+        <%- val.image.caption %>
+      </p>
+      <% } %>
+    </div>
+    <% } %>
+    <% if(val.schedule) { %>
+    <!-- 1日のスケジュール -->
+    <div class="p-articles-content_schedule">
+      <div class="p-articles-content_schedule-wrap">
+        <h3 class="p-articles-content_schedule-heading tw-font-bold tw-text-5 md:tw-text-6"><%- val.schedule.h3.text %></h3>
+        <ul class="p-articles-content_schedule-timeline">
+          <% val.schedule.timeline.list.forEach((val) => { %>
+          <li class="p-articles-content_schedule-timeline-item">
+            <div class="p-articles-content_schedule-timeline_line">
+              <div class="p-articles-content_schedule-timeline_dot"></div>
+            </div>
+            <p class="p-articles-content_schedule-timeline-date tw-text-4.5 is-en"><%- val.date %></p>
+            <div class="p-articles-content_schedule-timeline-content">
+              <% val.dl.map((val) => { %>
+              <h4 class="tw-text-4 tw-font-bold"><%- val.dt %></h4>
+              <p class="tw-text-3.5 !tw-mt-2"><%- val.dd %></p>
+              <% }) %>
+            </div>
+          </li>
+          <% }) %>
+        </ul>
+      </div>
+    </div>
+    <% } %>
+  <% }) %>
+</div>

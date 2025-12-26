@@ -1,0 +1,178 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+.o-search-modal {
+  position: relative;
+  padding-right: VAL(24);
+  padding-left: VAL(24);
+
+  &_inner {
+    display: flex;
+    justify-content: center;
+  }
+
+  &_button {
+    width: 100%;
+
+    @include MQ {
+      width: VAL(300);
+
+      .a-button {
+        &.is-content-fit {
+          width: 100%;
+        }
+      }
+    }
+  }
+
+  &_content {
+    &-head {
+      display: flex;
+      flex-direction: column;
+      gap: VAL(12);
+
+      @include MQ {
+        flex-direction: row;
+        gap: VAL(20);
+        align-items: flex-end;
+      }
+
+      .a-heading {
+        svg {
+          width: VAL(24);
+          height: VAL(24);
+        }
+      }
+
+      p {
+        b {
+          font-weight: 700;
+          color: var(--color-primary);
+        }
+      }
+    }
+  }
+
+  &_list {
+    display: grid;
+    grid-template-columns: 1fr;
+    margin-top: VAL(20);
+    border-bottom: solid 1px var(--color-gray-e5);
+
+    @include MQ {
+      margin-top: VAL(32);
+    }
+
+    &-item {
+      display: flex;
+      flex-direction: column;
+      gap: VAL(12);
+      padding: VAL(20) 0;
+      border-top: solid 1px var(--color-gray-e5);
+
+      @include MQ {
+        flex-direction: row;
+        gap: VAL(20);
+        padding: VAL(16) 0;
+      }
+    }
+
+    &-head {
+      display: flex;
+      flex-direction: row;
+      gap: VAL(8);
+
+      @include MQ {
+        flex-direction: column;
+        width: VAL(113);
+      }
+
+      h3 {
+        letter-spacing: normal;
+      }
+
+      &-button {
+        .a-button {
+          font-size: VAL(12);
+          color: var(--color-gray-66);
+          border: solid 1px var(--color-gray-66);
+          border-radius: VAL(5);
+
+          @include MQ("sp") {
+            padding: 0 VAL(8);
+          }
+        }
+      }
+    }
+
+    &-content {
+      flex: 1;
+    }
+
+    &-checkboxes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: VAL(12) VAL(5);
+
+      @include MQ("sp") {
+        gap: VAL(18);
+
+        li {
+          .a-checkbox {
+            span {
+              font-size: VAL(12);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  &_submit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: VAL(24);
+
+    @include MQ {
+      flex-direction: row;
+      margin-top: VAL(30);
+
+      &::after {
+        display: block;
+        flex: 1;
+        content: "";
+      }
+    }
+
+    &-result {
+      flex: 1;
+    }
+
+    &-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: VAL(32);
+      align-items: center;
+
+      @include MQ("sp") {
+        width: 100%;
+      }
+
+      @include MQ {
+        flex-direction: row;
+        gap: VAL(20);
+      }
+
+      &-submit {
+        width: 90%;
+        height: VAL(56);
+
+        @include MQ {
+          width: VAL(220);
+        }
+      }
+    }
+  }
+}

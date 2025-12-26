@@ -1,0 +1,35 @@
+<%# 
+  @param {array} addClasses - コンポーネントに付与するクラス。
+  @param {array} contentData - FAQのデータ。各要素はオブジェクトで、questionとanswerを持つ。
+%>
+
+<div class="o-faq<%= typeof addClasses !== 'undefined' ? ' ' + addClasses : '' %>">
+  <% contentData.forEach((val, index) => { %>
+  <div class="o-faq_list js-accordion">
+    <a href="#" class="o-faq_list-heading js-accordion__button" aria-expanded="false" aria-controls="accordion-content-<%= index %>">
+      <%- val.question %>
+      <span class="o-faq_list-heading-icon"></span>
+    </a>
+    <div class="o-faq_list-content js-accordion__content">
+      <div class="o-faq_list-content-inner">
+        <% val.answer.forEach((item) => { %>
+        <p class="tw-text-3.5 md:tw-text-4">
+          <%- item %>
+        </p>
+        <% }) %>
+        <% if(val.links) { %>
+        <p>
+          <% val.links.forEach((elm) => { %>
+          <a href="<%- elm.href %>" class="a-button is-design-none is-type-text"<%- elm.target == '_blank' ? ' target="_blank"' : '' %>>
+            <span class="a-button_inner">
+              <span class="a-button_text anime-text-line"><%- elm.text %></span><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18"><path d="M18,9C18,4.03,13.97,0,9,0S0,4.03,0,9s4.03,9,9,9h0c4.97,0,9-4.03,9-9ZM6.9,13.31c-.29-.29-.29-.77,0-1.07l3.24-3.24-3.24-3.25c-.27-.32-.22-.8,.1-1.06,.28-.23,.69-.23,.97,0l3.78,3.78c.29,.29,.29,.77,0,1.06l-3.78,3.78c-.3,.29-.77,.28-1.06-.01Z"/></svg>
+            </span>
+          </a>
+          <% }) %>
+        </p>
+        <% } %>
+      </div>
+    </div>
+  </div>
+  <% }) %>
+</div>

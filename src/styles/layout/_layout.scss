@@ -1,0 +1,110 @@
+@use "../global/all" as *;
+@use "sass:meta";
+
+/******************************************************************************
+* layout
+*******************************************************************************/
+.l-wrap {
+  padding-right: VAL(calc(var(--page-wrap-px) * var(--px-multiplication, 1)));
+  padding-left: VAL(calc(var(--page-wrap-px) * var(--px-multiplication, 1)));
+
+  &.is-full {
+    --page-wrap-px: 0;
+  }
+
+  &.is-px-double {
+    --px-multiplication: 2;
+  }
+
+  &.is-px-triple {
+    --px-multiplication: 3;
+  }
+
+  @include MQ {
+    &.md\:is-full {
+      --page-wrap-px: 0;
+    }
+
+    &.md\:is-full-none {
+      --page-wrap-px: VAL(calc(var(--page-wrap-px) * var(--px-multiplication, 1)));
+    }
+
+    &.is-px-double,
+    &.is-px-triple {
+      --px-multiplication: 1;
+    }
+  }
+}
+
+.l-content,
+.l-inner {
+  --px-multiplication: 0;
+
+  width: 100%;
+  padding-right: VAL(calc(var(--page-wrap-px) * var(--px-multiplication, 1)));
+  padding-left: VAL(calc(var(--page-wrap-px) * var(--px-multiplication, 1)));
+  margin-right: auto;
+  margin-left: auto;
+
+  &.is-px {
+    --px-multiplication: 1;
+  }
+
+  &.is-px-double {
+    --px-multiplication: 2;
+  }
+
+  &.is-full {
+    width: auto;
+    margin-right: VAL(calc(var(--page-wrap-px) * var(--px-multiplication, 1) * -1));
+    margin-left: VAL(calc(var(--page-wrap-px) * var(--px-multiplication, 1) * -1));
+  }
+
+  @include MQ {
+    max-width: VAL(var(--content-width, var(--content-width-base)));
+
+    &.md\:is-full-none {
+      width: 100%;
+      margin-right: auto;
+      margin-left: auto;
+    }
+
+    &.md\:is-px {
+      --px-multiplication: 1;
+    }
+
+    &.md\:is-px-double {
+      --px-multiplication: 2;
+    }
+
+    &.md\:is-px-none {
+      --px-multiplication: 0;
+    }
+
+    &.md\:is-full {
+      width: auto;
+      margin-right: VAL(calc(var(--page-wrap-px) * var(--px-multiplication, 1) * -1));
+      margin-left: VAL(calc(var(--page-wrap-px) * var(--px-multiplication, 1) * -1));
+    }
+
+    &.md\:is-w-auto {
+      --content-width: auto;
+    }
+
+    &.md\:is-w-820 {
+      --content-width: 820;
+    }
+
+    &.md\:is-w-1000 {
+      --content-width: 1000;
+    }
+
+    &.md\:is-w-1200 {
+      --content-width: 1200;
+    }
+
+    &.md\:is-w-1400 {
+      --content-width: 1400;
+    }
+  }
+}

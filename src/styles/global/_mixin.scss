@@ -1,0 +1,68 @@
+@use "./variable" as VAR;
+@use "sass:math";
+
+// Media Queries
+
+@mixin MQ($COMPARISON_OPERATOR: "min-width") {
+  @if $COMPARISON_OPERATOR == "sp" {
+    /* stylelint-disable-next-line media-query-no-invalid */
+    @media (max-width: #{VAR.$MD - 1}px) {
+      @content;
+    }
+  } @else if $COMPARISON_OPERATOR == "min-width" {
+    /* stylelint-disable-next-line media-query-no-invalid */
+    @media (min-width: #{VAR.$MD}px) {
+      @content;
+    }
+  } @else {
+    /* stylelint-disable-next-line media-query-no-invalid */
+    @media ($COMPARISON_OPERATOR) {
+      @content;
+    }
+  }
+}
+
+@mixin ONLY_HOVER($VALUE: hover) {
+  /* stylelint-disable-next-line media-query-no-invalid */
+  @media (any-hover: #{$VALUE}) {
+    @content;
+  }
+}
+
+@mixin HOVER() {
+  @media (any-hover: hover) {
+    &:hover {
+      @content;
+    }
+  }
+
+  @media (any-hover: none) {
+    &:active {
+      @content;
+    }
+  }
+}
+
+@mixin FONT_SIZE($SIZE: 16, $UNITS: "rem") {
+  // font-size: $SIZE + px;
+  @if $UNITS == "rem" {
+    font-size: calc(#{$SIZE} / 16 * 1rem);
+  }
+
+  @if $UNITS == "vw" {
+    font-size: calc(#{$SIZE}/#{VAR.$SP_WIDTH_BASE} * 100vw);
+  }
+
+  @if $UNITS == "px" {
+    font-size: calc(#{$SIZE} * 1px);
+  }
+}
+
+@mixin FONT_SP($SIZE) {
+  font-size: max(calc(#{$SIZE}/#{VAR.$SP_WIDTH_BASE} * 100vw), 12px);
+}
+
+@mixin FONT_PC($SIZE) {
+  font-size: $SIZE + px;
+  font-size: calc(#{$SIZE} / 16 * 1rem);
+}

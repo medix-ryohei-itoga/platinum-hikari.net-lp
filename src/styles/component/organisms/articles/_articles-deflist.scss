@@ -1,0 +1,38 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/* =========================================================
+o-articles-deflist
+========================================================= */
+.o-articles-deflist {
+  position: relative;
+  margin-top: VAL(100);
+
+  &_item {
+    padding: VAL(20);
+
+    @include MQ {
+      padding: VAL(20) VAL(15);
+    }
+
+    &:nth-of-type(odd) {
+      background-color: var(--color-bg);
+    }
+
+    &:last-child {
+      border-bottom: solid 1px var(--color-gray-cc);
+    }
+
+    dt {
+      font-weight: 700;
+
+      span {
+        color: var(--color-primary);
+      }
+    }
+
+    dd {
+      margin-top: 0.3em;
+    }
+  }
+}

@@ -1,0 +1,39 @@
+<%# 
+  @param {array} addClasses - コンポーネントに付与するクラス。
+  @param {array} addClassesImg - img に付与するクラス。
+  @param {string} pictureType - | media | no-media | no-picture | mediaを使用するか（レスポンシブにするか）。
+  @param {string} src - 画像のパスとファイル名。拡張子は含まない。
+  @param {string} extension - 拡張子。
+  @param {object} width - 画像の横幅。pcとspの2つの値を持つ。
+  @param {object} height - 画像の高さ。pcとspの2つの値を持つ。
+  @param {string} alt - alt属性の値。
+  @param {boolean} lazy - lazy loading を付与するか。
+  @param {boolean} async - async を付与するか。
+  @param {string} tag - 囲っているタグ
+-%>
+<%
+  typeof pictureType !== 'undefined'? pictureType = pictureType: pictureType = 'media';
+
+  const componentTag = typeof tag !== 'undefined'? tag: 'div';
+-%>
+<% if(pictureType === 'media'){ -%>
+  <<%= componentTag %> class="a-image<%= typeof addClasses !== 'undefined' ? ' ' + addClasses : '' %>">
+    <picture>
+      <source media="(min-width: 751px)" type="image/webp" srcset="<%= src %>.webp" width="<%= width.pc %>" height="<%= height.pc %>">
+      <source media="(max-width: 750px)" type="image/webp" srcset="<%= src %>_sp.webp" width="<%= width.sp %>" height="<%= height.sp %>">
+      <source media="(min-width: 751px)" type="image/<%= extension === 'jpg' ? 'jpeg' : extension %>" srcset="<%= src %>.<%= extension %>" width="<%= width.pc %>" height="<%= height.pc %>">
+      <source media="(max-width: 750px)" type="image/<%= extension === 'jpg' ? 'jpeg' : extension %>" srcset="<%= src %>_sp.<%= extension %>" width="<%= width.sp %>" height="<%= height.sp %>">
+      <img src="<%= src %>.<%= extension %>"<%- typeof addClassesImg !== 'undefined' ? ` class="${addClassesImg}"` : '' %> width="<%= width.pc %>" height="<%= height.pc %>" alt="<%= alt %>" <%- lazy ? 'loading="lazy"' : '' %> <%- async ? 'decoding="async"' : '' %>>
+    </picture>
+  </<%= componentTag %>><% } -%>
+<% if(pictureType === 'no-media'){ -%>
+  <<%= componentTag %> class="a-image<%= typeof addClasses !== 'undefined' ? ' ' + addClasses : '' %>">
+    <picture>
+      <source type="image/webp" srcset="<%= src %>.webp" width="<%= width.pc %>" height="<%= height.pc %>">
+      <img src="<%= src %>.<%= extension %>"<%- typeof addClassesImg !== 'undefined' ? ` class="${addClassesImg}"` : '' %> width="<%= width.sp ? width.sp : width.pc %>" height="<%= height.sp ? height.sp : height.pc %>" alt="<%= alt %>" <%- lazy ? 'loading="lazy"' : '' %> <%- async ? 'decoding="async"' : '' %>>
+    </picture>
+  </<%= componentTag %>><% } -%>
+<% if(pictureType === 'no-picture'){ -%>
+  <<%= componentTag %> class="a-image<%= typeof addClasses !== 'undefined' ? ' ' + addClasses : '' %>">
+    <img src="<%= src %>.<%= extension %>"<%- typeof addClassesImg !== 'undefined' ? ` class="${addClassesImg}"` : '' %> width="<%= width.sp ? width.sp : width.pc %>" height="<%= height.sp ? height.sp : height.pc %>" alt="<%= alt %>" <%- lazy ? 'loading="lazy"' : '' %> <%- async ? 'decoding="async"' : '' %>>
+  </<%= componentTag %>><% } -%>

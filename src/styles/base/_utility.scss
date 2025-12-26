@@ -1,0 +1,18 @@
+@use "../global/all" as *;
+@use "sass:meta";
+
+.pc-only {
+  display: none;
+
+  @include MQ {
+    display: block;
+  }
+}
+
+.sp-only {
+  display: block;
+
+  @include MQ {
+    display: none;
+  }
+}

@@ -1,0 +1,49 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/* =========================================================
+o-relation
+========================================================= */
+
+.o-relation {
+  position: relative;
+
+  &_list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: VAL(20);
+
+    @include MQ {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  &_text {
+    display: flex;
+    gap: VAL(16);
+    align-items: center;
+    justify-content: space-between;
+    margin-top: VAL(8);
+    font-size: VAL(16);
+
+    svg {
+      flex-shrink: 0;
+      fill: var(--color-primary);
+    }
+  }
+
+  &.is-button {
+    .o-relation {
+      &_link {
+        display: block;
+        overflow: hidden;
+        border-radius: VAL(8);
+        box-shadow: 0 VAL(5) VAL(8) 0 rgb(136 157 191 / 40%);
+      }
+
+      &_text {
+        padding: 0 VAL(16) VAL(12);
+      }
+    }
+  }
+}

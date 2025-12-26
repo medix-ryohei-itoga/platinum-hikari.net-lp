@@ -1,0 +1,129 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+.o-function {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: VAL(12);
+
+  &_item {
+    width: 100%;
+    min-width: 0;
+    padding: VAL(40) VAL(24);
+    background-color: var(--color-bg);
+    border-radius: var(--border-radius-m);
+
+    @include MQ {
+      padding: VAL(60) VAL(24);
+    }
+
+    &-inner {
+      width: 100%;
+      max-width: VAL(1000);
+      margin: 0 auto;
+    }
+  }
+}
+
+.o-function-sub {
+  margin-top: VAL(30);
+
+  @include MQ {
+    margin-top: VAL(40);
+  }
+
+  &_list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: VAL(12);
+
+    &:not(:first-child) {
+      margin-top: VAL(20);
+    }
+  }
+
+  &_item {
+    padding: VAL(24);
+    background-color: var(--color-white);
+    border-radius: var(--border-radius-m);
+
+    @include MQ {
+      padding: VAL(30) VAL(100) VAL(30) VAL(30);
+    }
+
+    .o-media-column {
+      &.is-one-third {
+        gap: VAL(20);
+
+        @include MQ {
+          gap: VAL(50);
+        }
+      }
+    }
+  }
+}
+
+.o-function-list {
+  padding: VAL(24);
+  margin-top: VAL(30);
+  background-color: var(--color-white);
+  border-radius: var(--border-radius-m);
+
+  @include MQ {
+    padding: VAL(30);
+    margin-top: VAL(40);
+  }
+
+  &_content {
+    margin-top: VAL(16);
+
+    @include MQ {
+      column-count: 2;
+    }
+
+    li {
+      position: relative;
+      padding-left: 1.1em;
+      margin: 0.5em 0;
+      line-height: 1.6;
+
+      &:not(:last-child) {
+        &::before {
+          position: absolute;
+          top: 0.6em;
+          left: 0;
+          display: block;
+          width: VAL(6);
+          height: VAL(6);
+          content: "";
+          background-color: var(--color-primary);
+          border-radius: 50%;
+        }
+      }
+    }
+  }
+}
+
+.o-functions-text-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: VAL(5);
+
+  li {
+    position: relative;
+    padding-left: 1.1em;
+    line-height: 1.6;
+
+    &::before {
+      position: absolute;
+      top: 0.6em;
+      left: 0;
+      display: block;
+      width: VAL(6);
+      height: VAL(6);
+      content: "";
+      background-color: var(--color-primary);
+      border-radius: 50%;
+    }
+  }
+}

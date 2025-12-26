@@ -1,0 +1,78 @@
+@use "../global/all" as *;
+
+.l-content {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+
+  &.is-w-full {
+    width: auto;
+    margin-right: VAL(-12);
+    margin-left: VAL(-12);
+
+    @include MQ {
+      margin-right: VAL(-20);
+      margin-left: VAL(-20);
+    }
+  }
+
+  &.is-w-max {
+    max-width: none;
+  }
+
+  &.is-w-1820 {
+    max-width: VAL(1820);
+  }
+
+  &.is-w-1800 {
+    max-width: VAL(1800);
+  }
+
+  &.is-w-1520 {
+    max-width: VAL(1520);
+  }
+
+  &.is-w-1500 {
+    max-width: VAL(1500);
+  }
+
+  &.is-w-1440 {
+    max-width: VAL(1440);
+  }
+
+  &.is-w-1400 {
+    max-width: VAL(1400);
+  }
+
+  &.is-w-1200 {
+    max-width: VAL(1200);
+  }
+
+  &.is-w-1000 {
+    max-width: VAL(1000);
+  }
+
+  &.is-w-940 {
+    max-width: VAL(940);
+  }
+
+  &.is-w-820 {
+    max-width: VAL(820);
+  }
+
+  &.is-w-800 {
+    max-width: VAL(800);
+  }
+
+  &.is-pd-x-double {
+    @include MQ("sp") {
+      padding: 0 VAL(12);
+    }
+  }
+
+  &.is-pd-x-triple {
+    @include MQ("sp") {
+      padding: 0 VAL(24);
+    }
+  }
+}

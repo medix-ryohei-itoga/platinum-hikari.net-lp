@@ -1,0 +1,54 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/* =========================================================
+o-articles-cv
+========================================================= */
+.o-articles-cv {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: VAL(30) VAL(20);
+  background-color: var(--color-bg);
+
+  @include MQ {
+    display: block;
+    padding: VAL(40) VAL(40) VAL(60);
+  }
+
+  &_head {
+    margin-right: VAL(40);
+
+    @include MQ {
+      margin-right: 0;
+    }
+  }
+
+  &_title {
+    font-size: VAL(18);
+
+    @include MQ {
+      font-size: VAL(20);
+      text-align: center;
+    }
+  }
+
+  &_content {
+    @include MQ {
+      margin-top: VAL(30);
+    }
+  }
+
+  &_button {
+    width: VAL(306);
+    height: VAL(60);
+    font-size: VAL(16);
+
+    @include MQ {
+      width: 100%;
+      height: VAL(120);
+      font-size: VAL(20);
+    }
+  }
+}

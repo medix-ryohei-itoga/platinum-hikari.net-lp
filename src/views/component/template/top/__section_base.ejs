@@ -1,0 +1,25 @@
+<%# 
+  @param {string} addClasses - コンポーネントのルートに付与するクラス。
+%>
+
+<section class="l-section<%= typeof addClasses !== 'undefined' ? ' ' + addClasses : '' %>">
+  <div class="l-wrap">
+    <div class="l-content is-w-1200">
+      <div class="l-inner">
+        <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+          level: 1,
+          addClasses: 'tw-text-center',
+          addClassesIcon: '',
+          addClassesOneText: 'tw-text-4 tw-font-bold tw-text-[--color-primary] is-en',
+          addClassesTwoText: 'tw-text-6 md:tw-text-9 tw-font-bold',
+          addClassesThreeText: '',
+          icon: false,
+          text: contentData.reason.heading,
+        }) %>
+      </div>
+
+      <div class="l-inner tw-mt-8 md:tw-mt-10"></div>
+    </div>
+  </div>
+</section>
+<!-- /section -->

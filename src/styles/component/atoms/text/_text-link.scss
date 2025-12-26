@@ -1,0 +1,53 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/******************************************************************************
+* text-link
+*******************************************************************************/
+.a-text-link {
+  display: inline-block;
+  color: currentcolor;
+
+  &_inner {
+    display: flex;
+    gap: VAL(5);
+    align-items: center;
+
+    svg {
+      width: 0.9em;
+      fill: currentcolor;
+    }
+  }
+
+  &.is-color-blue {
+    color: var(--color-primary);
+
+    svg {
+      fill: var(--color-primary);
+    }
+  }
+}
+
+.a-box-link {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  background-color: #fff;
+  border: VAL(1) solid var(--color-primary);
+  transition:
+    color 300ms ease-out,
+    background-color 300ms ease-out;
+
+  &.is-current {
+    color: #fff;
+    pointer-events: none;
+    background-color: var(--color-primary);
+  }
+
+  @include HOVER {
+    color: #fff;
+    background-color: var(--color-primary);
+  }
+}

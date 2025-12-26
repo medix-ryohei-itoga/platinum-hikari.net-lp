@@ -1,0 +1,48 @@
+<?php
+global $data;
+$h1_text = "";
+if(isset($data["id"]) && $data["id"] == 'index'){
+  $h1_text = "デフォルトのh1";
+}else{
+  if(isset($data['h1']) && $data['h1']){
+    $h1_text = $data['h1'];
+  }else{
+    if(isset($data['wp']) && $data['wp']){
+      $h1_text = $data["title"];
+    }else{
+      if( isset($data["title"]) ){
+        $h1_text = $data["title"]."｜デフォルトのh1";
+      }
+    }
+  }
+}
+?>
+
+<section class="l-section o-breadcrumb_section tw-pt-4 md:tw-pt-0">
+  <div class="l-wrap">
+    <div class="l-content is-w-1200">
+
+      <div class="l-inner is-pd-x-double">
+        <?php
+          if (isset($data["breadcrumb"])) :
+            $length = count($data["breadcrumb"]);
+            $count = 0;
+        ?>
+        <div class="o-breadcrumb js-breadcrumb">
+          <ul class="o-breadcrumb_list">
+            <?php
+              foreach ($data["breadcrumb"] as $bc) :
+                $count++;
+                $isLast = $count === $length;
+            ?>
+              <li>
+                <a href="<?php echo $bc["url"] ?>" class="o-breadcrumb_link<?php echo $isLast ? " js_seo_bread" : ""?>"><?php echo $bc["name"] == "HOME" ? "トップ" : $bc["name"] ?></a>
+              </li>
+            <?php endforeach; ?>
+          </ul>
+        </div>
+        <?php endif; ?>
+      </div>
+    </div>
+  </div>
+</section>

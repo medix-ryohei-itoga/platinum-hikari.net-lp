@@ -1,0 +1,90 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/* =========================================================
+o-articles-quote
+========================================================= */
+.o-articles-quote {
+  position: relative;
+
+  &:not(:first-child) {
+    margin-top: VAL(20);
+
+    @include MQ {
+      margin-top: VAL(30);
+    }
+  }
+
+  &_inner {
+    position: relative;
+    padding: VAL(30) VAL(20);
+    background-color: var(--color-gray-f4);
+
+    @include MQ {
+      padding: VAL(60) VAL(40);
+    }
+
+    &::before,
+    &::after {
+      position: absolute;
+      width: VAL(18);
+      height: VAL(18);
+      content: "";
+      background-image: url("/assets/img/common/icon/icon_quote.svg");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+
+      @include MQ {
+        width: VAL(20);
+        height: VAL(20);
+      }
+    }
+
+    &::before {
+      top: VAL(30);
+      left: VAL(20);
+
+      @include MQ {
+        top: VAL(30);
+        left: VAL(30);
+      }
+    }
+
+    &::after {
+      right: VAL(20);
+      bottom: VAL(20);
+      transform: rotate(180deg);
+
+      @include MQ {
+        right: VAL(20);
+        bottom: VAL(30);
+      }
+    }
+  }
+
+  &_source {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: VAL(10);
+
+    @include MQ {
+      margin-top: VAL(15);
+      font-size: VAL(12);
+    }
+
+    &-list {
+      display: flex;
+      align-items: center;
+      color: var(--color-gray-99);
+
+      a {
+        color: var(--color-gray-99);
+
+        @include MQ {
+          font-size: VAL(12);
+        }
+      }
+    }
+  }
+}

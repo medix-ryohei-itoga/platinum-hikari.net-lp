@@ -1,0 +1,36 @@
+@use "../global/all" as *;
+
+.l-separate {
+  display: grid;
+  gap: VAL(80);
+
+  @include MQ {
+    &.is-quarter {
+      grid-template-columns: 21% 1fr;
+      gap: 4%;
+    }
+
+    &.is-double {
+      grid-template-columns: 14% 1fr;
+      gap: 7%;
+    }
+
+    &.is-articls {
+      grid-template-columns: 1fr 25%;
+      gap: 6.667%;
+    }
+  }
+
+  & > div {
+    min-width: 0;
+  }
+
+  &.is-top-news {
+    gap: VAL(24);
+
+    @include MQ {
+      grid-template-columns: VAL(200) 1fr;
+      gap: 0;
+    }
+  }
+}

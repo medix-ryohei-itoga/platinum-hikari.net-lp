@@ -1,0 +1,39 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/* =========================================================
+o-side-buttons
+========================================================= */
+.o-side-buttons {
+  position: relative;
+
+  &_list {
+    li {
+      border-top: solid 1px var(--color-gray-e5);
+
+      &:last-child {
+        border-bottom: solid 1px var(--color-gray-e5);
+      }
+    }
+  }
+
+  &_link {
+    display: flex;
+    gap: VAL(20);
+    align-items: center;
+    justify-content: space-between;
+    padding: VAL(14) VAL(12);
+    font-size: VAL(14);
+    font-weight: 700;
+    transition: background-color 300ms ease-out;
+
+    svg {
+      flex-shrink: 0;
+      fill: var(--color-primary);
+    }
+
+    @include HOVER {
+      background-color: var(--color-bg);
+    }
+  }
+}

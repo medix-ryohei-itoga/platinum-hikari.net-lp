@@ -1,0 +1,86 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/* =========================================================
+o-side-accordion
+========================================================= */
+.o-side-accordion {
+  position: relative;
+
+  &_item {
+    border-top: solid 1px var(--color-gray-cc);
+
+    &:last-of-type {
+      border-bottom: solid 1px var(--color-gray-cc);
+    }
+  }
+
+  &_head {
+    position: relative;
+    padding: VAL(20) 0;
+    font-size: VAL(15);
+    line-height: 1.4;
+    cursor: pointer;
+    transition: background-color 400ms ease-out;
+
+    @include MQ {
+      padding: VAL(16) VAL(10);
+      font-size: VAL(16);
+    }
+
+    &::before,
+    &::after {
+      position: absolute;
+      top: 48%;
+      right: VAL(20);
+      display: block;
+      width: VAL(8);
+      height: VAL(2);
+      content: "";
+      background-color: currentcolor;
+      transition: transform 400ms ease-out;
+
+      @include MQ {
+        right: VAL(15);
+      }
+    }
+
+    &::before {
+      transform: rotate(90deg);
+    }
+
+    @include HOVER {
+      background-color: var(--color-gray-f5);
+    }
+
+    &.is-open {
+      &::before {
+        transform: rotate(0);
+      }
+    }
+
+    span {
+      pointer-events: none;
+    }
+  }
+
+  &_content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 400ms ease-out;
+  }
+
+  &_list {
+    padding: 0 VAL(20) VAL(20);
+
+    @include MQ {
+      padding: 0 VAL(20) VAL(20);
+    }
+
+    &-item {
+      &:not(:first-of-type) {
+        margin-top: VAL(5);
+      }
+    }
+  }
+}

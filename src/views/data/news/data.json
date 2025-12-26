@@ -1,0 +1,187 @@
+{
+  "id": "index_news",
+  "dir": "articles",
+  "meta":{
+    "title":"ニュース",
+    "description":"説明文",
+    "keywords":"キーワード",
+    "url":"/news/",
+    "ogp_image": "",
+    "breadcrumb": [
+      {
+        "text": "HOME",
+        "link": {
+          "href": "/",
+          "target": "_self"
+        }
+      },
+      {
+        "text": "ニュース",
+        "link": {
+          "href": "/news/",
+          "target": "_self"
+        }
+      }
+    ]
+  },
+  "mainvisual": {
+    "type": "single",
+    "heading": {
+      "one": "ニュース"
+    },
+    "text": "",
+    "caption": ""
+  },
+  "sort": {
+    "head": {
+      "text": "絞り込む",
+      "icon": {
+        "src": "common/icon/icon_sort",
+        "extension": "svg",
+        "width": {
+          "pc": 18
+        },
+        "height": {
+          "pc": 18
+        },
+        "alt": "アイコン"
+      }
+    },
+    "list": [
+      {
+        "head": "年号",
+        "list": [
+          {
+            "text": "最新15件",
+            "value": "15"
+          },
+          {
+            "text": "2024年",
+            "value": "2024"
+          },
+          {
+            "text": "2023年",
+            "value": "2023"
+          },
+          {
+            "text": "2022年",
+            "value": "2022"
+          },
+          {
+            "text": "2021年",
+            "value": "2021"
+          },
+          {
+            "text": "2020年",
+            "value": "2020"
+          },
+          {
+            "text": "2019年",
+            "value": "2019"
+          }
+        ]
+      },
+      {
+        "head": "カテゴリ",
+        "list": [
+          {
+            "text": "すべて",
+            "value": "all"
+          },
+          {
+            "text": "カテゴリー1",
+            "value": "category1"
+          },
+          {
+            "text": "カテゴリー2",
+            "value": "category2"
+          },
+          {
+            "text": "カテゴリー3",
+            "value": "category3"
+          },
+          {
+            "text": "カテゴリー4",
+            "value": "category4"
+          },
+          {
+            "text": "カテゴリー5",
+            "value": "category5"
+          }
+        ]
+      }
+    ]
+  },
+  "list": [
+    {
+      "link": {
+        "href": "#",
+        "target": "_self"
+      },
+      "category": {
+        "href": "#",
+        "name": "プレスリリース"
+      },
+      "heading": {
+        "one": "ダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキスト"
+      },
+      "date": "2022.12.12"
+    },
+    {
+      "link": {
+        "href": "#",
+        "target": "_self"
+      },
+      "category": {
+        "href": "#",
+        "name": "カテゴリー"
+      },
+      "heading": {
+        "one": "16●●●●グループの事業戦略を発表が入ります。文字量は最大00文字入ります。"
+      },
+      "date": "2022.12.12"
+    },
+    {
+      "link": {
+        "href": "#",
+        "target": "_self"
+      },
+      "category": {
+        "href": "#",
+        "name": "カテゴリー"
+      },
+      "heading": {
+        "one": "16●●●●グループの事業戦略を発表が入ります。文字量は最大00文字入ります。"
+      },
+      "date": "2022.12.12"
+    },
+    {
+      "link": {
+        "href": "#",
+        "target": "_self"
+      },
+      "category": {
+        "href": "#",
+        "name": "カテゴリー"
+      },
+      "heading": {
+        "one": "16●●●●グループの事業戦略を発表が入ります。文字量は最大00文字入ります。"
+      },
+      "date": "2022.12.12"
+    },
+    {
+      "link": {
+        "href": "#",
+        "target": "_self"
+      },
+      "category": {
+        "href": "#",
+        "name": "カテゴリー"
+      },
+      "heading": {
+        "one": "16●●●●グループの事業戦略を発表が入ります。文字量は最大00文字入ります。"
+      },
+      "date": "2022.12.12"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/* =========================================================
+m-table-separate
+========================================================= */
+.m-table-separate {
+  position: relative;
+  width: 100%;
+
+  table {
+    width: 100%;
+    border-spacing: 0;
+    border-collapse: collapse;
+    border: solid VAL(1) var(--color-border-gray);
+
+    thead {
+      th {
+        padding: VAL(10) VAL(20);
+        font-weight: 700;
+        color: var(--color-white);
+        text-align: center;
+        background-color: var(--color-primary);
+        border: solid VAL(1) var(--color-border-gray);
+
+        &:first-child {
+          min-width: VAL(120);
+
+          @include MQ {
+            min-width: VAL(200);
+          }
+        }
+      }
+    }
+
+    tbody {
+      th {
+        padding: VAL(10) VAL(20);
+        font-weight: 700;
+        line-height: 1.6;
+        text-align: left;
+        vertical-align: middle;
+        background-color: var(--color-secondary-bg);
+        border: solid VAL(1) var(--color-border-gray);
+
+        &:first-child {
+          min-width: VAL(120);
+
+          @include MQ {
+            min-width: VAL(200);
+          }
+        }
+      }
+
+      td {
+        padding: VAL(10) VAL(20);
+        font-weight: 400;
+        background-color: var(--color-white);
+        border: solid VAL(1) var(--color-border-gray);
+      }
+    }
+  }
+
+  &.is-style-border {
+    table {
+      border-right: none;
+      border-bottom: solid 1px var(--color-border-gray);
+      border-left: none;
+    }
+
+    th {
+      padding: VAL(24) VAL(20);
+      vertical-align: top;
+      background-color: transparent !important;
+      border-top: solid 1px var(--color-border-gray);
+      border-right: none;
+      border-left: none;
+    }
+
+    td {
+      padding: VAL(24) VAL(20);
+      background-color: transparent !important;
+      border-top: solid 1px var(--color-border-gray);
+      border-right: none;
+      border-left: none;
+    }
+  }
+
+  &.is-sp-block {
+    @include MQ("sp") {
+      table {
+        border-top: none;
+      }
+
+      tr,
+      th,
+      td {
+        display: block;
+      }
+
+      tr {
+        padding: VAL(28) VAL(12);
+        border-top: solid 1px var(--color-border-gray);
+      }
+
+      th {
+        padding: 0;
+        border: none;
+      }
+
+      td {
+        padding: VAL(14) 0 0;
+        border: none;
+      }
+    }
+  }
+}

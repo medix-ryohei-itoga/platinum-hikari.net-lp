@@ -1,0 +1,31 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/******************************************************************************
+* list-dot
+*******************************************************************************/
+
+.o-list-dot {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: VAL(8);
+  padding-left: 1.2em;
+  list-style: none;
+
+  li {
+    position: relative;
+    line-height: 1.5;
+
+    &::before {
+      position: absolute;
+      top: 0.6em;
+      left: -1em;
+      display: block;
+      width: VAL(6);
+      height: VAL(6);
+      content: "";
+      background-color: var(--color-primary);
+      border-radius: 50%;
+    }
+  }
+}

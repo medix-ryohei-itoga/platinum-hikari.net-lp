@@ -1,0 +1,900 @@
+{
+  "template_type": "html",
+  "template_name": "medix2025",
+  "domain": "https://www.medix2025.co.jp",
+  "name": "medix2025.co.jp",
+  "imgPath": "/assets/img/",
+  "default_meta": {
+    "title": "medix2025",
+    "description": "ダミーのディスクリプションです。ダミーのディスクリプションです。ダミーのディスクリプションです。ダミーのディスクリプションです。",
+    "keywords": "ダミー,キーワード,ダミー,キーワード,ダミー,キーワード",
+    "url":"/",
+    "ogp_image": "https://www.medix2025.co.jp/assets/img/common/ogp.png",
+    "x": {
+      "card": "summary_large_image"
+    }
+  },
+  "header": {
+    "logo": {
+      "img": {
+        "src": "common/logo",
+        "extension": "svg",
+        "width": {
+          "pc": 147,
+          "sp": 147
+        },
+        "height": {
+          "pc": 24,
+          "sp": 24
+        },
+        "alt": "プラチナ光ロゴ"
+      },
+      "link": {
+        "href": "/",
+        "target": "_self"
+      }
+    },
+    "actions": {
+      "tel": {
+        "caption": "受付時間 平日9時～18時",
+        "text": "0120-000-000",
+        "link": {
+          "href": "tel:0120-000-000"
+        }
+      },
+      "buttons": [
+        {
+          "text": "無料で相談する",
+          "link": {
+            "href": "/contact/",
+            "target": "_blank"
+          },
+          "design": "capsule",
+          "type": "cv-primary" 
+        }
+      ]
+    }
+  },
+  "footer": {
+    "float_cv": {
+      "img": {
+        "src": "common/float_button",
+        "extension": "svg",
+        "width": {
+          "pc": 60
+        },
+        "height": {
+          "pc": 238
+        },
+        "alt": "カタログダウンロード"
+      },
+      "link": {
+        "href": "/download/",
+        "target": "_blank"
+      }
+    },
+    "logo": {
+      "img": {
+        "src": "common/logo_white",
+        "extension": "svg",
+        "width": {
+          "pc": 214,
+          "sp": 214
+        },
+        "height": {
+          "pc": 35,
+          "sp": 35
+        },
+        "alt": "medix2025ロゴ"
+      },
+      "link": {
+        "href": "/",
+        "target": "_self"
+      }
+    },
+    "lang": [
+      {
+        "text": "JP",
+        "id": "ja",
+        "link": {
+          "href": "/",
+          "target": "_self"
+        }
+      },
+      {
+        "text": "EN",
+        "id": "en",
+        "link": {
+          "href": "#",
+          "target": "_self"
+        }
+      }
+    ],
+    "address": {
+      "text": "〇〇〇〇〇〇〇〇株式会社<br>XXXXXXX Co., Ltd."
+    },
+    "actions": {
+      "buttons": [
+        {
+          "text": "お問い合わせ",
+          "link": {
+            "href": "/contact/",
+            "target": "_blank"
+          },
+          "design": "capsule",
+          "type": "cv-primary" 
+        }
+      ]
+    },
+    "sitemap": {
+      "cols": [
+        {
+          "rows": [
+            {
+              "text": "私たちが大切にしていること",
+              "link": {
+                "href": "/about/",
+                "target": "_self"
+              }
+            },
+            {
+              "text": "事業紹介",
+              "link": {
+                "href": "/business/",
+                "target": "_self"
+              },
+              "child": [
+                {
+                  "text": "ブランド紹介",
+                  "link": {
+                    "href": "/company/brand/",
+                    "target": "_self"
+                  }
+                },
+                {
+                  "text": "事業の特長",
+                  "link": {
+                    "href": "/company/features/",
+                    "target": "_self"
+                  }
+                },
+                {
+                  "text": "海外事業について",
+                  "link": {
+                    "href": "/company/global/",
+                    "target": "_self"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "rows": [
+            {
+              "text": "企業情報",
+              "link": {
+                "href": "/company/",
+                "target": "_self"
+              },
+              "child": [
+                {
+                  "text": "トップメッセージ",
+                  "link": {
+                    "href": "/company/message/",
+                    "target": "_self"
+                  }
+                },
+                {
+                  "text": "企業理念",
+                  "link": {
+                    "href": "/company/philosophy/",
+                    "target": "_self"
+                  }
+                },
+                {
+                  "text": "会社概要",
+                  "link": {
+                    "href": "/company/outline/",
+                    "target": "_self"
+                  }
+                },
+                {
+                  "text": "グループ会社",
+                  "link": {
+                    "href": "/company/group/",
+                    "target": "_self"
+                  }
+                },
+                {
+                  "text": "役員体制",
+                  "link": {
+                    "href": "/company/executives/",
+                    "target": "_self"
+                  }
+                },
+                {
+                  "text": "沿革",
+                  "link": {
+                    "href": "/company/history/",
+                    "target": "_self"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "rows": [
+            {
+              "text": "サステナビリティ",
+              "link": {
+                "href": "/sustainability/",
+                "target": "_self"
+              },
+              "child": [
+                {
+                  "text": "CSR活動レポート",
+                  "link": {
+                    "href": "/sustainability/csr/",
+                    "target": "_self"
+                  }
+                },
+                {
+                  "text": "ESGへの取り組み",
+                  "link": {
+                    "href": "/sustainability/esg/",
+                    "target": "_self"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "rows": [
+            {
+              "text": "ニュースリリース",
+              "link": {
+                "href": "/news/",
+                "target": "_self"
+              }
+            },
+            {
+              "text": "採用情報",
+              "link": {
+                "href": "#",
+                "target": "_blank"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "other": [
+      {
+        "text": "サイトマップ",
+        "link": {
+          "href": "/sitemap/",
+          "target": "_self"
+        }
+      },
+      {
+        "text": "プライバシーポリシー",
+        "link": {
+          "href": "/privacy/",
+          "target": "_self"
+        }
+      },
+      {
+        "text": "サイトポリシー/クッキーポリシー",
+        "link": {
+          "href": "/sitepolicy/",
+          "target": "_self"
+        }
+      }
+    ],
+    "company_name": {
+      "text": "〇〇〇〇〇〇〇〇株式会社"
+    },
+    "copyright": "© XXXXXXX Co., Ltd. All rights reserved."
+  },
+  "common_middle_cta": {
+    "heading": {
+      "one": "お問い合わせ・<br class=\"sp-only\">無料相談はこちら"
+    },
+    "text": [
+      "お気軽にお問い合わせください。"
+    ],
+    "buttons": [
+      {
+        "text": "お問い合わせ",
+        "link": {
+          "href": "/contact/",
+          "target": "_blank"
+        },
+        "design": "capsule",
+        "type": "cv-gradation01" 
+      }
+    ],
+    "img": {
+      "src": "common/middle_cv_bg",
+      "extension": "png",
+      "width": {
+        "pc": 1000
+      },
+      "height": {
+        "pc": 188
+      },
+      "alt": ""
+    }
+  },
+  "company_relation": {
+    "heading": {
+      "one": "企業情報についてもっと知る"
+    },
+    "list": [
+      {
+        "id": "company_about",
+        "img": {
+          "src": "common/relation_comapny_about",
+          "extension": "png",
+          "width": {
+            "pc": 235
+          },
+          "height": {
+            "pc": 100
+          },
+          "alt": "会社概要"
+        },
+        "text": "会社概要",
+        "link": {
+          "href": "/company/about/",
+          "target": "_self"
+        }
+      },
+      {
+        "id": "company_history",
+        "img": {
+          "src": "common/relation_comapny_history",
+          "extension": "png",
+          "width": {
+            "pc": 235
+          },
+          "height": {
+            "pc": 100
+          },
+          "alt": "沿革"
+        },
+        "text": "沿革",
+        "link": {
+          "href": "/company/history/",
+          "target": "_self"
+        }
+      },
+      {
+        "id": "company_branch",
+        "img": {
+          "src": "common/relation_comapny_branch",
+          "extension": "png",
+          "width": {
+            "pc": 235
+          },
+          "height": {
+            "pc": 100
+          },
+          "alt": "グループ会社"
+        },
+        "text": "グループ会社",
+        "link": {
+          "href": "/company/branch/",
+          "target": "_self"
+        }
+      },
+      {
+        "id": "company_sustainability",
+        "img": {
+          "src": "common/relation_comapny_sustainability",
+          "extension": "png",
+          "width": {
+            "pc": 235
+          },
+          "height": {
+            "pc": 100
+          },
+          "alt": "サステナビリティ"
+        },
+        "text": "サステナビリティ",
+        "link": {
+          "href": "/company/sustainability/",
+          "target": "_self"
+        }
+      }
+    ],
+    "sub_list": [
+      {
+        "text": "会社案内PDF",
+        "link": {
+          "href": "#",
+          "target": "_self"
+        }
+      },
+      {
+        "text": "採用情報",
+        "link": {
+          "href": "#",
+          "target": "_self"
+        }
+      },
+      {
+        "text": "ニュース",
+        "link": {
+          "href": "/news/",
+          "target": "_self"
+        }
+      }
+    ]
+  },
+  "footer_relation": {
+    "list": [
+      {
+        "img": {
+          "src": "common/relation_footer_company",
+          "extension": "png",
+          "width": {
+            "pc": 86
+          },
+          "height": {
+            "pc": 68
+          },
+          "alt": "企業情報イメージ"
+        },
+        "text": "企業情報",
+        "link": {
+          "href": "/company/",
+          "target": "_self"
+        }
+      },
+      {
+        "img": {
+          "src": "common/relation_footer_business",
+          "extension": "png",
+          "width": {
+            "pc": 86
+          },
+          "height": {
+            "pc": 68
+          },
+          "alt": "事業紹介イメージ"
+        },
+        "text": "事業紹介",
+        "link": {
+          "href": "/business/",
+          "target": "_self"
+        }
+      },
+      {
+        "img": {
+          "src": "common/relation_footer_sustainability",
+          "extension": "png",
+          "width": {
+            "pc": 86
+          },
+          "height": {
+            "pc": 68
+          },
+          "alt": "サステナビリティイメージ"
+        },
+        "text": "サステナビリティ",
+        "link": {
+          "href": "/sustainability/",
+          "target": "_self"
+        }
+      },
+      {
+        "img": {
+          "src": "common/relation_footer_recruit",
+          "extension": "png",
+          "width": {
+            "pc": 86
+          },
+          "height": {
+            "pc": 68
+          },
+          "alt": "採用情報イメージ"
+        },
+        "text": "採用情報",
+        "link": {
+          "href": "#",
+          "target": "_self"
+        }
+      }
+    ]
+  },
+  "relation": [
+    {
+      "heading": {
+        "one": "企業情報をもっと知る"
+      },
+      "list": [
+        {
+          "img": {
+            "src": "common/relation_company_fig01",
+            "extension": "png",
+            "width": {
+              "pc": 235
+            },
+            "height": {
+              "pc": 100
+            },
+            "alt": "イメージ"
+          },
+          "link": {
+            "href": "/company/",
+            "target": "_self"
+          },
+          "text": "企業情報TOP"
+        },
+        {
+          "img": {
+            "src": "common/relation_company_fig02",
+            "extension": "png",
+            "width": {
+              "pc": 235
+            },
+            "height": {
+              "pc": 100
+            },
+            "alt": "イメージ"
+          },
+          "link": {
+            "href": "/company/message/",
+            "target": "_self"
+          },
+          "text": "トップメッセージ"
+        },
+        {
+          "img": {
+            "src": "common/relation_company_fig03",
+            "extension": "png",
+            "width": {
+              "pc": 235
+            },
+            "height": {
+              "pc": 100
+            },
+            "alt": "イメージ"
+          },
+          "link": {
+            "href": "/company/philosophy/",
+            "target": "_self"
+          },
+          "text": "企業理念"
+        },
+        {
+          "img": {
+            "src": "common/relation_company_fig04",
+            "extension": "png",
+            "width": {
+              "pc": 235
+            },
+            "height": {
+              "pc": 100
+            },
+            "alt": "イメージ"
+          },
+          "link": {
+            "href": "/company/outline/",
+            "target": "_self"
+          },
+          "text": "会社概要"
+        },
+        {
+          "img": {
+            "src": "common/relation_company_fig05",
+            "extension": "png",
+            "width": {
+              "pc": 235
+            },
+            "height": {
+              "pc": 100
+            },
+            "alt": "イメージ"
+          },
+          "link": {
+            "href": "/company/group/",
+            "target": "_self"
+          },
+          "text": "グループ会社"
+        },
+        {
+          "img": {
+            "src": "common/relation_company_fig06",
+            "extension": "png",
+            "width": {
+              "pc": 235
+            },
+            "height": {
+              "pc": 100
+            },
+            "alt": "イメージ"
+          },
+          "link": {
+            "href": "/company/executives/",
+            "target": "_self"
+          },
+          "text": "役員体制"
+        },
+        {
+          "img": {
+            "src": "common/relation_company_fig07",
+            "extension": "png",
+            "width": {
+              "pc": 235
+            },
+            "height": {
+              "pc": 100
+            },
+            "alt": "イメージ"
+          },
+          "link": {
+            "href": "/company/history/",
+            "target": "_self"
+          },
+          "text": "沿革"
+        }
+      ]
+    },
+    {
+      "heading": {
+        "one": "サステナビリティをもっと知る"
+      },
+      "list": [
+        {
+          "img": {
+            "src": "common/relation_sustainability_fig01",
+            "extension": "png",
+            "width": {
+              "pc": 235
+            },
+            "height": {
+              "pc": 100
+            },
+            "alt": "イメージ"
+          },
+          "link": {
+            "href": "/sustainability/",
+            "target": "_self"
+          },
+          "text": "サステナビリティTOP"
+        },
+        {
+          "img": {
+            "src": "common/relation_sustainability_fig02",
+            "extension": "png",
+            "width": {
+              "pc": 235
+            },
+            "height": {
+              "pc": 100
+            },
+            "alt": "イメージ"
+          },
+          "link": {
+            "href": "/sustainability/policy/",
+            "target": "_self"
+          },
+          "text": "トップメッセージ"
+        },
+        {
+          "img": {
+            "src": "common/relation_sustainability_fig03",
+            "extension": "png",
+            "width": {
+              "pc": 235
+            },
+            "height": {
+              "pc": 100
+            },
+            "alt": "イメージ"
+          },
+          "link": {
+            "href": "/sustainability/policy/#su-policy",
+            "target": "_self"
+          },
+          "text": "サステナビリティ方針"
+        },
+        {
+          "img": {
+            "src": "common/relation_sustainability_fig04",
+            "extension": "png",
+            "width": {
+              "pc": 235
+            },
+            "height": {
+              "pc": 100
+            },
+            "alt": "イメージ"
+          },
+          "link": {
+            "href": "/sustainability/materiality/",
+            "target": "_self"
+          },
+          "text": "マテリアリティ"
+        },
+        {
+          "img": {
+            "src": "common/relation_sustainability_fig05",
+            "extension": "png",
+            "width": {
+              "pc": 235
+            },
+            "height": {
+              "pc": 100
+            },
+            "alt": "イメージ"
+          },
+          "link": {
+            "href": "/sustainability/environment/",
+            "target": "_self"
+          },
+          "text": "環境"
+        },
+        {
+          "img": {
+            "src": "common/relation_sustainability_fig06",
+            "extension": "png",
+            "width": {
+              "pc": 235
+            },
+            "height": {
+              "pc": 100
+            },
+            "alt": "イメージ"
+          },
+          "link": {
+            "href": "/sustainability/social/",
+            "target": "_self"
+          },
+          "text": "社会"
+        },
+        {
+          "img": {
+            "src": "common/relation_sustainability_fig07",
+            "extension": "png",
+            "width": {
+              "pc": 235
+            },
+            "height": {
+              "pc": 100
+            },
+            "alt": "イメージ"
+          },
+          "link": {
+            "href": "/sustainability/governance/",
+            "target": "_self"
+          },
+          "text": "ガバナンス"
+        },
+        {
+          "img": {
+            "src": "common/relation_sustainability_fig08",
+            "extension": "png",
+            "width": {
+              "pc": 235
+            },
+            "height": {
+              "pc": 100
+            },
+            "alt": "イメージ"
+          },
+          "link": {
+            "href": "/sustainability/",
+            "target": "_self"
+          },
+          "text": "ダミー"
+        }
+      ]
+    },
+    {
+      "heading": {
+        "one": "事業紹介をもっと知る"
+      },
+      "list": [
+        {
+          "img": {
+            "src": "common/relation_business_fig01",
+            "extension": "png",
+            "width": {
+              "pc": 235
+            },
+            "height": {
+              "pc": 100
+            },
+            "alt": "イメージ"
+          },
+          "link": {
+            "href": "/business/",
+            "target": "_self"
+          },
+          "text": "事業紹介TOP"
+        },
+        {
+          "img": {
+            "src": "common/relation_business_fig02",
+            "extension": "png",
+            "width": {
+              "pc": 235
+            },
+            "height": {
+              "pc": 100
+            },
+            "alt": "イメージ"
+          },
+          "link": {
+            "href": "/business/brand/",
+            "target": "_self"
+          },
+          "text": "ブランド紹介"
+        },
+        {
+          "img": {
+            "src": "common/relation_business_fig03",
+            "extension": "png",
+            "width": {
+              "pc": 235
+            },
+            "height": {
+              "pc": 100
+            },
+            "alt": "イメージ"
+          },
+          "link": {
+            "href": "/business/features/",
+            "target": "_self"
+          },
+          "text": "事業の特長"
+        },
+        {
+          "img": {
+            "src": "common/relation_business_fig04",
+            "extension": "png",
+            "width": {
+              "pc": 235
+            },
+            "height": {
+              "pc": 100
+            },
+            "alt": "イメージ"
+          },
+          "link": {
+            "href": "/business/global/",
+            "target": "_self"
+          },
+          "text": "海外事業について"
+        },
+        {
+          "img": {
+            "src": "common/relation_business_fig05",
+            "extension": "png",
+            "width": {
+              "pc": 235
+            },
+            "height": {
+              "pc": 100
+            },
+            "alt": "イメージ"
+          },
+          "link": {
+            "href": "/business/resource/",
+            "target": "_self"
+          },
+          "text": "人財力について"
+        }
+      ]
+    }
+  ],
+  "icon_svg": {
+    "arrow": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 14 14\"><path d=\"M3.33,12.7c-.39-.32-.45-.9-.12-1.29,.04-.04,.08-.08,.12-.12l4.91-4.31L3.33,2.66c-.36-.36-.37-.94-.01-1.3,.04-.04,.09-.08,.14-.12,.44-.32,1.04-.32,1.49,0l5.72,5.03c.39,.32,.45,.9,.12,1.29-.04,.04-.08,.09-.12,.12l-5.72,5.04c-.47,.38-1.15,.38-1.61-.02Z\"></path><rect width=\"14\" height=\"14\" style=\"fill:none;\"></rect></svg>"
+  }
+}

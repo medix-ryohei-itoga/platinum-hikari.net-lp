@@ -1,0 +1,400 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/******************************************************************************
+* button
+*******************************************************************************/
+.a-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  line-height: 1.6;
+  text-align: center;
+  transition:
+    background-color var(--anime-duration) var(--anime-function),
+    color var(--anime-duration) var(--anime-function),
+    border-color var(--anime-duration) var(--anime-function),
+    box-shadow var(--anime-duration) var(--anime-function);
+
+  &.is-left {
+    justify-content: flex-start;
+    min-height: VAL(56);
+    padding: VAL(10) VAL(24);
+    text-align: left;
+
+    .a-button_inner {
+      .a-button_text {
+        & + svg {
+          position: absolute;
+          top: 50%;
+          right: VAL(16);
+          transition: transform var(--anime-duration) var(--anime-function);
+          translate: 0 -50%;
+
+          @include MQ {
+            right: VAL(16);
+          }
+        }
+      }
+    }
+  }
+
+  .icon {
+    position: absolute;
+    top: 50%;
+    left: VAL(16);
+    fill: var(--color-primary);
+    transform: translateY(-50%);
+  }
+
+  small {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: VAL(13);
+
+    svg {
+      &:not(:first-child) {
+        transform: scaleX(-1);
+      }
+    }
+  }
+
+  // &_inner {
+  //   svg {
+  //     transition: transform var(--anime-duration) var(--anime-function);
+  //   }
+  // }
+
+  &.is-content-fit {
+    gap: VAL(32);
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    min-height: VAL(48);
+    padding: VAL(12) VAL(30);
+    text-align: left;
+
+    @include MQ("sp") {
+      min-width: VAL(168);
+    }
+
+    .a-button_inner {
+      display: flex;
+      gap: VAL(12);
+      align-items: center;
+
+      svg {
+        flex-shrink: 0;
+      }
+    }
+  }
+
+  &.is-right-arrow {
+    padding: 0 VAL(44);
+
+    .a-button_inner {
+      svg {
+        position: absolute;
+        top: 50%;
+        right: VAL(16);
+        transform: translateY(-50%);
+      }
+    }
+  }
+
+  @include MQ {
+    &.md\:is-left {
+      justify-content: flex-start;
+      text-align: left;
+    }
+  }
+
+  &.is-design {
+    &-square {
+      border-radius: VAL(5);
+    }
+
+    &-capsule {
+      border-radius: VAL(100);
+    }
+
+    &-none {
+      gap: VAL(8);
+      width: fit-content;
+      line-height: 1.8;
+      text-align: left;
+      border-radius: 0;
+
+      --change-color-bg: transparent;
+
+      .a-button_inner {
+        display: inline-block;
+        gap: VAL(2);
+
+        @include MQ {
+          display: inline-block;
+          gap: VAL(6);
+        }
+
+        svg {
+          display: inline-block;
+          margin: 0 0.2em;
+          vertical-align: baseline;
+          fill: var(--color-primary);
+        }
+      }
+    }
+  }
+
+  &.is-type {
+    &-solid {
+      color: var(--color-black);
+      background-color: var(--color-button-primary);
+      border: solid VAL(1) var(--color-button-primary);
+      box-shadow: var(--color-button-shadow01);
+
+      --change-color-bg: var(--color-white);
+      --change-color-text: var(--color-button-solid);
+      --change-color-fill: var(--color-button-solid);
+      --change-color-border: var(--color-button-solid);
+
+      svg {
+        fill: var(--color-white);
+      }
+    }
+
+    &-solid02 {
+      color: var(--color-button-solid);
+      background-color: var(--color-white);
+      border: solid VAL(1) var(--color-white);
+
+      --change-color-bg: var(--color-button-solid);
+      --change-color-text: var(--color-white);
+      --change-color-fill: var(--color-white);
+      --change-color-border: var(--color-button-solid);
+
+      svg {
+        fill: var(--color-white);
+      }
+    }
+
+    &-border {
+      color: var(--color-button-solid);
+      background-color: transparent;
+      border: solid VAL(1) var(--color-secondary);
+
+      // box-shadow: 0 3px 5px rgba($color: #000, $alpha: 12%);
+
+      svg {
+        fill: var(--color-secondary);
+      }
+
+      --change-color-bg: var(--color-secondary);
+      --change-color-text: var(--color-button-solid);
+      --change-color-fill: var(--color-button-solid);
+      --change-color-border: var(--color-secondary);
+    }
+
+    &-border02 {
+      color: var(--color-button-solid);
+      background-color: var(--color-white);
+      border: solid VAL(1) var(--color-gray-e5);
+      box-shadow: 0 3px 5px rgb(0 0 0 / 12%);
+
+      .a-button_text {
+        @include MQ {
+          transform: translateY(VAL(1));
+        }
+      }
+
+      svg {
+        fill: var(--color-primary);
+      }
+
+      --change-color-bg: var(--color-primary);
+      --change-color-text: var(--color-white);
+      --change-color-fill: var(--color-white);
+      --change-color-border: var(--color-primary);
+    }
+
+    &-border03 {
+      color: var(--color-black);
+      background-color: var(--color-white);
+      border: solid VAL(2) var(--color-primary);
+
+      svg {
+        fill: var(--color-primary);
+      }
+
+      --change-color-bg: var(--color-primary);
+      --change-color-text: var(--color-white);
+      --change-color-fill: var(--color-white);
+      --change-color-border: var(--color-primary);
+    }
+
+    &-border-white {
+      color: var(--color-white);
+      background-color: transparent;
+      border: solid VAL(1) var(--color-white);
+
+      svg {
+        fill: var(--color-white);
+      }
+
+      --change-color-bg: var(--color-primary);
+      --change-color-text: var(--color-white);
+      --change-color-fill: var(--color-white);
+      --change-color-border: var(--color-primary);
+    }
+
+    &-gradation01 {
+      color: var(--color-white);
+      background-image: var(--color-button-gradient03);
+      background-position: 0 0;
+      background-size: 200% 100%;
+      transition: background-position var(--anime-duration) var(--anime-function);
+
+      --change-color-text: var(--color-white);
+      --change-color-fill: var(--color-white);
+
+      svg {
+        fill: var(--color-white);
+      }
+
+      @include HOVER {
+        background-position: -100% 0;
+      }
+    }
+
+    &-gradation02 {
+      color: var(--color-white);
+      background-image: var(--color-button-gradient04);
+      background-position: 0 0;
+      background-size: 200% 100%;
+      transition: background-position var(--anime-duration) var(--anime-function);
+
+      --change-color-text: var(--color-white);
+      --change-color-fill: var(--color-white);
+
+      svg {
+        fill: var(--color-white);
+      }
+
+      @include HOVER {
+        background-position: -100% 0;
+      }
+    }
+
+    &-flex {
+      color: var(--color-button-solid);
+      background-color: var(--color-white);
+      border: solid VAL(1) var(--color-white);
+      box-shadow: var(--color-button-shadow01);
+
+      svg {
+        fill: var(--color-primary);
+      }
+
+      --change-color-bg: var(--color-primary);
+      --change-color-text: var(--color-white);
+      --change-color-fill: var(--color-white);
+      --change-color-border: var(--color-primary);
+    }
+
+    &-text {
+      --change-color-bg: transparent;
+
+      svg {
+        fill: var(--color-primary);
+      }
+    }
+
+    &-cv-primary {
+      color: var(--color-black);
+      background-color: var(--color-button-primary);
+      border: solid VAL(1) var(--color-button-primary);
+      box-shadow: var(--color-button-shadow01);
+
+      svg {
+        fill: var(--color-button-solid);
+      }
+
+      --change-color-text: var(--color-button-solid);
+      --change-color-fill: var(--color-button-solid);
+      --change-color-border: var(--color-cv-primary);
+    }
+
+    &-cv-secondary {
+      color: var(--color-button-solid);
+      background-color: var(--color-cv-secondary);
+      border: solid VAL(1) var(--color-cv-secondary);
+      box-shadow: 0 3px 2px var(--color-cv-secondary-shadow);
+
+      svg {
+        fill: var(--color-white);
+      }
+
+      --change-color-text: var(--color-cv-secondary);
+      --change-color-fill: var(--color-cv-secondary);
+      --change-color-border: var(--color-cv-secondary);
+    }
+
+    &-cv-gradation01 {
+      color: var(--color-white);
+      background-image: var(--color-button-gradient01);
+      background-position: 0 0;
+      background-size: 200% 100%;
+      transition: background-position var(--anime-duration) var(--anime-function);
+
+      --change-color-text: var(--color-white);
+      --change-color-fill: var(--color-white);
+
+      svg {
+        fill: var(--color-white);
+      }
+
+      @include HOVER {
+        background-position: -100% 0;
+      }
+    }
+
+    &-cv-gradation02 {
+      color: var(--color-white);
+      background-image: var(--color-button-gradient02);
+      background-position: 0 0;
+      background-size: 200% 100%;
+      transition: background-position var(--anime-duration) var(--anime-function);
+
+      --change-color-text: var(--color-white);
+      --change-color-fill: var(--color-white);
+
+      svg {
+        fill: var(--color-white);
+      }
+
+      @include HOVER {
+        background-position: -100% 0;
+      }
+    }
+  }
+
+  @include HOVER {
+    color: var(--color-black);
+    background-color: var(--color-button-primary);
+    border-color: var(--color-button-primary);
+
+    svg {
+      fill: var(--change-color-fill);
+    }
+
+    .a-button-text {
+      & + svg {
+        transform: translateX(var(--change-translate-x));
+      }
+    }
+  }
+}

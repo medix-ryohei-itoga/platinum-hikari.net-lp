@@ -1,0 +1,87 @@
+<%# 
+  @param {string} addClasses - コンポーネントのルートに付与するクラス。
+%>
+
+<section class="l-section p-topics tw-overflow-hidden<%= typeof addClasses !== 'undefined' ? ' ' + addClasses : '' %>">
+  <div class="l-wrap">
+    <div class="l-content is-w-1200">
+      <div class="l-inner">
+        <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+          level: 2,
+          addClasses: 'tw-text-center',
+          addClassesIcon: '',
+          addClassesOneText: 'tw-text-4 tw-font-bold tw-text-[--color-primary] is-en',
+          addClassesTwoText: 'tw-text-6 md:tw-text-9 tw-font-bold',
+          addClassesThreeText: '',
+          icon: false,
+          text: contentData.heading,
+        }) %>
+      </div>
+
+      <div class="l-inner tw-mt-8 md:tw-mt-14 tw-px-20 md:tw-px-0">
+        <section  class="splide is-shadow js-basic-slide" aria-label="TOPICS" data-perpage="4" data-gap="1.8rem" data-gapsp="0.8rem" data-only="">
+          <div class="splide__track">
+            <ul class="splide__list">
+              <% contentData.list.forEach((val) => { %>
+              <li class="splide__slide">
+                <div class="o-slide-pickup_item">
+                  <a href="<%= val.link.url %>" class="o-slide-pickup_link"<% val.link.target == "_blank" ? " target=\"_blank\"" : "" %>>
+                    <div class="o-slide-pickup_visual anime-scale">
+                      <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+                        addClasses: '',
+                        addClassesImg: '',
+                        pictureType: 'no-media',
+                        src: imgPath + val.img.src,
+                        extension: val.img.extension,
+                        width: {
+                          pc: val.img.width.pc,
+                        },
+                        height: {
+                          pc: val.img.height.pc,
+                        },
+                        alt: val.img.alt,
+                        lazy: false,
+                        async: false 
+                      }) %>
+                    </div>
+                    <div class="o-slide-pickup_content tw-mt-3">
+                      <p class="a-text tw-font-bold">
+                        <%- val.text %>
+                      </p>
+                    </div>
+                  </a>
+                </div>
+              </li>
+              <% }) %>
+            </ul>
+          </div>
+
+          <div class="splide__arrows"></div>
+
+          <div class="splide__progress js-progress" style="counter-reset: number 1;">
+            <div class="splide__progress__bar">
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="l-inner tw-mt-10 md:tw-mt-15 is-pd-x-double">
+        <div class="tw-flex tw-justify-center tw-gap-3">
+          <% contentData.buttons.forEach((val) => { %>
+            <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
+              tag: 'a',
+              addClasses: `is-border is-content-fit is-design-${val.design} is-type-${val.type} tw-font-bold`,
+              addClassesInner: '',
+              href: val.link.href,
+              arrow:'\<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">\<path d="M11.24,7.36L6.03,2.15c-.34-.34-.93-.34-1.27,0-.17,.17-.26,.4-.26,.64s.09,.47,.26,.64l4.57,4.57-4.57,4.57c-.17,.17-.26,.4-.26,.64s.09,.47,.26,.64c.17,.17,.4,.26,.64,.26s.47-.09,.64-.26l5.21-5.21c.35-.35,.35-.92,0-1.27Z"/>\<rect width="16" height="16" style="fill:none;"/>\</svg>',
+              text: val.text,
+              icon:false,
+              target: val.link.target,
+            }) %>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- /section -->

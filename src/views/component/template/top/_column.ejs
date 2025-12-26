@@ -1,0 +1,144 @@
+<%# 
+  @param {string} addClasses - コンポーネントのルートに付与するクラス。
+%>
+
+<section class="l-section p-column<%= typeof addClasses !== 'undefined' ? ' ' + addClasses : '' %>">
+  <div class="l-wrap">
+    <div class="l-content is-w-1200">
+      <div class="l-inner">
+        <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+          level: 1,
+          addClasses: 'tw-text-center',
+          addClassesIcon: '',
+          addClassesOneText: 'tw-text-4 tw-font-bold tw-text-[--color-primary] is-en',
+          addClassesTwoText: 'tw-text-6 md:tw-text-9 tw-font-bold',
+          addClassesThreeText: '',
+          icon: false,
+          text: contentData.column.heading,
+        }) %>
+      </div>
+
+      <div class="l-inner tw-mt-8 md:tw-mt-10">
+        <div class="tw-grid md:tw-grid-cols-[60%_1fr] tw-grid-cols-1 md:tw-gap-15">
+          <div class="o-media-card" aria-label="コラムピックアップカード">
+            <a href="<%= contentData.column.pickup.link.href %>" class="o-media-card_link anime-text-line-parent">
+              <div class="o-media-card_visual">
+                <div class="o-media-card_visual-inner">
+                  <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+                    addClasses: 'anime-scale is-fit',
+                    addClassesImg: '',
+                    pictureType: 'no-media',
+                    src: imgPath + contentData.column.pickup.img.src,
+                    extension: contentData.column.pickup.img.extension,
+                    width: {
+                      pc: contentData.column.pickup.img.width.pc,
+                    },
+                    height: {
+                      pc: contentData.column.pickup.img.height.pc,
+                    },
+                    alt: contentData.column.pickup.img.alt,
+                    lazy: true,
+                    async: true 
+                  }) %>
+                </div>
+                <% if(contentData.column.pickup.badge) { %>
+                <div class="o-media-card_badge">
+                  <span class="is-en">PICKUP</span>
+                </div>
+                <% } %>
+              </div>
+              <div class="o-media-card_content">
+                <div class="o-media-card_content-inner">
+                  <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+                    level: 3,
+                    addClasses: '',
+                    addClassesIcon: '',
+                    addClassesOneText: 'tw-text-5 md:tw-text-5 tw-font-bold',
+                    addClassesTwoText: '',
+                    addClassesThreeText: '',
+                    icon: false,
+                    text: contentData.column.pickup.heading,
+                  }) %>
+                  <p class="a-text"><%- contentData.column.pickup.text %></p>
+                  <div class="tw-flex tw-justify-end">
+                    <%- include(`${__dirname}/src/views/component/atoms/text/_link`, param = {
+                      tag: 'span',
+                      addClasses: '',
+                      link: contentData.column.pickup.link,
+                      reverse: false,
+                      underline: true,
+                      arrow: '\<svg class="arrow" xmlns="http://www.w3.org/2000/svg" width="18px" height="19px" viewBox="0 0 18 19">\<path d="M17.999,9.977 C17.999,5.6 13.969,0.977 8.999,0.977 C4.28,0.977 0.0,5.6 0.0,9.977 C0.0,14.948 4.28,18.976 8.999,18.976 C13.969,18.976 17.999,14.948 17.999,9.977 ZM6.898,14.290 C6.605,13.997 6.605,13.518 6.898,13.225 L10.140,9.986 L6.898,6.740 C6.626,6.425 6.664,5.947 6.980,5.679 C7.263,5.436 7.681,5.436 7.963,5.679 L11.742,9.454 C12.35,9.752 12.35,10.224 11.742,10.520 L7.963,14.301 C7.666,14.588 7.190,14.586 6.898,14.290 Z">\</path>\</svg>',
+                      text: '詳しく見る',
+                    }) %>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </div>
+          <ul class="p-column_list">
+            <% contentData.column.list.forEach((val) => { %>
+            <li>
+              <div class="o-media-card" aria-label="コラムリスト">
+                <a href="<%= val.link.href %>" class="o-media-card_link">
+                  <div class="o-media-card_visual">
+                    <div class="o-media-card_visual-inner">
+                      <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+                        addClasses: 'anime-scale is-fit',
+                        addClassesImg: '',
+                        pictureType: 'no-media',
+                        src: imgPath + val.img.src,
+                        extension: val.img.extension,
+                        width: {
+                          pc: val.img.width.pc,
+                        },
+                        height: {
+                          pc: val.img.height.pc,
+                        },
+                        alt: val.img.alt,
+                        lazy: true,
+                        async: true 
+                      }) %>
+                    </div>
+                  </div>
+                  <div class="o-media-card_content">
+                    <div class="o-media-card_content-inner">
+                      <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+                        level: 3,
+                        addClasses: '',
+                        addClassesIcon: '',
+                        addClassesOneText: 'tw-text-4 md:tw-text-4 tw-font-bold',
+                        addClassesTwoText: '',
+                        addClassesThreeText: '',
+                        icon: false,
+                        text: val.heading,
+                      }) %>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            </li>
+            <% }) %>
+          </ul>
+        </div>
+      </div>
+
+      <div class="l-inner tw-mt-10 md:tw-mt-15 is-pd-x-double">
+        <div class="tw-flex tw-justify-center tw-gap-3">
+          <% contentData.column.buttons.forEach((val) => { %>
+            <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
+              tag: 'a',
+              addClasses: `is-border is-content-fit is-design-${val.design} is-type-${val.type} tw-font-bold`,
+              addClassesInner: '',
+              href: val.link.href,
+              arrow:'\<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">\<path d="M11.24,7.36L6.03,2.15c-.34-.34-.93-.34-1.27,0-.17,.17-.26,.4-.26,.64s.09,.47,.26,.64l4.57,4.57-4.57,4.57c-.17,.17-.26,.4-.26,.64s.09,.47,.26,.64c.17,.17,.4,.26,.64,.26s.47-.09,.64-.26l5.21-5.21c.35-.35,.35-.92,0-1.27Z"/>\<rect width="16" height="16" style="fill:none;"/>\</svg>',
+              text: val.text,
+              icon:false,
+              target: val.link.target,
+            }) %>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- /section -->

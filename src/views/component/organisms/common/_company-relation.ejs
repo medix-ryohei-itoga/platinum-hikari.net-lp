@@ -1,0 +1,70 @@
+<%# 
+  @param {object} contentData - common.jsonのデータ
+-%>
+
+<div class="l-content is-w-1000">
+  <div class="l-inner is-pd-x-double">
+    <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+      level: 2,
+      addClasses: 'tw-text-center',
+      addClassesIcon: '',
+      addClassesOneText: 'tw-text-6 md:tw-text-8 tw-font-bold',
+      addClassesTwoText: '',
+      addClassesThreeText: '',
+      icon: false,
+      text: contentData.heading,
+    }) %>
+  </div>
+
+  <div class="l-inner tw-mt-6 md:tw-mt-9 is-pd-x-double">
+    <div class="o-relation is-button">
+      <ul class="o-relation_list">
+        <% contentData.list.forEach((val) => { %>
+        <li>
+          <a href="<%- val.link.href %>" class="o-relation_link anime-scale">
+            <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+              addClasses: 'tw-overflow-hidden',
+              addClassesImg: 'tw-w-full',
+              pictureType: 'media',
+              src: imgPath + val.img.src,
+              extension: val.img.extension,
+              width: {
+                pc: val.img.width.pc,
+              },
+              height: {
+                pc: val.img.height.pc,
+              },
+              alt: val.img.alt,
+              lazy: true,
+              async: true 
+            }) %>
+            <p class="o-relation_text">
+              <%- val.text %>
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14"><path d="M3.33,12.7c-.39-.32-.45-.9-.12-1.29,.04-.04,.08-.08,.12-.12l4.91-4.31L3.33,2.66c-.36-.36-.37-.94-.01-1.3,.04-.04,.09-.08,.14-.12,.44-.32,1.04-.32,1.49,0l5.72,5.03c.39,.32,.45,.9,.12,1.29-.04,.04-.08,.09-.12,.12l-5.72,5.04c-.47,.38-1.15,.38-1.61-.02Z"/><rect width="14" height="14" style="fill:none;"/></svg>
+            </p>
+          </a>
+        </li>
+        <% }) %>
+      </ul>
+    </div>
+  </div>
+
+  <div class="l-inner tw-mt-10 md:tw-mt-15 is-pd-x-double">
+    <ul class="o-relation-buttons is-col3">
+      <% contentData.sub_list.forEach((val) => { %>
+      <li>
+        <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
+          tag: 'a',
+          addClasses: `is-right-arrow is-design-square is-type-border02 tw-font-bold`,
+          addClassesInner: '',
+          href: val.link.href,
+          arrow:'\<svg class="arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14">\<path d="M3.33,12.7c-.39-.32-.45-.9-.12-1.29,.04-.04,.08-.08,.12-.12l4.91-4.31L3.33,2.66c-.36-.36-.37-.94-.01-1.3,.04-.04,.09-.08,.14-.12,.44-.32,1.04-.32,1.49,0l5.72,5.03c.39,.32,.45,.9,.12,1.29-.04,.04-.08,.09-.12,.12l-5.72,5.04c-.47,.38-1.15,.38-1.61-.02Z"/>\<rect width="14" height="14" style="fill:none;"/>\</svg>',
+          text: val.text,
+          icon: false,
+          target: val.link.target,
+        }) %>
+      </li>
+      <% }) %>
+    </ul>
+  </div>
+</div>

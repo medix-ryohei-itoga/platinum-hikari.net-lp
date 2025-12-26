@@ -1,0 +1,48 @@
+<%# 
+  @param {string} addClasses - コンポーネントのルートに付与するクラス。
+%>
+
+<section class="l-section p-results<%= typeof addClasses !== 'undefined' ? ' ' + addClasses : '' %>">
+  <div class="l-wrap">
+    <div class="l-content is-w-1200">
+      <div class="l-inner">
+        <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+          level: 2,
+          addClasses: 'tw-text-center',
+          addClassesIcon: '',
+          addClassesOneText: 'tw-text-6 md:tw-text-7.5 tw-font-bold tw-text-[--color-white]',
+          addClassesTwoText: '',
+          addClassesThreeText: '',
+          icon: false,
+          text: contentData.heading,
+        }) %>
+      </div>
+
+      <div class="l-inner tw-mt-8">
+        <ul class="p-results-list tw-grid tw-grid-cols-3 md:tw-grid-cols-5 tw-gap-1">
+          <% contentData.list.forEach((val) =>{  %>
+          <li>
+            <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+              addClasses: 'tw-flex tw-justify-center tw-items-center tw-bg-white tw-rounded-1 tw-min-h-15 md:tw-min-h-31',
+              addClassesImg: 'tw-max-w-22 md:tw-max-w-none',
+              pictureType: 'no-media',
+              src: imgPath + val.img.src,
+              extension: val.img.extension,
+              width: {
+                pc: val.img.width.pc,
+              },
+              height: {
+                pc: val.img.height.pc,
+              },
+              alt: val.img.alt,
+              lazy: true,
+              async: true 
+            }) %>
+          </li>
+          <% }) %>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- /section -->

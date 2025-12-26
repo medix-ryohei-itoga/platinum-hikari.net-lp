@@ -1,0 +1,127 @@
+<%_
+  const __dirname = process.cwd();
+  const commonData = JSON.parse(include(`${__dirname}/src/views/data/common.json`));
+  const imgPath = commonData.imgPath;
+-%>
+<?php
+global $data;
+
+$_no_wordpress = false;
+
+//Wodpressの関数が使えるか確認
+if (!function_exists('wp_head')) {
+  if( file_exists($_SERVER['DOCUMENT_ROOT'] . '/mdx-cms/wp-load.php') ){
+    include_once $_SERVER['DOCUMENT_ROOT'] . '/mdx-cms/wp-load.php';
+  }else{
+    $_no_wordpress = true;
+  }
+}
+if( !$_no_wordpress ){
+  $seo_settings_page_id  = get_page_by_path('seo-settings')->ID;
+  $_seo_top_title        = get_field('seo_top_title', $seo_settings_page_id);
+  $_seo_top_description  = get_field('seo_top_description', $seo_settings_page_id);
+  
+  $_seo_base_title       = get_field('seo_tdk_basic_title', $seo_settings_page_id);
+  $_seo_base_description = get_field('seo_tdk_basic_description', $seo_settings_page_id);
+  $_seo_base_keyword     = get_field('seo_tdk_basic_keyword', $seo_settings_page_id);
+  $_seo_base_ogp_id      = get_field('seo_tdk_basic_ogp', $seo_settings_page_id);
+  $_seo_base_ogp_image   = '';
+}else{
+  $_seo_top_title       = '';
+  $_seo_top_description = '';
+  
+  $_seo_base_title       = '';
+  $_seo_base_description = '';
+  $_seo_base_keyword     = '';
+  $_seo_base_ogp_id      = '';
+  $_seo_base_ogp_image   = '';
+}
+
+if( $_seo_base_ogp_id ){
+  $_seo_base_ogp_image   = wp_get_attachment_image_src( $_seo_base_ogp_id, 'full' );
+  if( $_seo_base_ogp_image && isset($_seo_base_ogp_image[0]) ){
+    $_seo_base_ogp_image = $_seo_base_ogp_image[0];
+  }
+}
+
+$_base_title       = (isset($data["title"])) ? $data["title"] : "";
+$_base_description = (isset($data["description"])) ? $data["description"] : "";
+$_base_keywords    = (isset($data["keywords"])) ? $data["keywords"] : "";
+$_base_url         = (isset($data["url"])) ? $data["url"] : "";
+
+if( isset($data["full_description"]) && $data["full_description"]){
+  $_seo_base_description = "";
+}
+
+if( isset($data["id"]) && $data["id"] == 'index' ){
+  $title       = isset($_base_title) ? $_base_title : $_seo_base_title;
+  $description = isset($_seo_top_description) ? $_seo_top_description : $_seo_base_description;
+  $keywords    = $_base_keywords;
+  $ogp_image   = isset($data["ogp_image"])   && $data["ogp_image"]      ? $data["ogp_image"]   : $_seo_base_ogp_image ;
+}else{
+  $title       = isset($data["id"]) && $data["id"] !== 'index' ? $_base_title . '｜'. $_seo_base_title : $_seo_top_title;
+  $description = $_base_description.$_seo_base_description;
+  $keywords    = $_base_keywords ? $_base_keywords.",".$_seo_base_keyword : $_seo_base_keyword;
+  $ogp_image   = isset($data["ogp_image"])   && $data["ogp_image"]      ? $data["ogp_image"]   : $_seo_base_ogp_image;
+}
+
+if( function_exists('get_field') && ( is_singular() || is_home() || is_front_page() ) ){
+  if( $_seo_detail_description = get_field('seo_detail_description') ){
+    $description = do_shortcode($_seo_detail_description);
+  }
+  if( $_seo_detail_keyword = get_field('seo_detail_keyword') ){
+    $keywords = do_shortcode( $_seo_detail_keyword );
+  }
+}
+?>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<?php include( $_SERVER['DOCUMENT_ROOT'] . '/assets/inc/tags/tag-head.php'); ?>
+
+<title><?php echo $title ?></title>
+<meta name="description" content="<?php echo $description ?>">
+<meta name="keywords" content="<?php echo $keywords ?>">
+
+<link rel="canonical" href="<%= commonData.domain %><?php echo $_base_url; ?>">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="<?php echo isset($data["id"]) && $data["id"] !== 'index' ? 'article' : 'website' ?>">
+<meta property="og:title" content="<?php echo $title ?>">
+<meta property="og:image" content="<?php echo $ogp_image ?>">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="<%= commonData.domain %><?php echo $_base_url; ?>">
+<meta property="og:site_name" content="<%= commonData.name %>">
+<meta property="og:description" content="<?php echo $description ?>">
+<meta name="twitter:card" content="<%= commonData.default_meta.x.card ? commonData.default_meta.x.card : 'summary_large_image' %>">
+<% if( commonData.default_meta.x.site ) { %>
+<meta name="twitter:site" content="<%= commonData.default_meta.x.site %>">
+<% } %>
+
+<script>
+  const ua = navigator.userAgent;
+  const viewport = document.getElementsByName("viewport");
+  document.open();
+  if (ua.indexOf('iPhone') > 0 || ua.indexOf('iPod') > 0 || (ua.indexOf('Android') > 0) && (ua.indexOf('Mobile') > 0) || ua.indexOf('Windows Phone') > 0) {
+    viewport[0].setAttribute("content", "width=device-width");
+  } else if (ua.indexOf('iPad') > 0 || ua.indexOf('Android') > 0) {
+    viewport[0].setAttribute("content", "width=1280");
+  } else {
+    viewport[0].setAttribute("content", "width=1280");
+  }
+  document.close();
+</script>
+
+<link rel="icon" href="/assets/img/common/favicon.ico" type="image/x-icon">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/common/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/common/favicon.png">
+
+<link href="/assets/css/common/index.css" rel="stylesheet">
+<?php
+  if (isset($data["styles"])) :
+    foreach ($data["styles"] as $style) :
+?>
+<link href="<?php echo $style ?>" rel="stylesheet">
+<?php
+    endforeach;
+  endif;
+?>
+<script src="/assets/js/main.js" defer></script>

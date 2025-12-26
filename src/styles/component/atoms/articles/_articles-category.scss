@@ -1,0 +1,41 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/* =========================================================
+a-articles-category
+========================================================= */
+.a-articles-category {
+  position: relative;
+  line-height: 1;
+
+  span,
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: VAL(12);
+    color: var(--color-primary);
+
+    @include MQ {
+      font-size: VAL(14);
+    }
+  }
+
+  &.is-capsule {
+    span,
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.4em 1.5em;
+      font-size: VAL(12);
+      color: var(--color-primary);
+      background-color: var(--color-bg);
+      border-radius: VAL(30);
+
+      @include MQ {
+        font-size: VAL(14);
+      }
+    }
+  }
+}

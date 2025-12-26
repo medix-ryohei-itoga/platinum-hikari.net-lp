@@ -1,0 +1,176 @@
+@use "../../global" as *;
+
+/******************************************************************************
+* o-accordion
+*******************************************************************************/
+.o-accordion {
+  &_list {
+    width: 100%;
+    border-top: solid 1px var(--color-gray-e5);
+    transition:
+      box-shadow 500ms ease-in-out,
+      background-color 500ms ease-in-out;
+
+    &:last-of-type {
+      border-bottom: solid 1px var(--color-gray-e5);
+    }
+
+    &.is-opened {
+      background-color: var(--color-bg);
+      border: none;
+      border-radius: VAL(10);
+      box-shadow: 0 3px 15px rgba($color: #000, $alpha: 5%);
+
+      .o-accordion_list-heading-icon {
+        background-color: var(--color-black);
+        border: solid 1px var(--color-black);
+
+        &::after {
+          transform: translate3d(-50%, -50%, 0) rotate(0);
+        }
+      }
+
+      .o-accordion_list-content {
+        max-height: none;
+      }
+    }
+
+    &.is-closed {
+      @include HOVER {
+        box-shadow: none;
+      }
+
+      .o-accordion_list-heading {
+        cursor: default;
+      }
+
+      .o-accordion_list-heading-icon {
+        display: none;
+      }
+    }
+
+    @include HOVER {
+      box-shadow: 0 3px 15px rgba($color: #000, $alpha: 5%);
+    }
+
+    &-heading {
+      position: relative;
+      width: 100%;
+      padding: VAL(25) VAL(44) VAL(25) VAL(24);
+      font-weight: 700;
+      line-height: 1.8;
+      cursor: pointer;
+      transition:
+        box-shadow 500ms ease-in-out,
+        background-color 500ms ease-in-out;
+
+      @include MQ {
+        padding: VAL(25) VAL(60) VAL(25) VAL(36);
+      }
+
+      &-icon {
+        position: absolute;
+        top: 50%;
+        right: VAL(12);
+        width: VAL(18);
+        height: VAL(18);
+        background-color: var(--color-secondary);
+        border: solid 1px var(--color-secondary);
+        border-radius: 50%;
+        transition: background-color 300ms ease-out;
+        transform: translateY(-50%);
+
+        @include MQ {
+          right: VAL(20);
+          width: VAL(26);
+          height: VAL(26);
+        }
+
+        &::before,
+        &::after {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          display: block;
+          width: 42%;
+          height: 2px;
+          content: "";
+          background-color: var(--color-white);
+          transition: transform 300ms ease-out;
+          transform: translate3d(-50%, -50%, 0) rotate(0);
+        }
+
+        &::after {
+          transform: translate3d(-50%, -50%, 0) rotate(90deg);
+        }
+      }
+    }
+
+    &-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 300ms ease-in-out;
+
+      &-inner {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: VAL(16);
+        padding: 0 VAL(20) VAL(30) VAL(24);
+
+        @include MQ {
+          padding: 0 VAL(60) VAL(30) VAL(36);
+        }
+
+        p {
+          word-break: break-all;
+        }
+
+        blockquote {
+          position: relative;
+          padding: VAL(32) VAL(24);
+          margin: 0;
+          background-color: var(--color-white);
+          border-radius: VAL(5);
+
+          @include MQ {
+            padding: VAL(36) VAL(32);
+          }
+
+          &::before,
+          &::after {
+            position: absolute;
+            width: VAL(20);
+            height: VAL(16);
+            content: "";
+            background: url('data:image/svg+xml;charset=utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="16" viewBox="0 0 20 16"><path d="M13.08,16c-.61,.01-1.2-.22-1.64-.64-.43-.39-.68-.96-.67-1.54V5.82c0-.78,.16-1.55,.48-2.26,.31-.7,.76-1.33,1.32-1.86,.57-.53,1.24-.96,1.96-1.25C15.29,.15,16.1,0,16.92,0h.77c.2,0,.4,.07,.54,.21,.14,.13,.23,.32,.23,.51v1.46c0,.19-.08,.38-.23,.51-.14,.14-.34,.22-.54,.21h-.77c-.81-.02-1.59,.29-2.17,.85-.58,.53-.91,1.28-.9,2.06v.36c0,.29,.12,.57,.34,.77,.22,.21,.51,.33,.82,.32h2.69c.61-.01,1.19,.21,1.63,.64,.44,.39,.68,.96,.67,1.54v4.36c0,.59-.24,1.15-.68,1.54-.44,.42-1.02,.65-1.63,.64h-4.62Z" fill="%2300c3c1"/><path d="M2.31,16c-.61,.01-1.2-.22-1.64-.64C.24,14.96,0,14.4,0,13.82V5.82c0-.78,.16-1.55,.48-2.26,.31-.7,.76-1.33,1.32-1.86,.57-.53,1.24-.95,1.96-1.25C4.52,.15,5.33,0,6.15,0h.77c.2,0,.4,.07,.54,.21,.15,.13,.23,.32,.23,.51v1.46c0,.2-.08,.38-.23,.51-.15,.14-.34,.22-.54,.21h-.77c-.81-.02-1.59,.29-2.17,.85-.58,.53-.91,1.28-.9,2.06v.36c0,.29,.12,.57,.34,.77,.22,.21,.51,.33,.82,.32h2.69c.61-.01,1.2,.21,1.64,.64,.44,.4,.68,.96,.67,1.55v4.36c0,.59-.24,1.15-.67,1.54-.44,.42-1.03,.65-1.64,.64H2.31Z" fill="%2300c3c1"/></svg>')
+              no-repeat;
+            background-size: contain;
+          }
+
+          &::before {
+            top: VAL(10);
+            left: VAL(10);
+          }
+
+          &::after {
+            right: VAL(10);
+            bottom: VAL(10);
+            transform: rotate(180deg);
+          }
+        }
+      }
+    }
+  }
+}
+
+/* stylelint-disable-next-line selector-class-pattern */
+.tw-bg-\[--color-bg\] {
+  .o-accordion {
+    &_list {
+      &.is-opened {
+        background-color: var(--color-white);
+      }
+    }
+  }
+}

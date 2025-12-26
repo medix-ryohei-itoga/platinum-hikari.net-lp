@@ -1,0 +1,86 @@
+<%# 
+  @param {object} contentData - common.jsonのデータ
+-%>
+
+<section class="l-section o-common-cta<%= typeof addClasses !== 'undefined' ? ' ' + addClasses : '' %>">
+  <div class="l-wrap">
+    <div class="l-content is-w-1200">
+      <div class="l-inner is-pd-x-double">
+        <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+          level: 2,
+          addClasses: 'tw-text-left md:tw-text-center',
+          addClassesIcon: '',
+          addClassesOneText: 'tw-text-5 md:tw-text-5 tw-font-bold',
+          addClassesTwoText: '',
+          addClassesThreeText: '',
+          icon: false,
+          text: contentData.heading,
+        }) %>
+      </div>
+
+      <div class="l-inner tw-mt-9">
+        <div class="o-common-cta_panel">
+          <% contentData.list.forEach((val) => { %>
+          <a href="<%- val.link.href %>" class="o-common-cta_panel-link">
+            <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+              addClasses: '',
+              addClassesImg: '',
+              pictureType: 'media',
+              src: imgPath + val.img.src,
+              extension: val.img.extension,
+              width: {
+                pc: val.img.width.pc,
+              },
+              height: {
+                pc: val.img.height.pc,
+              },
+              alt: val.img.alt,
+              lazy: true,
+              async: true 
+            }) %>
+            <div class="o-common-cta_panel-content">
+              <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+                level: 3,
+                addClasses: 'tw-text-7 md:tw-text-10 tw-font-bold',
+                addClassesIcon: '',
+                addClassesOneText: '',
+                addClassesTwoText: '',
+                addClassesThreeText: '',
+                icon: false,
+                text: val.heading,
+              }) %>
+              <div class="o-common-cta_panel-text">
+                <% val.text.forEach((val) => { %>
+                <p class="tw-text-3.5 md:tw-text-4"><%- val %></p>
+                <% }) %>
+              </div>
+              <div class="o-common-cta_panel-arrow">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14"><path d="M3.33,12.7c-.39-.32-.45-.9-.12-1.29,.04-.04,.08-.08,.12-.12l4.91-4.31L3.33,2.66c-.36-.36-.37-.94-.01-1.3,.04-.04,.09-.08,.14-.12,.44-.32,1.04-.32,1.49,0l5.72,5.03c.39,.32,.45,.9,.12,1.29-.04,.04-.08,.09-.12,.12l-5.72,5.04c-.47,.38-1.15,.38-1.61-.02Z"/><rect width="14" height="14" style="fill:none;"/></svg>
+              </div>
+            </div>
+          </a>
+          <% }) %>
+        </div>
+      </div>
+
+      <div class="l-inner tw-mt-8 md:tw-mt-8 is-pd-x-double">
+        <div class="tw-flex tw-justify-center">
+          <% contentData.buttons.forEach((val) => { %>
+          <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
+            tag: 'a',
+            addClasses: `o-common-cta_text-link is-design-${val.design} is-type-${val.type} is-fit`,
+            addClassesInner: 'tw-text-4 md:tw-text-5 tw-font-bold tw-text-white',
+            addClassesText: 'anime-text-line-reverse',
+            href: val.link.href,
+            target: val.link.target,
+            arrow: '\<svg class="arrow" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">\<path d="M30.74,9.76c-1.62-3.83-4.67-6.88-8.5-8.5C20.27,.42,18.14,0,16,0c-2.14,0-4.27,.42-6.24,1.26C5.93,2.88,2.88,5.93,1.26,9.76c-1.68,3.99-1.68,8.49,0,12.48,1.62,3.83,4.67,6.88,8.5,8.5,3.99,1.68,8.49,1.68,12.48,0,3.83-1.62,6.88-4.67,8.5-8.5,1.68-3.99,1.68-8.49,0-12.48Z" style="fill:#455ffd;"/>\<path d="M19.78,16.54l-.02,.02-4.3,4.19c-.34,.32-.88,.32-1.21-.01-.33-.32-.33-.84-.02-1.16l.02-.02,3.69-3.59-3.69-3.6c-.3-.34-.27-.85,.07-1.15,0,0,.02-.01,.02-.02,.32-.27,.79-.27,1.12,0l4.3,4.18c.33,.31,.34,.83,.02,1.16Z" style="fill:#fff;"/>\</svg>',
+            text: val.text,
+            icon: false,
+          }) %>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- /section -->

@@ -1,0 +1,40 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/******************************************************************************
+* o-tag-list
+*******************************************************************************/
+.o-tag-list {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: VAL(5);
+
+  li {
+    & > a,
+    & > span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: VAL(5) VAL(8);
+      font-size: VAL(13);
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--color-white);
+      background-color: var(--color-primary);
+      border: solid 1px var(--color-primary);
+      border-radius: VAL(4);
+      transition:
+        color 300ms ease-in-out,
+        background-color 300ms ease-in-out;
+    }
+
+    a {
+      @include HOVER {
+        color: var(--color-primary);
+        background-color: transparent;
+      }
+    }
+  }
+}

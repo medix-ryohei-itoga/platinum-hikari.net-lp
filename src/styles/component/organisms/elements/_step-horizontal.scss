@@ -1,0 +1,82 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/******************************************************************************
+* o-step-horizontal
+*******************************************************************************/
+.o-step-horizontal {
+  &_list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: VAL(50);
+
+    @include MQ {
+      grid-template-columns: repeat(5, 1fr);
+      gap: VAL(50);
+    }
+
+    li {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: VAL(10);
+      align-items: flex-start;
+      min-width: 0;
+      padding: VAL(20) VAL(24);
+      background-color: var(--color-white);
+      border: solid 1px var(--color-gray-cc);
+      border-radius: 10px;
+
+      @include MQ {
+        flex-direction: column;
+        gap: VAL(10);
+        align-items: center;
+        padding: VAL(30) VAL(20);
+      }
+
+      &:not(:last-of-type) {
+        &::before {
+          position: absolute;
+          display: block;
+          width: VAL(24);
+          height: VAL(24);
+          content: "";
+          background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M4.21,13.75c-.55,.32-1.22-.13-1.2-.8V2.99c.02-.67,.7-1.07,1.24-.72L12.6,7.5c.53,.36,.51,1.2-.04,1.52L4.21,13.75Z" fill="%23001773"/><rect width="16" height="16" style="fill:none;"/></svg>') no-repeat center;
+          background-size: contain;
+
+          @include MQ("max-width: 767px") {
+            bottom: VAL(-32);
+            left: 50%;
+            transform: translate3d(-50%, 0, 0) rotate(90deg);
+          }
+
+          @include MQ {
+            top: 50%;
+            right: VAL(-36);
+            width: VAL(24);
+            height: VAL(24);
+            transform: translate3d(0, -50%, 0);
+          }
+        }
+      }
+    }
+  }
+
+  &_content {
+    position: relative;
+    display: flex;
+    flex-flow: row wrap;
+    gap: VAL(15);
+    align-items: center;
+
+    @include MQ {
+      flex-direction: column;
+      gap: VAL(15);
+      align-items: center;
+    }
+  }
+
+  &_text {
+    line-height: 1.7;
+  }
+}

@@ -1,0 +1,128 @@
+@use "../global/all" as *;
+@use "sass:meta";
+
+:root {
+  // ------------------------------------------------------------
+  // color setting
+  // ------------------------------------------------------------
+  // site role color
+  --color-primary: #0056a9;
+  --color-primary-bg: #e2f1ff;
+  --color-secondary: #d3ae8d;
+  --color-secondary-bg: #f2e7dd;
+  --color-tertiary: #43a9f6;
+  --color-quaternary: #14bfbf;
+  --color-other: #ee8523;
+  --color-bg: var(--color-white);
+  --color-bg02: #f5f5f5;
+  --color-gray-light: #e5e5e5;
+  --color-slider-arrow: var(--color-white);
+  --color-cv-primary: #e9546b;
+  --color-cv-secondary: #b7255e;
+  --color-footer-bg: #222;
+  --color-border-gray: rgb(0 0 0 / 10%);
+  --color-denger: #df1919;
+  --color-placeholder: #ccc;
+
+  // color gradation
+  --color-gradation-01: linear-gradient(to right, #006cdb 0%, #4fb7ff 100%);
+  --color-gradation-02: linear-gradient(to right, #203eee 0%, #416ae1 47.78%, #8356e8 100%);
+  --color-gradation-03: linear-gradient(to right, #1789e1 0%, #35c6f1 48%, #28d6d1 100%);
+  --color-gradation-04: linear-gradient(to right, #2f64da 0%, #5cbef9 100%);
+  --primary-gradient: linear-gradient(150deg, rgb(254 185 0 / 99.6%) 0%, rgb(248 54 0) 100%);
+
+  // button color
+  --color-button-primary: #fc0;
+  --color-button-primary-hover: #d08956;
+  --color-button-secondary: #0056a9;
+
+  // button shadow
+  --color-button-shadow01: #{VAL(2)} #{VAL(3)} 0 0 #d08956;
+  --color-button-shadow02: 0 0 0 0 #fc0;
+  --color-button-shadow03: 0 #{VAL(3)} 0 0 #003d77;
+
+  // button hover animation
+  --change-color-bg: #fff;
+  --change-color-text: #000;
+  --change-color-fill: #000;
+  --change-color-border: #000;
+  --change-translate-x: #{VAL(5)};
+
+  // color list
+  --color-black: #000;
+  --color-white: #fff;
+  --color-gray-25: #252525;
+  --color-gray-33: #333;
+  --color-gray-5e: #5e5e5e;
+  --color-gray-66: #666;
+  --color-gray-80: #808080;
+  --color-gray-99: #999;
+  --color-gray-cc: #ccc;
+  --color-gray-cd: #cdcdcd;
+  --color-gray-dd: #ddd;
+  --color-gray-ee: #eee;
+  --color-gray-e0: #e0e0e0;
+  --color-gray-e6: #e6e6e6;
+  --color-gray-e5: #e5e5e5;
+  --color-gray-f4: #f4f4f4;
+  --color-gray-f5: #f5f5f5;
+  --color-gray-f7: #f7f7f7;
+
+  // animation
+  --anime-duration: 300ms;
+  --anime-function: ease-out;
+
+  // radius
+  --border-radius-s: #{VAL(4)};
+  --border-radius-m: #{VAL(12)};
+  --border-radius-l: #{VAL(40)};
+
+  // ------------------------------------------------------------
+  // font setting
+  // ------------------------------------------------------------
+  // font-size
+  --font-size-base: 16;
+
+  // font color setting
+  --color-text-base: #000;
+  --color-text-gray: #999;
+
+  // --colo-text-main: var(--color-primary);
+
+  // font-family
+  --font-family: "Noto Sans JP", sans-serif;
+  --font-family-en: "Roboto", sans-serif;
+
+  // base-line-height:;
+  --line-height-large: 2; // 32/16,14/28
+  --line-height-largeish: 1.9; // 56/30
+  --line-height-base: 1.75; // 28/16
+  --line-height-smallish: 1.6; // 20/32
+  --line-height-small: 1.4; // 22/16
+  --line-height-heading-base: 1.5;
+
+  // base-letter-spacing
+  --letter-spacing-none: 0em;
+  --letter-spacing-min: 0.01em;
+  --letter-spacing-large: 0.04em;
+  --letter-spacing-base: 0.03em;
+  --letter-spacing-heading-large: 0.06em;
+  --letter-spacing-heading-base: 0.04em;
+  --letter-spacing-heading-small: 0em;
+
+  // ------------------------------------------------------------
+  // layout
+  // ------------------------------------------------------------
+  --page-wrap-px: 10;
+
+  @include MQ {
+    --font-size-base: 16;
+    --page-wrap-px: 28;
+    --content-width-base: 1200;
+  }
+
+  // category color
+  --color-release: #7188d6;
+  --color-event: #00ad9a;
+  --color-info: #e3a461;
+}

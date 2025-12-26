@@ -1,0 +1,144 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+.o-common-cta {
+  position: relative;
+  z-index: 10;
+  margin-top: VAL(100);
+
+  @include MQ {
+    margin-top: VAL(120);
+  }
+
+  &_panel {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: VAL(20);
+
+    @include MQ {
+      grid-template-columns: repeat(2, 1fr);
+      gap: VAL(15);
+    }
+
+    &-link {
+      position: relative;
+      display: block;
+      overflow: hidden;
+      border-radius: VAL(20);
+      box-shadow: 0 VAL(8) VAL(20) 0 rgb(0 0 0 / 10%);
+      transition:
+        transform 300ms ease,
+        box-shadow 300ms ease;
+
+      @include HOVER {
+        box-shadow: 0 VAL(2) VAL(10) 0 rgb(0 0 0 / 5%);
+        transform: translateY(5px);
+
+        &:nth-child(1),
+        &:nth-child(2) {
+          .o-common-cta_panel-arrow {
+            background-position: -100% 0;
+          }
+        }
+      }
+
+      &:nth-child(1) {
+        .o-common-cta_panel-arrow {
+          background-image: var(--color-button-gradient02);
+          background-position: 0 0;
+          background-size: 200% 100%;
+          transition: background-position var(--anime-duration) var(--anime-function);
+        }
+      }
+
+      &:nth-child(2) {
+        .o-common-cta_panel-arrow {
+          background-image: var(--color-button-gradient01);
+          background-position: 0 0;
+          background-size: 200% 100%;
+          transition: background-position var(--anime-duration) var(--anime-function);
+        }
+      }
+    }
+
+    &-content {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      padding: VAL(48) VAL(24) VAL(24);
+
+      @include MQ {
+        padding: VAL(80) VAL(48) VAL(30);
+      }
+
+      .a-heading {
+        letter-spacing: normal;
+      }
+    }
+
+    &-text {
+      width: 85%;
+      margin-top: VAL(32);
+
+      @include MQ("sp") {
+        p {
+          letter-spacing: -0.05em;
+        }
+      }
+
+      @include MQ {
+        width: 66%;
+        margin-top: VAL(45);
+      }
+    }
+
+    &-arrow {
+      position: absolute;
+      right: VAL(8);
+      bottom: VAL(8);
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: VAL(56);
+      height: VAL(56);
+      border-radius: 50%;
+      box-shadow: 0 8px 8px rgb(136 157 191 / 60%);
+
+      @include MQ {
+        right: VAL(24);
+        bottom: VAL(24);
+        width: VAL(80);
+        height: VAL(80);
+      }
+
+      svg {
+        width: VAL(14);
+        height: VAL(16);
+        fill: var(--color-white);
+
+        @include MQ {
+          width: VAL(20);
+          height: VAL(24);
+        }
+      }
+    }
+  }
+
+  &_text-link {
+    .arrow {
+      transition: transform 300ms ease-out;
+
+      @include MQ("sp") {
+        width: VAL(22);
+        height: VAL(22);
+      }
+    }
+
+    @include HOVER {
+      .arrow {
+        transform: translateX(VAL(5));
+      }
+    }
+  }
+}

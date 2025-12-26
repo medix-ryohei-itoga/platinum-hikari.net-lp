@@ -1,0 +1,69 @@
+<%# 
+  @param {string} addClasses - コンポーネントのルートに付与するクラス。
+%>
+
+<section class="l-section<%= typeof addClasses !== 'undefined' ? ' ' + addClasses : '' %>">
+  <div class="l-wrap">
+    <div class="l-content is-w-800">
+      <div class="l-inner">
+        <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+          level: 1,
+          addClasses: 'tw-text-center',
+          addClassesIcon: '',
+          addClassesOneText: 'tw-text-7 md:tw-text-7 tw-font-bold',
+          addClassesTwoText: '',
+          addClassesThreeText: '',
+          icon: false,
+          text: contentData.service.heading,
+        }) %>
+        <div class="tw-grid tw-grid-cols-1 tw-gap-4 md:tw-mt-6 tw-mt-5">
+          <% contentData.service.text.forEach((val) => { %>
+          <p class="a-text"><%- val %></p>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+
+    <div class="l-content is-w-full tw-mt-8 md:tw-mt-15">
+      <div class="o-panel-summary js-panel-summary">
+        <div class="o-panel-summary_content">
+          <% contentData.service.list.forEach((val) => { %>
+          <a href="<%= val.link.href %>" class="o-panel-summary_item service-<%= val.id %>">
+            <div class="o-panel-summary_item-inner">
+              <div class="o-panel-summary_item-head">
+                <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+                  level: 2,
+                  addClasses: '',
+                  addClassesIcon: '',
+                  addClassesOneText: 'o-panel-summary_title',
+                  addClassesTwoText: 'o-panel-summary_title-sub is-en',
+                  addClassesThreeText: '',
+                  icon: false,
+                  text: val.heading,
+                }) %>
+              </div>
+              <div class="o-panel-summary_item-content">
+                <p class="a-text"><%- val.text %></p>
+              </div>
+              <div class="o-panel-summary_item-button">
+                <svg xmlns="http://www.w3.org/2000/svg" width="6px" height="12px" viewBox="0 0 6 12">
+                  <path d="M5.352,5.601 L1.500,1.076 C1.411,0.971 1.292,0.913 1.165,0.913 C1.038,0.913 0.919,0.971 0.830,1.076 L0.546,1.408 C0.362,1.626 0.362,1.978 0.546,2.196 L3.781,5.996 L0.543,9.800 C0.454,9.906 0.405,10.045 0.405,10.194 C0.405,10.343 0.454,10.483 0.543,10.587 L0.827,10.920 C0.916,11.025 1.035,11.083 1.161,11.083 C1.288,11.083 1.407,11.025 1.496,10.920 L5.352,6.391 C5.441,6.285 5.490,6.145 5.490,5.996 C5.490,5.846 5.441,5.706 5.352,5.601 Z"></path>
+                </svg>
+              </div>
+            </div>
+          </a>
+          <% }) %>
+        </div>
+        <div class="o-panel-summary_bg">
+          <% contentData.service.list.forEach((val) => { %>
+          <div class="o-panel-summary_bg-item is-thumb bg-service<%= val.id %>"></div>
+          <% }) %>
+          <% contentData.service.list.forEach((val) => { %>
+          <div class="o-panel-summary_bg-item is-cover bg-service<%= val.id %>"></div>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- /section -->

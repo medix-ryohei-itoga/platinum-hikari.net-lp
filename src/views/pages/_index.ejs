@@ -1,0 +1,452 @@
+<%_
+  const __dirname = process.cwd(); 
+  const pageData = JSON.parse(include(`${__dirname}/src/views/data/top/data.json`));
+  const commonData = JSON.parse(include(`${__dirname}/src/views/data/common.json`));
+  const pageName = pageData.id;
+  const imgPath = commonData.imgPath;
+-%>
+<?php
+$data = array(
+  "id" =>"<%= pageName %>",
+  "title" => "<%= pageData.meta.title %>",
+  "description" => "<%= pageData.meta.description %>",
+  "keywords" => "<%= pageData.meta.keywords %>",
+  "url" => "<%= pageData.meta.url %>",
+  "ogp_image" => "<%= pageData.meta.ogp_image %>",
+  "styles" => array("/assets/css/<%= pageData.dir %>/index.css"),
+  "breadcrumb" => array(
+    <% pageData.meta.breadcrumb.forEach((val) => { %>
+    array("url" => "<%= val.link.href %>", "name" => "<%= val.text %>"),
+    <% }) %>
+  ),
+);
+?>
+<% function content(__append) { %>
+  <main class="l-main">
+    <section class="l-section p-top-hero">
+      <div class="l-wrap">
+        <div class="l-content">
+          <div class="l-inner">
+            <div class="p-hero">
+              <div class="p-hero_main">
+                <div class="p-hero_main-imgage">
+                  <% pageData.hero.main.list.forEach((val) => { %>
+                  <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+                    addClasses: 'tw-overflow-hidden',
+                    addClassesImg: 'tw-w-full',
+                    pictureType: 'media',
+                    src: imgPath + val.img.src,
+                    extension: val.img.extension,
+                    width: {
+                      pc: val.img.width.pc,
+                    },
+                    height: {
+                      pc: val.img.height.pc,
+                    },
+                    alt: val.img.alt,
+                    lazy: true,
+                    async: true 
+                  }) %>
+                  <% }) %>
+                </div>
+                <div class="p-hero_main-inner">
+                  <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+                    level: 1,
+                    addClasses: 'tw-text-left tw-text-white',
+                    addClassesIcon: '',
+                    addClassesOneText: 'tw-text-4 md:tw-text-5 tw-font-normal',
+                    addClassesTwoText: 'tw-text-6.5 md:tw-text-10 tw-font-normal tw-mt-1 md:tw-mt-1',
+                    addClassesThreeText: '',
+                    icon: false,
+                    text: pageData.hero.main.heading,
+                  }) %>
+                  <% pageData.hero.main.buttons.forEach((val) => { %>
+                    <div class="p-hero_button">
+                    <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
+                      tag: 'a',
+                      addClasses: `is-fit is-design-${val.design} is-type-${val.type} is-shadow tw-font-bold`,
+                      addClassesInner: '',
+                      href: val.link.href,
+                      arrow: '',
+                      text: val.text,
+                      icon: false,
+                      target: val.link.target,
+                    }) %>
+                    </div>
+                  <% }) %>
+                </div>
+              </div>
+              <% pageData.hero.sub.forEach((val) => { %>
+              <div class="p-hero_sub">
+                <div class="p-hero_sub-imgage">
+                  <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+                    addClasses: 'is-fit tw-overflow-hidden',
+                    addClassesImg: '',
+                    pictureType: 'media',
+                    src: imgPath + val.img.src,
+                    extension: val.img.extension,
+                    width: {
+                      pc: val.img.width.pc,
+                    },
+                    height: {
+                      pc: val.img.height.pc,
+                    },
+                    alt: val.img.alt,
+                    lazy: true,
+                    async: true 
+                  }) %>
+                </div>
+                <div class="p-hero_sub-inner">
+                  <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+                    level: 2,
+                    addClasses: 'tw-text-left tw-text-white',
+                    addClassesIcon: '',
+                    addClassesOneText: 'tw-text-5 tw-font-normal',
+                    addClassesTwoText: '',
+                    addClassesThreeText: '',
+                    icon: false,
+                    text: val.heading,
+                  }) %>
+                  <% val.buttons.forEach((val) => { %>
+                    <div class="p-hero_button">
+                    <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
+                      tag: 'a',
+                      addClasses: `is-fit is-design-${val.design} is-type-${val.type} is-shadow tw-font-bold tw-text-3.5`,
+                      addClassesInner: '',
+                      href: val.link.href,
+                      arrow: '',
+                      text: val.text,
+                      icon: false,
+                      target: val.link.target,
+                    }) %>
+                    </div>
+                  <% }) %>
+                </div>
+              </div>
+              <% }) %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- /section -->
+
+    <section class="l-section p-top-news">
+      <div class="l-wrap">
+
+        <div class="l-content is-w-1200 is-pd-x-double">
+          <div class="l-separate is-top-news">
+            <div class="l-separete_left">
+              <div class="l-inner">
+                <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+                  level: 2,
+                  addClasses: '',
+                  addClassesIcon: '',
+                  addClassesOneText: 'tw-text-6 md:tw-text-6 tw-font-medium tw-text-left',
+                  addClassesTwoText: '',
+                  addClassesThreeText: '',
+                  icon: false,
+                  text: pageData.news.heading,
+                }) %>
+              </div>
+            </div>
+            <div class="l-separete_right">
+              <div class="l-inner">
+                <ul class="o-news-index">
+                  <% pageData.news.list.forEach((val) => { %>
+                  <li>
+                    <a href="<%= val.link.href %>" class="o-news-index_link" aria-label="News"></a>
+                    <div class="o-news-index_head">
+                      <div class="o-news-index_head-date"><%= val.date %></div>
+                      <div class="o-news-index_head-category">
+                        <a href="<%= val.category.href %>"><%= val.category.name %></a>
+                      </div>
+                    </div>
+                    <div class="o-news-index_content">
+                      <p class="o-news-index_headline">
+                        <span class="anime-text-line-reverse"><%= val.heading.one %></span>
+                      </p>
+                    </div>
+                  </li>
+                  <% }) %>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="l-inner tw-mt-10 md:tw-mt-15 is-pd-x-double">
+            <div class="tw-flex tw-justify-center tw-gap-3">
+              <% pageData.news.buttons.forEach((val) => { %>
+              <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
+                tag: 'a',
+                addClasses: `is-content-fit is-design-${val.design} is-type-${val.type} is-shadow tw-font-bold`,
+                addClassesInner: '',
+                href: val.link.href,
+                arrow: '',
+                text: val.text,
+                icon: false,
+                target: val.link.target,
+              }) %>
+              <% }) %>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- /section -->
+
+    <section class="l-section p-top-company">
+      <div class="l-wrap">
+        <div class="l-content is-w-1200">
+          <div class="l-inner is-pd-x-double">
+            <div class="p-grid">
+              <div class="p-grid_1">
+                <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+                  level: 2,
+                  addClasses: '',
+                  addClassesIcon: '',
+                  addClassesOneText: 'tw-text-6 md:tw-text-6 tw-font-medium tw-text-left',
+                  addClassesTwoText: '',
+                  addClassesThreeText: '',
+                  icon: false,
+                  text: pageData.company.heading,
+                }) %>
+                <div class="tw-grid tw-grid-cols-1 tw-gap-4 md:tw-gap-5 tw-mt-5 md:tw-mt-6">
+                  <% pageData.company.text.forEach((val) => { %>
+                  <p class="tw-text-4 tw-leading-loose">
+                    <%- val %>
+                  </p>
+                  <% }) %>
+                </div>
+              </div>
+              <div class="p-grid_2">
+                <div class="tw-grid tw-grid-cols-1 md:tw-grid-cols-3 tw-gap-5">
+                  <% pageData.company.list.forEach((val) => { %>
+                    <a href="<%- val.link.href %>" class="o-relation_link anime-scale">
+                      <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+                        addClasses: 'tw-overflow-hidden tw-rounded-[--border-radius-m]',
+                        addClassesImg: 'tw-w-full',
+                        pictureType: 'media',
+                        src: imgPath + val.img.src,
+                        extension: val.img.extension,
+                        width: {
+                          pc: val.img.width.pc,
+                        },
+                        height: {
+                          pc: val.img.height.pc,
+                        },
+                        alt: val.img.alt,
+                        lazy: true,
+                        async: true 
+                      }) %>
+                      <p class="o-relation_text tw-px-3">
+                        <span class="tw-text-4"><%- val.text %></span>
+                        <%- commonData.icon_svg.arrow %>
+                      </p>
+                    </a>
+                  <% }) %>
+                </div>
+              </div>
+              <div class="p-grid_3">
+                <div class="tw-flex tw-justify-center md:tw-justify-start tw-gap-3">
+                  <% pageData.company.buttons.forEach((val) => { %>
+                  <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
+                    tag: 'a',
+                    addClasses: `is-content-fit is-design-${val.design} is-type-${val.type} is-shadow tw-font-bold`,
+                    addClassesInner: '',
+                    href: val.link.href,
+                    arrow: '',
+                    text: val.text,
+                    icon: false,
+                    target: val.link.target,
+                  }) %>
+                  <% }) %>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- /section -->
+
+    <section class="l-section p-top-business">
+      <div class="l-wrap">
+        <div class="l-content is-w-1200">
+          <div class="l-inner is-pd-x-double">
+            <div class="p-grid">
+              <div class="p-grid_1">
+                <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+                  level: 2,
+                  addClasses: '',
+                  addClassesIcon: '',
+                  addClassesOneText: 'tw-text-6 md:tw-text-6 tw-font-medium tw-text-left',
+                  addClassesTwoText: '',
+                  addClassesThreeText: '',
+                  icon: false,
+                  text: pageData.business.heading,
+                }) %>
+                <div class="tw-grid tw-grid-cols-1 tw-gap-4 md:tw-gap-5 tw-mt-5 md:tw-mt-6">
+                  <% pageData.business.text.forEach((val) => { %>
+                  <p class="tw-text-4 tw-leading-loose">
+                    <%- val %>
+                  </p>
+                  <% }) %>
+                </div>
+              </div>
+              <div class="p-grid_2">
+                <div class="tw-grid tw-grid-cols-1 md:tw-grid-cols-3 tw-gap-5">
+                  <% pageData.business.list.forEach((val) => { %>
+                    <a href="<%- val.link.href %>" class="o-relation_link anime-scale">
+                      <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+                        addClasses: 'tw-overflow-hidden tw-rounded-[--border-radius-m]',
+                        addClassesImg: 'tw-w-full',
+                        pictureType: 'media',
+                        src: imgPath + val.img.src,
+                        extension: val.img.extension,
+                        width: {
+                          pc: val.img.width.pc,
+                        },
+                        height: {
+                          pc: val.img.height.pc,
+                        },
+                        alt: val.img.alt,
+                        lazy: true,
+                        async: true 
+                      }) %>
+                      <p class="o-relation_text tw-px-3">
+                        <span class="tw-text-4"><%- val.text %></span>
+                        <%- commonData.icon_svg.arrow %>
+                      </p>
+                    </a>
+                  <% }) %>
+                </div>
+              </div>
+              <div class="p-grid_3">
+                <div class="tw-flex tw-justify-center md:tw-justify-start tw-gap-3">
+                  <% pageData.business.buttons.forEach((val) => { %>
+                  <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
+                    tag: 'a',
+                    addClasses: `is-content-fit is-design-${val.design} is-type-${val.type} is-shadow tw-font-bold`,
+                    addClassesInner: '',
+                    href: val.link.href,
+                    arrow: '',
+                    text: val.text,
+                    icon: false,
+                    target: val.link.target,
+                  }) %>
+                  <% }) %>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- /section -->
+
+    <section class="l-section p-top-sustainability">
+      <div class="l-wrap">
+        <div class="l-content is-w-1200">
+          <div class="l-inner is-pd-x-double">
+            <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+              level: 2,
+              addClasses: '',
+              addClassesIcon: '',
+              addClassesOneText: 'tw-text-6 md:tw-text-6 tw-font-medium tw-text-left',
+              addClassesTwoText: '',
+              addClassesThreeText: '',
+              icon: false,
+              text: pageData.sustainability.heading,
+            }) %>
+            <div class="tw-grid tw-grid-cols-1 tw-gap-4 md:tw-gap-5 tw-mt-5 md:tw-mt-6">
+              <% pageData.sustainability.text.forEach((val) => { %>
+              <p class="tw-text-4 tw-leading-loose">
+                <%- val %>
+              </p>
+              <% }) %>
+            </div>
+          </div>
+
+          <div class="l-inner tw-mt-10 md:tw-mt-10 is-pd-x-double">
+            <div class="tw-grid tw-grid-cols-1 md:tw-grid-cols-3 tw-gap-5">
+              <% pageData.sustainability.list.forEach((val) => { %>
+                <a href="<%- val.link.href %>" class="p-media-card-bg anime-scale">
+                  <div class="p-media-card-bg_visual">
+                    <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+                      addClasses: 'tw-overflow-hidden tw-rounded-[--border-radius-m]',
+                      addClassesImg: 'tw-w-full',
+                      pictureType: 'media',
+                      src: imgPath + val.img.src,
+                      extension: val.img.extension,
+                      width: {
+                        pc: val.img.width.pc,
+                      },
+                      height: {
+                        pc: val.img.height.pc,
+                      },
+                      alt: val.img.alt,
+                      lazy: true,
+                      async: true 
+                    }) %>
+                  </div>
+                  <div class="p-media-card-bg_content">
+                    <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+                      level: 3,
+                      addClasses: '',
+                      addClassesIcon: '',
+                      addClassesOneText: 'tw-text-5 tw-text-[--color-primary] tw-font-medium tw-text-left',
+                      addClassesTwoText: '',
+                      addClassesThreeText: '',
+                      icon: false,
+                      text: val.heading,
+                    }) %>
+                    <div class="tw-grid tw-grid-cols-1 tw-gap-4 md:tw-gap-5 tw-mt-3">
+                      <% val.text.forEach((val) => { %>
+                      <p class="tw-text-4 tw-leading-normal">
+                        <%- val %>
+                      </p>
+                      <% }) %>
+                    </div>
+                  </div>
+                </a>
+              <% }) %>
+            </div>
+          </div>
+
+          <div class="l-inner tw-mt-10 md:tw-mt-15 is-pd-x-double">
+            <div class="tw-flex tw-justify-center tw-gap-3">
+              <% pageData.sustainability.buttons.forEach((val) => { %>
+              <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
+                tag: 'a',
+                addClasses: `is-content-fit is-design-${val.design} is-type-${val.type} is-shadow tw-font-bold`,
+                addClassesInner: '',
+                href: val.link.href,
+                arrow: '',
+                text: val.text,
+                icon: false,
+                target: val.link.target,
+              }) %>
+              <% }) %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- /section -->
+
+  </main>
+
+  <?php include( $_SERVER['DOCUMENT_ROOT'] . '/assets/inc/common/footer-relation.php'); ?>
+
+<% } %>
+<%- include(`${__dirname}/src/views/settings/_default`, {
+  content,
+  template_type: commonData.template_type,
+  commonData: commonData,
+  pageData: pageData,
+  pageName: pageName,
+  __dirname: __dirname,
+  imgPath: imgPath
+}) %>

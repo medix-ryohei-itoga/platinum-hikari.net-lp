@@ -1,0 +1,85 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/* =========================================================
+o-articles-toc
+========================================================= */
+.o-articles-toc {
+  position: relative;
+  padding: VAL(30) VAL(24);
+  background-color: var(--color-bg);
+  border-radius: VAL(8);
+
+  @include MQ {
+    padding: VAL(30);
+  }
+
+  &_head {
+    position: relative;
+    display: flex;
+    align-items: center;
+    font-size: VAL(15);
+    font-weight: 700;
+    cursor: pointer;
+
+    @include MQ {
+      font-size: VAL(16);
+    }
+
+    // &::before {
+    //   display: block;
+    //   width: 0;
+    //   height: 0;
+    //   margin-right: 6px;
+    //   content: "";
+    //   border-top: solid 7px var(--color-primary);
+    //   border-right: solid 5px transparent;
+    //   border-left: solid 5px transparent;
+    //   transition: transform 400ms ease-out;
+    //   transform: translateY(-2px);
+    // }
+
+    // &.is-open {
+    //   &::before {
+    //     transform: rotate(180deg) translateY(0);
+    //   }
+    // }
+  }
+
+  &_content {
+    // max-height: 0;
+    // overflow: hidden;
+    // transition: max-height 400ms ease-out;
+
+    margin-top: VAL(20);
+  }
+
+  &_list {
+    font-size: VAL(15);
+
+    @include MQ {
+      font-size: VAL(16);
+    }
+
+    li {
+      font-weight: 700;
+
+      &:not(:first-of-type) {
+        margin-top: VAL(8);
+      }
+    }
+
+    &.is-child {
+      padding-left: VAL(10);
+      margin-top: VAL(5);
+
+      li {
+        font-weight: 400;
+
+        &::before {
+          content: "-";
+        }
+      }
+    }
+  }
+}

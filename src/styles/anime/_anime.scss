@@ -1,0 +1,98 @@
+@use "../global/all" as *;
+@use "sass:meta";
+
+/******************************************************************************
+* anime
+*******************************************************************************/
+
+.anime-scale {
+  .a-image,
+  &.a-image {
+    overflow: hidden;
+
+    img {
+      transition: scale var(--anime-scale-duration, 0.3s) var(--anime-scale-function, ease-out) var(--anime-scale-delay, 0s);
+    }
+  }
+
+  @include HOVER {
+    .a-image,
+    &.a-image {
+      img {
+        scale: 1.1;
+      }
+    }
+  }
+}
+
+/******************************************************************************
+* anime-text-line
+*******************************************************************************/
+
+.anime-text-line {
+  padding-bottom: VAL(var(--anime-text-line-pb, 0));
+  background-image: linear-gradient(to right, transparent 50%, var(--anime-text-line-color, currentColor) 50% 100%);
+  background-repeat: repeat-x;
+  background-position: -100% bottom;
+  background-size: 200% VAL(var(--anime-text-line-size, 1));
+  transition: background-position var(--anime-text-line-duration, 0.3s) var(--anime-text-line-function, ease-out) var(--anime-text-line, 0s);
+
+  @include MQ {
+    &:hover {
+      background-position: -0.01% bottom;
+      animation: line-gradation var(--anime-text-line-duration, 0.3s) var(--anime-text-line-function, ease-out) var(--anime-text-line, 0s);
+    }
+  }
+}
+
+.anime-text-line-reverse {
+  padding-bottom: VAL(var(--anime-text-line-pb, 0));
+  background-image: linear-gradient(to right, transparent 0% 1%, var(--anime-text-line-color, currentColor) 1% 49%, transparent 49% 100%);
+  background-repeat: repeat-x;
+  background-position: -100% bottom;
+  background-size: 200% VAL(var(--anime-text-line-size, 1));
+  transition: background-position var(--anime-text-line-duration, 0.3s) var(--anime-text-line-function, ease-out) var(--anime-text-line, 0s);
+
+  @include MQ {
+    &:hover {
+      background-image: linear-gradient(to right, var(--anime-text-line-color, currentColor) 50%, transparent 50% 100%);
+      background-position: 0 bottom;
+      animation: line-gradation var(--anime-text-line-duration, 0.3s) var(--anime-text-line-function, ease-out) var(--anime-text-line, 0s);
+    }
+  }
+}
+
+.anime-text-line-parent {
+  .anime-text-line {
+    pointer-events: none;
+  }
+
+  .anime-text-line-reverse {
+    pointer-events: none;
+  }
+
+  @include MQ {
+    &:hover {
+      .anime-text-line {
+        background-position: -0.01% bottom;
+        animation: line-gradation var(--anime-text-line-duration, 0.3s) var(--anime-text-line-function, ease-out) var(--anime-text-line, 0s);
+      }
+
+      .anime-text-line-reverse {
+        background-image: linear-gradient(to right, var(--anime-text-line-color, currentColor) 50%, transparent 50% 100%);
+        background-position: 0 bottom;
+        animation: line-gradation var(--anime-text-line-duration, 0.3s) var(--anime-text-line-function, ease-out) var(--anime-text-line, 0s);
+      }
+    }
+  }
+}
+
+@keyframes line-gradation {
+  0% {
+    background-position: 100% bottom;
+  }
+
+  100% {
+    background-position: 0 bottom;
+  }
+}

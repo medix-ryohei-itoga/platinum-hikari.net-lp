@@ -1,0 +1,25 @@
+
+<%# 
+  @param {object} contentData - common.jsonのデータ
+-%>
+
+<div class="o-common-banner<%= typeof addClasses !== 'undefined' ? ' ' + addClasses : '' %>">
+  <a href="<%= contentData.banner.link.href %>" class="o-common-banner_link"<%- contentData.banner.link.target == '_blank' ? ' target="_blank"' : '' %>>
+    <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+      addClasses: 'tw-rounded-2.5 tw-overflow-hidden',
+      addClassesImg: '',
+      pictureType: 'media',
+      src: imgPath + contentData.banner.img.src,
+      extension: contentData.banner.img.extension,
+      width: {
+        pc: contentData.banner.img.width.pc,
+      },
+      height: {
+        pc: contentData.banner.img.height.pc,
+      },
+      alt: contentData.banner.img.alt,
+      lazy: true,
+      async: true 
+    }) %>
+  </a>
+</div>

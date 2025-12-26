@@ -1,0 +1,82 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/* =========================================================
+a-articles-tag
+========================================================= */
+.a-articles-tag {
+  position: relative;
+  font-size: VAL(12);
+
+  &:not(.is-hash) {
+    a,
+    span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.1em 0.8em;
+      color: var(--color-primary);
+      background-color: var(--color-bg);
+      border-radius: VAL(50);
+      transition:
+        background-color 300ms ease-out,
+        color 300ms ease-out;
+    }
+  }
+
+  &.is-hash {
+    a,
+    span {
+      display: flex;
+      gap: 0.2em;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-gray-66);
+
+      &::before {
+        content: "#";
+      }
+    }
+  }
+}
+
+.a-tag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  padding: 0.1em 0.8em;
+  font-size: VAL(12);
+  font-weight: 700;
+  color: var(--color-black);
+  background-color: var(--color-bg);
+  border: solid 1px var(--color-bg);
+  border-radius: VAL(50);
+  transition:
+    background-color 300ms ease-out,
+    color 300ms ease-out,
+    border-color 300ms ease-out;
+}
+
+a.a-tag {
+  @include HOVER {
+    color: var(--color-white);
+    background-color: var(--color-primary);
+    border: solid 1px var(--color-primary);
+  }
+}
+
+/* stylelint-disable-next-line selector-class-pattern */
+.tw-bg-\[--color-bg\] {
+  .a-tag {
+    background-color: var(--color-white);
+    border: solid 1px var(--color-white);
+  }
+
+  .p-scene-box {
+    .a-tag {
+      background-color: var(--color-bg);
+      border: solid 1px var(--color-bg);
+    }
+  }
+}

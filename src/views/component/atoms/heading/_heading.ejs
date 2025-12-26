@@ -1,0 +1,22 @@
+<%# 
+  @param {number} level - headingのレベル。
+  @param {array} addClasses - コンポーネントに付与するクラス。
+  @param {array} addClassesIcon - アイコンに付与するクラス。
+  @param {array} addClassesOneText - 一つ目のテキストに付与するクラス。
+  @param {array} addClassesTowText - 二つ目のテキストに付与するクラス。
+  @param {array} addClassesTreeText - 三つ目のテキストに付与するクラス。
+  @param {string | boolean} icon - iconを付与するかどうか。付与するならコードを、なければ false。
+  @param {object} text - 見出しテキスト。
+-%>
+<h<%= level %> class="a-heading<%= typeof addClasses !== 'undefined' ? ' ' + addClasses : '' %>">
+  <%_ if(icon){%>
+  <i class="a-heading_icon<%= typeof addClassesIcon !== 'undefined' ? ' ' + addClassesIcon : '' %>"><%- icon %></i>
+  <%_ } %>
+  <span class="a-heading_text-one <%= typeof addClassesOneText !== 'undefined' ? ' ' + addClassesOneText : '' %>"><%- text.one %></span>
+  <%_ if(text.two) { %>
+  <span class="a-heading_text-two <%= typeof addClassesTwoText !== 'undefined' ? ' ' + addClassesTwoText : '' %>"><%- text.two %></span>
+  <%_ } %>
+  <%_ if(text.three) { %>
+  <span class="a-heading_text-three <%= typeof addClassesThreeText !== 'undefined' ? ' ' + addClassesThreeText : '' %>"><%- text.three %></span>
+  <%_ } %>
+</h<%= level %>>

@@ -1,0 +1,58 @@
+<%# 
+  @param {object} headerData - common.jsonのheaderに対応するデータ
+-%>
+<div class="o-header_line" id="anchor-top"></div>
+<header class="o-header">
+  <div class="o-header_pc">
+    <div class="o-header_inner">
+      <div class="o-header_global">
+        <div class="o-header_logo">
+          <a href="<%= headerData.logo.link.href %>" class="o-header_logo-link">
+            <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+              addClasses: '',
+              addClassesImg: '',
+              pictureType: 'no-picture',
+              src: imgPath + headerData.logo.img.src,
+              extension: headerData.logo.img.extension,
+              width: {
+                pc: headerData.logo.img.width.pc,
+              },
+              height: {
+                pc: headerData.logo.img.height.pc,
+              },
+              alt: headerData.logo.img.alt,
+              lazy: false,
+              async: false 
+            }) %>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="o-header_sp">
+    <div class="o-header_inner">
+      <div class="o-header_global">
+        <div class="o-header_logo">
+          <a href="<%= headerData.logo.link.href %>" class="o-header_logo-link">
+            <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+              addClasses: '',
+              addClassesImg: '',
+              pictureType: 'no-picture',
+              src: imgPath + headerData.logo.img.src,
+              extension: headerData.logo.img.extension,
+              width: {
+                pc: headerData.logo.img.width.pc,
+              },
+              height: {
+                pc: headerData.logo.img.height.pc,
+              },
+              alt: headerData.logo.img.alt,
+              lazy: false,
+              async: false 
+            }) %>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

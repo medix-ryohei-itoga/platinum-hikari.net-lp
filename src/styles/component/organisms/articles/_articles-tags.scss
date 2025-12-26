@@ -1,0 +1,23 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/* =========================================================
+o-articles-tags
+========================================================= */
+.o-articles-tags {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: VAL(10);
+  align-items: center;
+
+  &.is-small {
+    .a-articles-tag {
+      font-size: VAL(12);
+
+      @include MQ {
+        font-size: VAL(12);
+      }
+    }
+  }
+}

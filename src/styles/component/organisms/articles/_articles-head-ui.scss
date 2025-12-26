@@ -1,0 +1,56 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/* =========================================================
+o-articles-head-ui
+========================================================= */
+.o-articles-head-ui {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  &_item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    .a-articles-category {
+      &:not(:last-child) {
+        margin-right: VAL(5);
+      }
+    }
+
+    .a-button-text {
+      font-size: VAL(12);
+
+      @include MQ {
+        font-size: VAL(14);
+      }
+    }
+  }
+
+  &_right {
+    display: block;
+
+    @include MQ {
+      display: flex;
+      align-items: center;
+    }
+
+    .o-articles-head-ui_item {
+      @include MQ {
+        display: flex;
+      }
+
+      &:not(:first-of-type) {
+        margin-top: VAL(10);
+
+        @include MQ {
+          margin-top: 0;
+          margin-left: 1.5em;
+        }
+      }
+    }
+  }
+}

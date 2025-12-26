@@ -1,0 +1,87 @@
+/******************************************************************************
+* solution
+*******************************************************************************/
+@use "../global" as *;
+@use "sass:meta";
+
+.p-related-index {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: VAL(40);
+
+  @include MQ {
+    grid-template-columns: repeat(3, 1fr);
+    gap: VAL(30);
+  }
+
+  .o-media-card {
+    gap: VAL(20);
+    isolation: isolate;
+
+    &_visual {
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+      border-radius: var(--border-radius-m);
+    }
+
+    &.anime-scale {
+      @include HOVER {
+        .p-related-index_logo {
+          .a-image {
+            img {
+              scale: 1;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  &_video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 5;
+    padding: VAL(8) VAL(18);
+    font-size: VAL(14);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-white);
+    background: var(--color-gradation-01);
+    border-radius: 0 0 VAL(8) 0;
+  }
+
+  &_logo {
+    position: absolute;
+    right: VAL(5);
+    bottom: VAL(5);
+    z-index: 5;
+    width: VAL(120);
+    overflow: hidden;
+    border-radius: VAL(4);
+  }
+}
+
+.p-list-tags {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: VAL(14);
+
+  li {
+    &:not(:last-child) {
+      &::after {
+        color: var(--color-gray-cc);
+        content: "｜";
+      }
+    }
+  }
+
+  &_category {
+    color: var(--color-primary);
+  }
+
+  &_tag {
+    color: var(--color-tertiary);
+  }
+}

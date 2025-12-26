@@ -1,0 +1,65 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+.o-float-conversion {
+  display: none;
+
+  @include MQ {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    z-index: 999;
+    display: block;
+    opacity: 0;
+    transition: opacity 300ms ease-out;
+    transform: translateY(-50%);
+  }
+
+  &_list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: VAL(10);
+
+    li {
+      min-width: 0;
+    }
+  }
+
+  &_button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: VAL(14);
+    font-weight: 700;
+    color: var(--color-white);
+    letter-spacing: normal;
+    background-color: var(--color-white);
+    border-radius: VAL(8) 0 0 VAL(8);
+    box-shadow: 0 3px 5px 0 rgb(0 0 0 / 12%);
+    transition:
+      background-color 300ms ease-out,
+      color 300ms ease-out;
+
+    img {
+      transition: opacity 300ms ease-out;
+
+      @include MQ {
+        width: VAL(60);
+      }
+    }
+
+    @include HOVER {
+      img {
+        opacity: 0.7;
+      }
+    }
+  }
+}
+
+.is-scrolled {
+  .o-float-conversion {
+    @include MQ {
+      opacity: 1;
+    }
+  }
+}

@@ -1,0 +1,34 @@
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="description" content="<%= pageData.meta.description ? pageData.meta.description : commonData.default_meta.description %>" />
+  <meta name="keywords" content="<%= pageData.meta.keywords ? pageData.meta.keywords : commonData.default_meta.keywords %>" />
+  <title><%= pageData.id !== 'index' ? pageData.meta.title + "｜" + commonData.default_meta.title : commonData.default_meta.title %></title>
+  <link rel="canonical" href="<%- commonData.domain %><%= pageData.meta.url ? pageData.meta.url : commonData.default_meta.url %>">
+
+  <meta property="og:type" content="<%= pageData.id !== 'index' ? 'article' : 'website' %>">
+  <meta property="og:title" content="<%= pageData.id !== 'index' ? pageData.meta.title + "｜" + commonData.default_meta.title : commonData.default_meta.title %>">
+  <meta property="og:image" content="<%= pageData.meta.ogp_image ? pageData.meta.ogp_image : commonData.default_meta.ogp_image ? commonData.default_meta.ogp_image : commonData.domain + '/assets/img/common/img/ogp.jpg' %>">
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:url" content="<%- commonData.domain %><%= pageData.meta.url ? pageData.meta.url : commonData.default_meta.url %>">
+  <meta property="og:site_name" content="<%= commonData.name %>">
+  <meta property="og:description" content="<%= pageData.meta.description ? pageData.meta.description : commonData.default_meta.description %>">
+  <meta name="twitter:card" content="<%= commonData.default_meta.x.card ? commonData.default_meta.x.card : 'summary_large_image' %>" />
+  <% if( commonData.default_meta.x.site ) { %>
+  <meta name="twitter:site" content="<%= commonData.default_meta.x.site %>" />
+  <% } %>
+
+  <link rel="stylesheet" href="/assets/css/common/index.css">
+  <% if( pageData.meta.css){ -%>
+  <% pageData.meta.css.forEach((val) => { %>
+  <link rel="stylesheet" href="/assets/css/<%- val %>">
+  <% }); -%>
+  <% } -%>
+  <% if( pageData.meta.unique ){ -%>
+  <% pageData.meta.unique.forEach((val) => { %>
+  <%- val %>
+  <% }); -%>
+  <% } -%>
+</head>

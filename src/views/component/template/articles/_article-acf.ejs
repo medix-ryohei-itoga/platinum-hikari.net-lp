@@ -1,0 +1,1060 @@
+<div class="p-articles-content">
+  <% contentData.forEach((val) => { %>
+    <% if(val.h2) { %>
+    <% if(val.h2.type == 'normal') { %>
+    <!-- H2見出し -->
+    <h2 class="a-heading tw-font-bold tw-text-6 md:tw-text-8 tw-text-center md:tw-text-left tw-leading-normal"<%- val.h2.id ? ' id="' + val.h2.id + '"' : '' %>><%- val.h2.text %></h2>
+    <% } else { %>
+    <!-- H2見出し -->
+    <h2 class="a-heading is-type-bottom-border tw-font-bold tw-text-6 md:tw-text-8 tw-leading-normal"<%- val.h2.id ? ' id="' + val.h2.id + '"' : '' %>><%- val.h2.text %></h2>
+    <% } %>
+    <% } %>
+    <% if(val.h3) { %>
+    <% if(val.h3.type == 'normal') { %>
+    <!-- H3見出し -->
+    <h3 class="tw-font-bold tw-text-5 md:tw-text-6"><%- val.h3.text %></h3>
+    <% } else { %>
+    <!-- H3見出し -->
+    <h3 class="tw-font-bold is-type-left-border tw-text-5 md:tw-text-6"><%- val.h3.text %></h3>
+    <% } %>
+    <% } %>
+    <% if(val.h4) { %>
+    <% if(val.h4.type == 'normal') { %>
+    <!-- H4見出し -->
+    <h4 class="tw-font-bold tw-text-5"><%- val.h4.text %></h4>
+    <% } else if(val.h4.type == 'bg') { %>
+    <!-- H4見出し背景付き -->
+    <h4 class="a-heading tw-leading-none tw-bg-[--color-primary] tw-py-2.5 tw-px-4 tw-rounded-[--border-radius-s] tw-block tw-w-fit"><span class="tw-font-bold tw-text-5 tw-text-[--color-white]"><%- val.h4.text %></span></h4>
+    <% } else { %>
+    <!-- H4見出し文字青 -->
+    <h4 class="tw-font-bold tw-text-5 tw-text-[--color-primary]"><%- val.h4.text %></h4>
+    <% } %>
+    <% } %>
+    <% if(val.text) { %>
+    <!-- 本文1カラム -->
+    <% val.text.forEach((item) => { %>
+    <p class="a-text tw-text-4 md:tw-text-4">
+      <%- item %>
+    </p>
+    <% }) %>
+    <% } %>
+    <% if(val.list) { %>
+    <!-- リスト -->
+    <ul class="p-articles-content_list">
+      <% val.list.forEach((item) => { %>
+      <li>
+        <p class="a-text tw-text-4 md:tw-text-4"><%- item %></p>
+      </li>
+      <% }) %>
+    </ul>
+    <% } %>
+    <% if(val.number_list) { %>
+    <!-- 番号リスト -->
+    <ol class="p-articles-content_number-list">
+      <% val.number_list.forEach((item) => { %>
+      <li>
+        <p class="a-text tw-text-4 md:tw-text-4"><%- item %></p>
+      </li>
+      <% }) %>
+    </ol>
+    <% } %>
+    <% if(val.list_col2) { %>
+    <!-- リスト -->
+    <ul class="p-articles-content_list is-col2">
+      <% val.list_col2.forEach((item) => { %>
+      <li>
+        <p class="a-text tw-text-4 md:tw-text-4"><%- item %></p>
+      </li>
+      <% }) %>
+    </ul>
+    <% } %>
+    <% if(val.links) { %>
+    <!-- 任意テキストリンク -->
+    <ul class="p-articles-content_links">
+      <% val.links.forEach((val) => { %>
+      <li class="a-text tw-text-4 md:tw-text-4">
+        <a href="<%- val.link.href %>" class="a-button is-design-none is-type-text"<%- val.link.target == '_blank' ? ' target="_blank"' : '' %>>
+          <span class="a-button_inner">
+            <span class="a-button_text anime-text-line"><%- val.text %></span>
+            <%- val.link.target == '_blank' ? '' : '\<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18">\<path d="M18,9C18,4.03,13.97,0,9,0S0,4.03,0,9s4.03,9,9,9h0c4.97,0,9-4.03,9-9ZM6.9,13.31c-.29-.29-.29-.77,0-1.07l3.24-3.24-3.24-3.25c-.27-.32-.22-.8,.1-1.06,.28-.23,.69-.23,.97,0l3.78,3.78c.29,.29,.29,.77,0,1.06l-3.78,3.78c-.3,.29-.77,.28-1.06-.01Z"/>\</svg>' %>
+          </span>
+        </a>
+      </li>
+      <% }) %>
+    </ul>
+    <% } %>
+    <% if(val.image) { %>
+    <!-- 画像1カラム -->
+    <% if(val.image.type == 'sp-scroll') { %>
+    <div class="p-articles-content_image is-sp-scroll">
+      <div class="p-articles-content_image-inner">
+        <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+          addClasses: '',
+          addClassesImg: '',
+          pictureType: 'no-media',
+          src: imgPath + val.image.img.src,
+          extension: val.image.img.extension,
+          width: {
+            pc: val.image.img.width.pc,
+          },
+          height: {
+            pc: val.image.img.height.pc,
+          },
+          alt: val.image.img.alt,
+          lazy: true,
+          async: true 
+        }) %>
+      </div>
+      <% if(val.image.caption) { %>
+      <p class="a-text tw-text-3 tw-text-[--color-gray-66] tw-leading-snug tw-mt-2">
+        <%- val.image.caption %>
+      </p>
+      <% } %>
+    </div>
+    <% } else { %>
+    <div class="p-articles-content_image">
+      <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+        addClasses: '',
+        addClassesImg: '',
+        pictureType: 'no-media',
+        src: imgPath + val.image.img.src,
+        extension: val.image.img.extension,
+        width: {
+          pc: val.image.img.width.pc,
+        },
+        height: {
+          pc: val.image.img.height.pc,
+        },
+        alt: val.image.img.alt,
+        lazy: true,
+        async: true 
+      }) %>
+      <% if(val.image.caption) { %>
+      <p class="a-text tw-text-3 tw-text-[--color-gray-66] tw-leading-snug tw-mt-2">
+        <%- val.image.caption %>
+      </p>
+      <% } %>
+    </div>
+    <% } %>
+    <% } %>
+    <% if(val.buttons) { %>
+    <!-- 黒リンクボタン -->
+    <div class="p-articles-content_button tw-flex tw-items-center tw-flex-col tw-flex-wrap tw-gap-5">
+      <% val.buttons.forEach((val) => { %>
+        <% if(val.anchor) { %>
+          <div class="p-articles_button-anchor">
+          <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
+            tag: 'a',
+            addClasses: `is-fit is-design-${val.design} is-type-${val.type} tw-font-bold`,
+            addClassesInner: '',
+            href: val.link.href,
+            arrow:'\<svg id="a" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14">\<rect width="14" height="14" style="fill:none;"/>\<path d="M7.56,11.8l5.21-4.51c.15-.13,.23-.3,.23-.48s-.08-.36-.23-.48l-.47-.41c-.15-.13-.35-.2-.56-.2s-.42,.07-.57,.2l-3.04,2.63V2.68c0-.38-.34-.68-.78-.68h-.67c-.44,0-.81,.3-.81,.68v5.9l-3.06-2.66c-.15-.13-.34-.2-.55-.2s-.41,.07-.56,.2l-.47,.41c-.15,.13-.23,.3-.23,.48s.08,.36,.23,.48l5.21,4.51c.15,.13,.35,.2,.56,.2s.41-.07,.56-.2"/>\</svg>',
+            text: val.text,
+            icon:false,
+            target: val.link.target,
+          }) %>
+          </div>
+        <% } else { %>
+          <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
+            tag: 'a',
+            addClasses: `is-content-fit is-design-${val.design} is-type-${val.type} tw-font-bold`,
+            addClassesInner: '',
+            href: val.link.href,
+            arrow:'\<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">\<path d="M30.74,9.76c-1.62-3.83-4.67-6.88-8.5-8.5C20.27,.42,18.14-.01,16,0c-2.14-.01-4.27,.42-6.24,1.26C5.93,2.88,2.88,5.93,1.26,9.76c-1.68,3.99-1.68,8.49,0,12.48,1.62,3.83,4.67,6.88,8.5,8.5,3.99,1.68,8.49,1.68,12.48,0,3.83-1.62,6.88-4.67,8.5-8.5,1.68-3.99,1.68-8.49,0-12.48Zm-10.96,6.78s-.01,.01-.02,.02l-4.3,4.19c-.34,.32-.88,.32-1.21-.01-.33-.32-.33-.84-.02-1.16,0,0,.01-.01,.02-.02l3.69-3.59-3.69-3.6c-.3-.34-.27-.85,.07-1.15,0,0,.02-.01,.02-.02,.32-.27,.79-.27,1.12,0l4.3,4.18c.33,.31,.34,.83,.02,1.16Z"/>\</svg>',
+            text: val.text,
+            icon:false,
+            target: val.link.target,
+          }) %>
+        <% } %>
+      <% }) %>
+    </div>
+    <% } %>
+    <% if(val.buttons_grd) { %>
+    <!-- グラデーションボタン -->
+    <div class="p-articles-content_button tw-flex tw-items-center tw-flex-col tw-flex-wrap tw-gap-5">
+      <% val.buttons_grd.forEach((val) => { %>
+        <% if(val.size == 'min') { %>
+        <div class="p-articles-content_button-item tw-h-11 tw-min-w-31">
+          <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
+            tag: 'a',
+            addClasses: `is-fit tw-px-4 is-design-${val.design} is-type-${val.type} tw-font-bold${val.arrow ? ' is-right-arrow' : ''}`,
+            addClassesInner: '',
+            href: val.link.href,
+            arrow: val.arrow ? val.arrow : false,
+            text: val.text,
+            icon:false,
+            target: val.link.target,
+          }) %>
+        </div>
+        <% } else { %>
+        <div class="p-articles-content_button-item">
+          <% if(val.catch) { %>
+          <div class="p-articles-content_button-item-shoulder">
+            <svg xmlns="http://www.w3.org/2000/svg" width="10" height="18" viewBox="0 0 10 18"><line x1="1" y1="1" x2="9" y2="17" style="fill:none; stroke:var(--color-primary); stroke-linecap:round; stroke-width:2px;"/></svg>
+            <p class="tw-text-3.5 tw-font-bold tw-text-[--color-primary]">
+              <%- val.catch %>
+            </p>
+            <svg xmlns="http://www.w3.org/2000/svg" width="10" height="18" viewBox="0 0 10 18"><line x1="1" y1="17" x2="9" y2="1" style="fill:none; stroke:var(--color-primary); stroke-linecap:round; stroke-width:2px;"/></svg>
+          </div>
+          <% } %>
+          <div class="tw-h-15 tw-min-w-56 tw-text-4.5">
+            <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
+              tag: 'a',
+              addClasses: `is-fit is-design-${val.design} is-type-${val.type} tw-font-bold${val.arrow ? ' is-right-arrow' : ''}`,
+              addClassesInner: '',
+              href: val.link.href,
+              arrow: val.arrow ? val.arrow : false,
+              text: val.text,
+              icon:false,
+              target: val.link.target,
+            }) %>
+          </div>
+        </div>
+        <% } %>
+      <% }) %>
+    </div>
+    <% } %>
+    <% if(val.col2_left) { %>
+    <!-- 画像左＋ｈ2・h3見出し＋本文＋リンク -->
+    <div class="p-articles-content_col2 is-left">
+      <div class="p-articles-content_col2-visual">
+        <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+          addClasses: '',
+          addClassesImg: '',
+          pictureType: 'no-media',
+          src: imgPath + val.col2_left.img.src,
+          extension: val.col2_left.img.extension,
+          width: {
+            pc: val.col2_left.img.width.pc,
+          },
+          height: {
+            pc: val.col2_left.img.height.pc,
+          },
+          alt: val.col2_left.img.alt,
+          lazy: true,
+          async: true 
+        }) %>
+      </div>
+      <div class="p-articles-content_col2-content">
+        <% if(val.col2_left.h2) { %>
+        <!-- H2見出し -->
+        <h2 class="a-heading tw-font-bold tw-text-5.5 md:tw-text-6 tw-leading-normal"><%- val.col2_left.h2 %></h2>
+        <% } %>
+        <% if(val.col2_left.h3) { %>
+        <!-- H3見出し -->
+        <h3 class="tw-font-bold tw-text-5"><%- val.col2_left.h3 %></h3>
+        <% } %>
+        <% if(val.col2_left.h4) { %>
+        <!-- H4見出し -->
+        <h4 class="tw-font-bold tw-text-4"><%- val.col2_left.h4 %></h4>
+        <% } %>
+        <% if(val.col2_left.text) { %>
+        <!-- 本文1カラム -->
+        <div class="p-articles_body">
+        <% val.col2_left.text.forEach((item) => { %>
+        <p class="a-text tw-text-4 md:tw-text-4">
+          <%- item %>
+        </p>
+        <% }) %>
+        </div>
+        <% } %>
+      </div>
+    </div>
+    <% } %>
+    <% if(val.col2_right) { %>
+    <!-- 画像右＋ｈ2・h3見出し＋本文＋リンク -->
+    <div class="p-articles-content_col2 is-right">
+      <div class="p-articles-content_col2-visual">
+        <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+          addClasses: '',
+          addClassesImg: '',
+          pictureType: 'no-media',
+          src: imgPath + val.col2_right.img.src,
+          extension: val.col2_right.img.extension,
+          width: {
+            pc: val.col2_right.img.width.pc,
+          },
+          height: {
+            pc: val.col2_right.img.height.pc,
+          },
+          alt: val.col2_right.img.alt,
+          lazy: true,
+          async: true 
+        }) %>
+      </div>
+      <div class="p-articles-content_col2-content">
+        <% if(val.col2_right.h2) { %>
+        <!-- H2見出し -->
+        <h2 class="a-heading tw-font-bold tw-text-5.5 md:tw-text-6 tw-leading-normal"><%- val.col2_right.h2 %></h2>
+        <% } %>
+        <% if(val.col2_right.h3) { %>
+        <!-- H3見出し -->
+        <h3 class="tw-font-bold tw-text-5"><%- val.col2_right.h3 %></h3>
+        <% } %>
+        <% if(val.col2_right.h4) { %>
+        <!-- H4見出し -->
+        <h4 class="tw-font-bold tw-text-4"><%- val.col2_right.h4 %></h4>
+        <% } %>
+        <% if(val.col2_right.text) { %>
+        <!-- 本文1カラム -->
+        <div class="p-articles_body">
+        <% val.col2_right.text.forEach((item) => { %>
+        <p class="a-text tw-text-4 md:tw-text-4">
+          <%- item %>
+        </p>
+        <% }) %>
+        </div>
+        <% } %>
+      </div>
+    </div>
+    <% } %>
+    <% if(val.table) { %>
+    <!-- テーブル：2カラムth付き -->
+    <div class="p-articles-content_table">
+      <div class="m-table-separate">
+        <table class="m-table-separate_item">
+          <% val.table.forEach((item) => { %>
+          <tr>
+            <th><%- item.th %></th>
+            <td>
+              <div class="p-articles_body">
+                <%- item.td %>
+              </div>
+            </td>
+          </tr>
+          <% }) %>
+        </table>
+      </div>
+    </div>
+    <% } %>
+    <% if(val.table_def) { %>
+    <!-- テーブル：2カラム -->
+    <div class="p-articles-content_table-def">
+      <div class="m-table-definition">
+        <table class="m-table-definition_item">
+          <% val.table_def.forEach((val) => { %>
+          <tr>
+            <th><%- val.th %></th>
+            <td>
+              <div class="p-articles_body">
+                <%- val.td %>
+              </div>
+            </td>
+          </tr>
+          <% }) %>
+        </table>
+      </div>
+    </div>
+    <% } %>  
+    <% if(val.profile) { %>
+    <!-- プロフィール -->
+    <div class="p-articles-content_profile">
+      <h2 class="a-heading is-type-bottom-border tw-font-bold tw-text-6 md:tw-text-8 tw-leading-normal"><%- val.profile.heading %></h2>
+      <% val.profile.text.forEach((item) => { %>
+      <p class="a-text tw-text-4 md:tw-text-4">
+        <%- item %>
+      </p>
+      <% }) %>
+      <div class="p-articles-content_profile-wrap">
+        <% val.profile.list.forEach((item) => { %>
+        <div class="p-articles-content_profile-item">
+          <div class="p-articles-content_profile-item-top">
+            <div class="p-articles-content_profile-visual">
+              <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+                addClasses: 'tw-overflow-hidden',
+                addClassesImg: '',
+                pictureType: 'no-media',
+                src: imgPath + item.img.src,
+                extension: item.img.extension,
+                width: {
+                  pc: item.img.width.pc,
+                },
+                height: {
+                  pc: item.img.height.pc,
+                },
+                alt: item.img.alt,
+                lazy: true,
+                async: true 
+              }) %>
+            </div>
+            <div class="p-articles-content_profile-content">
+              <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+                level: 4,
+                addClasses: 'tw-gap-2',
+                addClassesIcon: '',
+                addClassesOneText: 'tw-font-bold tw-text-5',
+                addClassesTwoText: 'tw-font-normal tw-text-4',
+                addClassesThreeText: '',
+                icon: false,
+                text: {
+                  one: item.company,
+                  two: item.job,
+                },
+              }) %>
+              <p class="a-text tw-text-5 tw-mt-2"><%- item.name %></p>
+              <div class="tw-grid tw-grid-cols-1 tw-gap-4 tw-mt-5">
+                <p class="a-text tw-text-4"><%- item.text %></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <% }) %>
+      </div>
+    </div>
+    <% } %>
+    <% if(val.video) { %>
+    <!-- API動画 -->
+    <div class="p-articles-content_video">
+      <script src="https://ssl-cache.stream.ne.jp/www50/eqd430wcus/jmc_pub/jmc_swf/player/t3/lb.js"></script>
+      <script>
+        jstream_t3.PlayerFactoryLB.create({
+        b: `<%= val.video.src %>`,
+        c:"MzgxNA==",
+        m:"MjI0OA==",
+        s:{
+          dq:"0",
+          el:"off",
+          hp:360,
+          ht:360,
+          il:"off",
+          mdq:"0",
+          pr:"0.5,0.7,1.2,1.5,2.0",
+          rb:"off",
+          rp:"fit",
+          sn:"",
+          tg:"off",
+          ti:"off",
+          wp:640,
+          wt:640
+        }});
+      </script>
+      <noscript>
+      <div>このコンテンツを見るためにはJavaScriptを有効にしてください。Please enable JavaScript to watch this content.</div>
+      </noscript>
+    </div>
+    <% } %>
+    <% if(val.bg_list) { %>
+    <!-- 導入の背景 -->
+    <div class="p-articles-content_bg-list">
+      <% val.bg_list.forEach((val) => { %>
+      <dl class="p-articles-content_bg-list-item">
+        <dt class="tw-font-bold tw-text-4 tw-text-[--color-primary]"><%- val.title %></dt>
+        <dd>
+          <ul class="p-articles-content_list">
+            <% val.list.forEach((item) => { %>
+            <li><p class="a-text"><%- item %></p></li>
+            <% }) %>
+          </ul>
+        </dd>
+      </dl>
+      <% }) %>
+    </div>
+    <% } %>
+    <% if(val.space_s) { %>
+    <!-- 空きサイズS -->
+    <div class="p-articles-content_space-s"></div>
+    <% } %>
+    <% if(val.space_m) { %>
+    <!-- 空きサイズM -->
+    <div class="p-articles-content_space-m"></div>
+    <% } %>
+    <% if(val.space_l) { %>
+    <!-- 空きサイズL -->
+    <div class="p-articles-content_space-l"></div>
+    <% } %>
+    <% if(val.point_list) { %>
+    <!-- 3カラム装飾連番リスト -->
+    <ul class="p-articles-content_point-list">
+      <% val.point_list.forEach((val) => { %>
+      <li>
+        <% if(val.img) { %>
+          <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+            addClasses: 'tw-overflow-hidden tw-rounded-[--border-radius-m]',
+            addClassesImg: 'tw-w-full',
+            pictureType: 'no-media',
+            src: imgPath + val.img.src,
+            extension: val.img.extension,
+            width: {
+              pc: val.img.width.pc,
+            },
+            height: {
+              pc: val.img.height.pc,
+            },
+            alt: val.img.alt,
+            lazy: true,
+            async: true 
+          }) %>
+        <% } %>
+        <div class="p-articles-content_point-list-text">
+          <div class="p-articles-content_point-balloon">
+            <div class="p-articles-content_point-balloon-inner">
+              <p class="is-en"><strong><%- val.num %></strong></p>
+            </div>
+          </div>
+          <div class="p-articles-content_point-content">
+            <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+              level: 3,
+              addClasses: 'tw-pt-1 md:tw-pt-0',
+              addClassesIcon: '',
+              addClassesOneText: 'tw-text-4.5 md:tw-text-5 tw-font-bold tw-leading-normal',
+              addClassesTwoText: '',
+              addClassesThreeText: '',
+              icon: false,
+              text: val.heading,
+            }) %>
+            <div class="tw-grid tw-grid-cols-1 tw-gap-4 md:tw-gap-5 tw-mt-3 md:tw-mt-4">
+              <% val.text.forEach((item) => { %>
+              <p class="tw-text-4">
+                <%- item %>
+              </p>
+              <% }) %>
+            </div>
+          </div>
+        </div>
+      </li>
+      <% }) %>
+    </ul>
+    <% } %>
+    <% if(val.panel_list) { %>
+    <!-- 2カラムパネルリスト -->
+    <div class="tw-grid tw-grid-cols-1 md:tw-grid-cols-2 tw-gap-5">
+      <% val.panel_list.forEach((val) => { %>
+      <a href="<%- val.link.href %>" class="o-media-panel is-icon is-horizontal is-link">
+        <div class="o-media-panel_visual">
+          <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+            addClasses: '',
+            addClassesImg: 'tw-w-full',
+            pictureType: 'no-picture',
+            src: imgPath + val.img.src,
+            extension: val.img.extension,
+            width: {
+              pc: val.img.width.pc,
+            },
+            height: {
+              pc: val.img.height.pc,
+            },
+            alt: val.img.alt,
+            lazy: true,
+            async: true 
+          }) %>
+        </div>
+        <div class="o-media-panel_content">
+          <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+            level: 4,
+            addClasses: '',
+            addClassesIcon: '',
+            addClassesOneText: 'tw-text-5 tw-font-bold tw-leading-snug',
+            addClassesTwoText: '',
+            addClassesThreeText: '',
+            icon: false,
+            text: val.heading,
+          }) %>
+          <div class="tw-grid tw-grid-cols-1 tw-gap-4 md:tw-gap-5 tw-mt-2 md:tw-mt-3">
+            <% val.text.forEach((val) => { %>
+            <p class="a-text tw-text-4">
+              <%- val %>
+            </p>
+            <% }) %>
+          </div>
+        </div>
+      </a>
+      <% }) %>
+    </div>
+    <% } %>
+    <% if(val.lineup) { %>
+    <!-- 4カラムカードリスト：SP2カラム -->
+    <div class="tw-grid tw-grid-cols-2 md:tw-grid-cols-4 tw-gap-x-3 md:tw-gap-x-5 tw-gap-y-8">
+    <% val.lineup.forEach((val) => { %>
+      <div class="o-media-card tw-gap-2">
+        <div class="o-media-card_visual">
+          <div class="o-media-card_visual-inner">
+            <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+              addClasses: 'is-aspect-3-2 tw-overflow-hidden tw-rounded-2',
+              addClassesImg: '',
+              pictureType: 'no-media',
+              src: imgPath + val.img.src,
+              extension: val.img.extension,
+              width: {
+                pc: val.img.width.pc,
+              },
+              height: {
+                pc: val.img.height.pc,
+              },
+              alt: val.img.alt,
+              lazy: true,
+              async: true 
+            }) %>
+          </div>
+        </div>
+        <div class="o-media-card_content">
+          <p class="tw-text-3.5 md:tw-text-4 tw-leading-snug"><%- val.text %><br><%- val.number %></p>
+        </div>
+      </div>
+    <% }) %>
+    </div>
+    <% } %>
+    <% if(val.media_colum) { %>
+    <!-- 画像＋テキスト2カラム -->
+      <% if(val.media_colum.ratio == 'one-third') { %>
+      <div class="o-media-column tw-gap-6 md:tw-gap-10 is-quarter<%- val.media_colum.reverse ? ' is-reverse' : '' %>">
+      <% } else if(val.media_colum.ratio == 'quarter') { %>
+      <div class="o-media-column tw-gap-6 md:tw-gap-10 is-quarter<%- val.media_colum.reverse ? ' is-reverse' : '' %>">
+      <% } %>
+        <div class="o-media-column_visual tw-order-2 md:tw-order-1">
+          <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+            addClasses: 'tw-overflow-hidden tw-rounded-[--border-radius-m]',
+            addClassesImg: 'tw-w-full',
+            pictureType: 'no-media',
+            src: imgPath + val.media_colum.img.src,
+            extension: val.media_colum.img.extension,
+            width: {
+              pc: val.media_colum.img.width.pc,
+            },
+            height: {
+              pc: val.media_colum.img.height.pc,
+            },
+            alt: val.media_colum.img.alt,
+            lazy: true,
+            async: true 
+          }) %>
+          <% if(val.media_colum.img.caption) { %>
+          <p class="tw-text-4 tw-font-bold tw-mt-3">
+            <%- val.media_colum.img.caption %>
+          </p>
+          <% } %>
+        </div>
+        <div class="o-media-column_content tw-order-1 md:tw-order-2">
+          <% if(val.media_colum.heading) { %>
+          <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+            level: 3,
+            addClasses: 'is-type-left-border tw-mb-5',
+            addClassesIcon: '',
+            addClassesOneText: 'tw-text-5 md:tw-text-6 tw-font-bold tw-leading-snug',
+            addClassesTwoText: '',
+            addClassesThreeText: '',
+            icon: false,
+            text: val.media_colum.heading,
+          }) %>
+          <% } %>
+          <div class="tw-grid tw-grid-cols-1 tw-gap-4">
+            <% val.media_colum.text.forEach((val) => { %>
+            <p class="a-text tw-text-4">
+              <%- val %>
+            </p>
+            <% }) %>
+          </div>
+        </div>
+      </div>
+    <% } %>
+    <% if(val.col2_card) { %>
+    <!-- 2カラムカード -->
+    <div class="tw-grid tw-grid-cols-1 md:tw-grid-cols-2 tw-gap-10">
+      <% val.col2_card.forEach((val) => { %>
+      <div class="o-media-card">
+        <div class="o-media-card_visual">
+          <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+            addClasses: 'tw-overflow-hidden tw-rounded-[--border-radius-m]',
+            addClassesImg: 'tw-w-full',
+            pictureType: 'no-media',
+            src: imgPath + val.img.src,
+            extension: val.img.extension,
+            width: {
+              pc: val.img.width.pc,
+            },
+            height: {
+              pc: val.img.height.pc,
+            },
+            alt: val.img.alt,
+            lazy: true,
+            async: true 
+          }) %>
+        </div>
+        <div class="o-media-card_content">
+          <div class="o-media-card_content-inner">
+            <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+              level: 3,
+              addClasses: '',
+              addClassesIcon: '',
+              addClassesOneText: 'tw-text-5 tw-font-bold tw-leading-snug',
+              addClassesTwoText: '',
+              addClassesThreeText: '',
+              icon: false,
+              text: val.heading,
+            }) %>
+            <div class="tw-grid tw-grid-cols-1 tw-gap-4 md:tw-gap-5">
+              <% val.text.forEach((val) => { %>
+              <p class="a-text tw-text-4">
+                <%- val %>
+              </p>
+              <% }) %>
+            </div>
+            <% if(val.link) { %>
+            <div class="tw-flex tw-justify-end tw-gap-3 tw-mt-3">
+              <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
+                tag: 'a',
+                addClasses: `is-design-none is-type-text tw-font-bold`,
+                addClassesInner: '',
+                addClassesText: 'anime-text-line-reverse',
+                href: val.link.href,
+                arrow: '\<svg xmlns="http://www.w3.org/2000/svg" width="18px" height="19px" viewBox="0 0 18 19">\<path fill="#3955fd" d="M17.999,9.977 C17.999,5.6 13.969,0.977 8.999,0.977 C4.28,0.977 0.0,5.6 0.0,9.977 C0.0,14.948 4.28,18.976 8.999,18.976 C13.969,18.976 17.999,14.948 17.999,9.977 ZM6.898,14.290 C6.605,13.997 6.605,13.518 6.898,13.225 L10.140,9.986 L6.898,6.740 C6.626,6.425 6.664,5.947 6.980,5.679 C7.263,5.436 7.681,5.436 7.963,5.679 L11.742,9.454 C12.35,9.752 12.35,10.224 11.742,10.520 L7.963,14.301 C7.666,14.588 7.190,14.586 6.898,14.290 Z"/>\</svg>',
+                text: '詳しく見る',
+                icon: false,
+                target: val.link.target,
+              }) %>
+            </div>
+            <% } %>
+          </div>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+    <% } %>
+    <% if(val.col4_card) { %>
+    <!-- 4カラムカード -->
+    <div class="tw-grid tw-grid-cols-2 md:tw-grid-cols-4 tw-gap-6">
+      <% val.col4_card.forEach((val) => { %>
+      <div class="o-media-card">
+        <div class="o-media-card_visual">
+          <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+            addClasses: 'tw-overflow-hidden tw-rounded-[--border-radius-m]',
+            addClassesImg: 'tw-w-full',
+            pictureType: 'no-media',
+            src: imgPath + val.img.src,
+            extension: val.img.extension,
+            width: {
+              pc: val.img.width.pc,
+            },
+            height: {
+              pc: val.img.height.pc,
+            },
+            alt: val.img.alt,
+            lazy: true,
+            async: true 
+          }) %>
+        </div>
+        <div class="o-media-card_content">
+          <div class="o-media-card_content-inner">
+            <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+              level: 4,
+              addClasses: '',
+              addClassesIcon: '',
+              addClassesOneText: 'tw-text-4 tw-font-bold tw-leading-snug',
+              addClassesTwoText: '',
+              addClassesThreeText: '',
+              icon: false,
+              text: val.heading,
+            }) %>
+            <% if(val.text) { %>
+            <div class="tw-grid tw-grid-cols-1 tw-gap-4 md:tw-gap-5">
+              <% val.text.forEach((val) => { %>
+              <p class="a-text tw-text-4">
+                <%- val %>
+              </p>
+              <% }) %>
+            </div>
+            <% } %>
+            <% if(val.link) { %>
+            <div class="tw-flex tw-justify-end tw-gap-3 tw-mt-3">
+              <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
+                tag: 'a',
+                addClasses: `is-design-none is-type-text tw-font-bold`,
+                addClassesInner: '',
+                addClassesText: 'anime-text-line-reverse',
+                href: val.link.href,
+                arrow: '\<svg xmlns="http://www.w3.org/2000/svg" width="18px" height="19px" viewBox="0 0 18 19">\<path fill="#3955fd" d="M17.999,9.977 C17.999,5.6 13.969,0.977 8.999,0.977 C4.28,0.977 0.0,5.6 0.0,9.977 C0.0,14.948 4.28,18.976 8.999,18.976 C13.969,18.976 17.999,14.948 17.999,9.977 ZM6.898,14.290 C6.605,13.997 6.605,13.518 6.898,13.225 L10.140,9.986 L6.898,6.740 C6.626,6.425 6.664,5.947 6.980,5.679 C7.263,5.436 7.681,5.436 7.963,5.679 L11.742,9.454 C12.35,9.752 12.35,10.224 11.742,10.520 L7.963,14.301 C7.666,14.588 7.190,14.586 6.898,14.290 Z"/>\</svg>',
+                text: '詳しく見る',
+                icon: false,
+                target: val.link.target,
+              }) %>
+            </div>
+            <% } %>
+          </div>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+    <% } %>
+    <% if(val.bg_check_list) { %>
+    <!-- 背景付きチェックボックス風リスト -->
+    <div class="tw-bg-[--color-bg] tw-rounded-2 tw-px-6 tw-py-8 md:tw-p-15">
+      <ul class="p-articles-content_bg-check-list">
+        <% val.bg_check_list.forEach((val) => { %>
+        <li>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" ry="5" style="fill:#323bcc;"/><path d="M16.7,10.1l-4.99,5.72c-.32,.39-.89,.45-1.28,.13-.05-.04-.09-.08-.13-.13l-2.99-3.43c-.4-.46-.41-1.14-.02-1.62,.31-.4,.88-.47,1.28-.16,.05,.04,.09,.08,.13,.13,0,0,.02,.02,.02,.03l2.29,2.62,4.28-4.91c.32-.38,.9-.43,1.28-.11,.05,.04,.09,.08,.13,.13,.37,.46,.37,1.12,0,1.59h0Z" style="fill:#fff;"/></svg>
+          <span>
+            <%- val %>
+          </span>
+        </li>
+        <% }) %>
+      </ul>
+    </div>
+    <% } %>
+    <% if(val.bg_col2) { %>
+    <!-- 背景付き2カラム -->
+    <div class="tw-grid tw-grid-cols-1 md:tw-grid-cols-2 tw-gap-6">
+      <% val.bg_col2.forEach((val) => { %>
+      <div class="tw-bg-[--color-bg] tw-rounded-2 tw-px-6 tw-py-8 md:tw-p-8">
+        <h4 class="tw-font-bold tw-text-5 tw-text-[--color-primary]"><%- val.h4.text %></h4>
+        <ul class="p-articles-content_list">
+          <% val.list.forEach((item) => { %>
+          <li>
+            <p class="a-text tw-text-4 md:tw-text-4"><%- item %></p>
+          </li>
+          <% }) %>
+        </ul>
+      </div>
+      <% }) %>
+    </div>
+    <% } %>
+    <% if(val.point_col_media) { %>
+    <!-- 装飾連番2カラム画像＋テキスト -->
+    <div class="tw-grid tw-grid-cols-1 tw-gap-10">
+      <% val.point_col_media.forEach((val) => { %>
+      <div class="o-media-column tw-gap-6 md:tw-gap-10 is-quarter is-reverse">
+        <div class="o-media-column_visual">
+          <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+            addClasses: 'tw-overflow-hidden tw-rounded-[--border-radius-m]',
+            addClassesImg: 'tw-w-full',
+            pictureType: 'no-media',
+            src: imgPath + val.img.src,
+            extension: val.img.extension,
+            width: {
+              pc: val.img.width.pc,
+            },
+            height: {
+              pc: val.img.height.pc,
+            },
+            alt: val.img.alt,
+            lazy: true,
+            async: true 
+          }) %>
+        </div>
+        <div class="o-media-column_content">
+          <div class="tw-flex tw-gap-3 tw-items-start">
+            <div class="p-articles-content_point-balloon">
+              <div class="p-articles-content_point-balloon-inner">
+                <p class="is-en"><strong><%- val.num %></strong></p>
+              </div>
+            </div>
+            <div class="p-articles-content_point-content">
+              <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+                level: 3,
+                addClasses: 'tw-pt-1',
+                addClassesIcon: '',
+                addClassesOneText: 'tw-text-4.5 md:tw-text-5 tw-font-bold tw-leading-normal',
+                addClassesTwoText: '',
+                addClassesThreeText: '',
+                icon: false,
+                text: val.heading,
+              }) %>
+              <div class="tw-grid tw-grid-cols-1 tw-gap-4 md:tw-gap-5 tw-mt-3 md:tw-mt-4">
+                <% val.text.forEach((val) => { %>
+                <p class="tw-text-4">
+                  <%- val %>
+                </p>
+                <% }) %>
+              </div>
+              <% if(val.caption) { %>
+                <div class="tw-grid tw-grid-cols-1 tw-gap-2 md:tw-gap-2 tw-mt-3 md:tw-mt-4">
+                  <% val.caption.forEach((val) => { %>
+                  <p class="tw-text-3">
+                    <%- val %>
+                  </p>
+                  <% }) %>
+                </div>
+              <% } %>
+            </div>
+          </div>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+    <% } %>
+    <% if(val.difference) { %>
+    <!-- 比較テーブル -->
+    <div class="p-articles-content_difference">
+      <div class="p-articles-content_difference-inner">
+        <table class="p-articles-content_difference-item">
+          <tr>
+            <% val.difference.head.forEach((val) => { %>
+              <th class="p-articles-content_difference-head"><%- val %></th>
+            <% }) %>
+          </tr>
+          <% val.difference.body.forEach((val) => { %>
+          <tr>
+            <% if(val.th) { %>
+            <th class="p-articles-content_difference-body-head"><%- val.th %></th>
+            <% } %>
+            <% val.td.forEach((val) => { %>
+            <% if(val == '必要') { %>
+            <td class="p-articles-content_difference-body-need">
+              <p>
+                <svg class="circle" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28"><path d="M14,28C6.28,28,0,21.72,0,14S6.28,0,14,0s14,6.28,14,14-6.28,14-14,14Zm0-24c-5.51,0-10,4.49-10,10s4.49,10,10,10,10-4.49,10-10S19.51,4,14,4Z"/></svg>
+                <span>必要</span>
+              </p>
+            </td>
+            <% } else { %>
+            <td class="p-articles-content_difference-body-noneed">
+              <p>
+                <svg class="cross" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M23.21,.79h0c1.05,1.05,1.05,2.76,0,3.81l-7.4,7.38,7.4,7.42c1.05,1.05,1.05,2.76,0,3.81h0c-1.05,1.05-2.75,1.05-3.8,0l-7.41-7.41-7.4,7.41c-1.05,1.05-2.75,1.05-3.8,0,0,0,0,0,0,0h0c-1.05-1.05-1.05-2.76,0-3.81l7.4-7.42L.79,4.6C-.26,3.55-.26,1.84,.78,.79H.78c1.05-1.05,2.75-1.05,3.8,0,0,0,0,0,0,0l7.41,7.42L19.4,.79c1.05-1.05,2.75-1.05,3.8,0,0,0,0,0,0,0"/></svg>
+                <span>不要</span>
+              </p>
+            </td>
+            <% } %>
+            <% }) %>
+          </tr>
+          <% }) %>
+        </table>
+      </div>
+    </div>
+    <% } %>
+    <% if(val.orange_table) { %>
+    <!-- 比較テーブル -->
+    <div class="p-articles-content_orange-table">
+      <div class="p-articles-content_orange-table-inner">
+        <table class="p-articles-content_orange-table-item">
+          <tr>
+            <% val.orange_table.head.forEach((val, index) => { %>
+              <th class="p-articles-content_orange-table-head<%- index == 2 ? ' is-orange' : '' %>"><%- val %></th>
+            <% }) %>
+          </tr>
+          <% val.orange_table.body.forEach((val) => { %>
+          <tr>
+            <% if(val.th) { %>
+            <th class="p-articles-content_orange-table-body-head"><%- val.th %></th>
+            <% } %>
+            <% val.td.forEach((val, index) => { %>
+            <td class="p-articles-content_orange-table-body-td<%- index % 2 !== 0 ? ' is-orange' : '' %>">
+              <p><%- val %></p>
+            </td>
+            <% }) %>
+          </tr>
+          <% }) %>
+        </table>
+      </div>
+    </div>
+    <% } %>
+    <% if(val.small_video) { %>
+    <!-- 見出し＋動画＋テキスト幅820 -->
+    <div class="p-articles-content_small-video">
+      <div class="p-articles-content_small-video-inner">
+        <% if(val.small_video.heading) { %>
+          <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+            level: 4,
+            addClasses: '',
+            addClassesIcon: '',
+            addClassesOneText: 'tw-text-5 tw-text-[--color-primary] tw-font-bold tw-leading-snug',
+            addClassesTwoText: '',
+            addClassesThreeText: '',
+            icon: false,
+            text: val.small_video.heading,
+          }) %>
+        <% } %>
+        <div class="p-articles-content_small-video-item">
+          <script src="https://ssl-cache.stream.ne.jp/www50/eqd430wcus/jmc_pub/jmc_swf/player/t3/lb.js"></script>
+          <script>
+            jstream_t3.PlayerFactoryLB.create({
+            b: `<%= val.small_video.video.src %>`,
+            c:"MzgxNA==",
+            m:"MjI0OA==",
+            s:{
+              dq:"0",
+              el:"off",
+              hp:360,
+              ht:360,
+              il:"off",
+              mdq:"0",
+              pr:"0.5,0.7,1.2,1.5,2.0",
+              rb:"off",
+              rp:"fit",
+              sn:"",
+              tg:"off",
+              ti:"off",
+              wp:640,
+              wt:640
+            }});
+          </script>
+          <noscript>
+          <div>このコンテンツを見るためにはJavaScriptを有効にしてください。Please enable JavaScript to watch this content.</div>
+          </noscript>
+        </div>
+        <% if(val.small_video.text) { %>
+          <div class="tw-grid tw-grid-cols-1 tw-gap-4 md:tw-gap-5">
+            <% val.small_video.text.forEach((val) => { %>
+            <p class="a-text tw-text-4">
+              <%- val %>
+            </p>
+            <% }) %>
+          </div>
+        <% } %>
+      </div>
+    </div>
+    <% } %>
+    <% if(val.block_arrow) { %>
+    <!-- セクション間矢印 -->
+    <div class="p-articles-content_arrow"></div>
+    <% } %>
+    <% if(val.col2_card) { %>
+    <div class="p-articles-card-col2 tw-grid tw-grid-cols-1 md:tw-grid-cols-2 tw-gap-x-6 tw-gap-y-10 md:tw-gap-y-12">
+      <% val.col2_card.forEach((val) => { %>
+      <div class="o-media-card">
+        <div class="o-media-card_visual">
+          <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+            addClasses: 'tw-overflow-hidden tw-rounded-[--border-radius-m]',
+            addClassesImg: 'tw-w-full',
+            pictureType: 'no-media',
+            src: imgPath + val.img.src,
+            extension: val.img.extension,
+            width: {
+              pc: val.img.width.pc,
+            },
+            height: {
+              pc: val.img.height.pc,
+            },
+            alt: val.img.alt,
+            lazy: true,
+            async: true 
+          }) %>
+        </div>
+        <div class="o-media-card_content">
+          <div class="o-media-card_content-inner">
+            <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+              level: 3,
+              addClasses: '',
+              addClassesIcon: '',
+              addClassesOneText: 'tw-text-5 tw-font-bold tw-leading-snug',
+              addClassesTwoText: '',
+              addClassesThreeText: '',
+              icon: false,
+              text: val.heading,
+            }) %>
+            <div class="tw-grid tw-grid-cols-1 tw-gap-4 md:tw-gap-5">
+              <% val.text.forEach((val) => { %>
+              <p class="a-text tw-text-4">
+                <%- val %>
+              </p>
+              <% }) %>
+            </div>
+            <% if(val.link) { %>
+            <div class="tw-flex tw-justify-end tw-gap-3 tw-mt-3">
+              <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
+                tag: 'a',
+                addClasses: `is-design-none is-type-text tw-font-bold`,
+                addClassesInner: '',
+                addClassesText: 'anime-text-line-reverse',
+                href: val.link.href,
+                arrow: '\<svg xmlns="http://www.w3.org/2000/svg" width="18px" height="19px" viewBox="0 0 18 19">\<path fill="#3955fd" d="M17.999,9.977 C17.999,5.6 13.969,0.977 8.999,0.977 C4.28,0.977 0.0,5.6 0.0,9.977 C0.0,14.948 4.28,18.976 8.999,18.976 C13.969,18.976 17.999,14.948 17.999,9.977 ZM6.898,14.290 C6.605,13.997 6.605,13.518 6.898,13.225 L10.140,9.986 L6.898,6.740 C6.626,6.425 6.664,5.947 6.980,5.679 C7.263,5.436 7.681,5.436 7.963,5.679 L11.742,9.454 C12.35,9.752 12.35,10.224 11.742,10.520 L7.963,14.301 C7.666,14.588 7.190,14.586 6.898,14.290 Z"/>\</svg>',
+                text: '詳しく見る',
+                icon: false,
+                target: val.link.target,
+              }) %>
+            </div>
+            <% } %>
+          </div>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+    <% } %>
+  <% }) %>
+</div>

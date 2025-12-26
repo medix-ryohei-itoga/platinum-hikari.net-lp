@@ -1,0 +1,48 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/******************************************************************************
+* bullet-list
+*******************************************************************************/
+ul.o-bullet-list,
+dl.o-bullet-list {
+  --bullet-size: 6;
+  --line-height: 1.5;
+
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: VAL(8);
+
+  > li,
+  .o-bullet-list_item {
+    min-width: 0;
+
+    .a-text,
+    .a-text-link {
+      display: flex;
+      line-height: var(--line-height);
+
+      > *:last-child {
+        flex: 1;
+      }
+
+      &::before {
+        display: block;
+        width: VAL(var(--bullet-size));
+        min-width: VAL(var(--bullet-size));
+        height: VAL(var(--bullet-size));
+        min-height: VAL(var(--bullet-size));
+        max-height: VAL(var(--bullet-size));
+        margin-right: VAL(10);
+        content: "";
+        background-color: var(--color-primary);
+        border-radius: 9999px;
+        transform: translateY(calc(var(--line-height) * 0.5em - VAL(var(--bullet-size)) / 2)); // 行の高さを半分。そこから点の高さの半分をマイナス
+      }
+    }
+  }
+
+  .o-bullet-list {
+    padding-left: 1.3em;
+  }
+}

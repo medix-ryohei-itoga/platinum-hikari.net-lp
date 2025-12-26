@@ -1,0 +1,56 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/* =========================================================
+m-table-definition
+========================================================= */
+.m-table-definition {
+  width: 100%;
+
+  &:not(:first-child) {
+    margin-top: VAL(40);
+
+    @include MQ {
+      margin-top: VAL(35);
+    }
+  }
+
+  &.is-delimiter {
+    padding-top: 0;
+    border-top: dotted 1px var(--color-gray-e5);
+
+    @include MQ {
+      padding-top: VAL(35);
+      border-top: none;
+    }
+  }
+
+  &_item {
+    width: 100%;
+    border-collapse: collapse;
+    border-bottom: solid VAL(1) var(--color-gray-e5);
+
+    th {
+      width: 20%;
+      padding: VAL(16) VAL(20);
+      font-weight: 700;
+      text-align: left;
+      text-align: center;
+      vertical-align: middle;
+      background-color: var(--color-gray-f5);
+      border-top: solid VAL(1) var(--color-gray-e5);
+      border-left: solid VAL(1) var(--color-gray-e5);
+
+      @include MQ {
+        width: 24%;
+      }
+    }
+
+    td {
+      padding: VAL(16) VAL(20) VAL(16) VAL(30);
+      border-top: solid VAL(1) var(--color-gray-e5);
+      border-right: solid VAL(1) var(--color-gray-e5);
+      border-left: solid VAL(1) var(--color-gray-e5);
+    }
+  }
+}

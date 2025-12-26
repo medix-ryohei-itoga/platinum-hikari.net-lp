@@ -1,0 +1,72 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/******************************************************************************
+* text
+*******************************************************************************/
+.a-text,
+.a-text-note {
+  em {
+    font-weight: 700;
+
+    a {
+      --anime-text-line-size: 2;
+      --anime-text-line-pb: 2;
+    }
+  }
+
+  a {
+    &[target="_blank"] {
+      position: relative;
+      padding-right: 1.6em;
+      margin-right: 0.4em;
+
+      &::after {
+        position: absolute;
+        top: 50%;
+        right: 0;
+        width: 1em;
+        height: 1em;
+        content: "";
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M2.79,15.69c-1.37,0-2.48-1.11-2.48-2.48V4.12c0-1.37,1.11-2.48,2.48-2.48H7.75c.46,.02,.81,.4,.8,.85-.01,.44-.36,.78-.8,.8H2.79c-.46,0-.83,.37-.83,.83V13.21c0,.46,.37,.83,.83,.83H11.89c.46,0,.83-.37,.83-.83v-4.96c.02-.46,.4-.81,.86-.8,.43,.01,.78,.36,.8,.8v4.96c0,1.37-1.11,2.48-2.48,2.48H2.79Zm3.87-6.35c-.32-.32-.32-.85,0-1.17,0,0,0,0,0,0L12.88,1.96h-2.97c-.46,.02-.84-.34-.85-.8-.02-.46,.34-.84,.8-.85,.02,0,.04,0,.06,0h4.98c.38,0,.71,.28,.79,.65h0v.02h0v.02h0v.02s.01,.1,0,.14V6.09c-.02,.46-.4,.81-.86,.8-.43-.01-.78-.36-.8-.8V3.13l-6.21,6.21c-.32,.32-.84,.32-1.17,0,0,0,0,0,0,0h.01Z" style="fill:%23b7255e;"/><rect width="16" height="16" style="fill:none;"/></svg>')
+          no-repeat center;
+        background-size: contain;
+        transform: translate(0, -50%);
+      }
+    }
+  }
+
+  b {
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  &.is-clip-line-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  &.is-clip-line-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+.a-text-note {
+  display: flex;
+  color: var(--color-text-gray);
+
+  > * {
+    flex: 1;
+  }
+
+  &::before {
+    content: attr(data-note-head) "";
+  }
+
+  @include FONT_SIZE(12);
+}

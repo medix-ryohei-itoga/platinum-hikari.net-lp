@@ -1,0 +1,16 @@
+{
+  "printWidth": 500,
+  "trailingComma": "es5",
+  "tabWidth": 2,
+  "semi": true,
+  "endOfLine": "auto",
+  "singleQuote": false,
+  "overrides": [
+    {
+      "files":"*.ts",
+      "options": {
+        "singleQuote": true
+      }
+    }
+  ]
+}

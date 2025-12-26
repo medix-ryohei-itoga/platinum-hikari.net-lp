@@ -1,0 +1,209 @@
+{
+  "id": "sitemap",
+  "dir": "other",
+  "meta":{
+    "title":"サイトマップ",
+    "description":"説明文",
+    "keywords":"キーワード",
+    "url":"/sitemap/",
+    "ogp_image": "",
+    "breadcrumb": [
+      {
+        "text": "HOME",
+        "link": {
+          "href": "/",
+          "target": "_self"
+        }
+      },
+      {
+        "text": "サイトマップ",
+        "link": {
+          "href": "/sitemap/",
+          "target": "_self"
+        }
+      }
+    ]
+  },
+  "mainvisual": {
+    "type": "single",
+    "heading": {
+      "one": "サイトマップ"
+    },
+    "text": "",
+    "caption": ""
+  },
+  "list": [
+    {
+      "list": [
+        {
+          "link": {
+            "href": "/",
+            "target": "_self"
+          },
+          "text": "トップページ"
+        }
+      ]
+    },
+    {
+      "list": [
+        {
+          "link": {
+            "href": "/business/",
+            "target": "_self"
+          },
+          "text": "事業紹介",
+          "child": [
+            {
+              "text": "ブランド紹介",
+              "link": {
+                "href": "/company/brand/",
+                "target": "_self"
+              }
+            },
+            {
+              "text": "事業の特長",
+              "link": {
+                "href": "/company/features/",
+                "target": "_self"
+              }
+            },
+            {
+              "text": "海外事業について",
+              "link": {
+                "href": "/company/global/",
+                "target": "_self"
+              }
+            },
+            {
+              "text": "人財力について",
+              "link": {
+                "href": "/company/resource/",
+                "target": "_self"
+              }
+            }
+          ]
+        },
+        {
+          "text": "企業情報",
+          "link": {
+            "href": "/company/",
+            "target": "_self"
+          },
+          "child": [
+            {
+              "text": "トップメッセージ",
+              "link": {
+                "href": "/company/message/",
+                "target": "_self"
+              }
+            },
+            {
+              "text": "企業理念",
+              "link": {
+                "href": "/company/philosophy/",
+                "target": "_self"
+              }
+            },
+            {
+              "text": "会社概要",
+              "link": {
+                "href": "/company/outline/",
+                "target": "_self"
+              }
+            },
+            {
+              "text": "グループ会社",
+              "link": {
+                "href": "/company/group/",
+                "target": "_self"
+              }
+            },
+            {
+              "text": "沿革",
+              "link": {
+                "href": "/company/history/",
+                "target": "_blank"
+              }
+            },
+            {
+              "text": "役員体制",
+              "link": {
+                "href": "/company/executives/",
+                "target": "_blank"
+              }
+            }
+          ]
+        },
+        {
+          "text": "サステナビリティ",
+          "link": {
+            "href": "/sustainability/",
+            "target": "_self"
+          },
+          "child": [
+            {
+              "text": "トップメッセージ・サステナビリティ方針",
+              "link": {
+                "href": "/sustainability/policy/",
+                "target": "_self"
+              }
+            },
+            {
+              "text": "マテリアリティ（重点課題）",
+              "link": {
+                "href": "/sustainability/materiality/",
+                "target": "_self"
+              }
+            },
+            {
+              "text": "環境への取り組み",
+              "link": {
+                "href": "/sustainability/environment/",
+                "target": "_self"
+              }
+            },
+            {
+              "text": "社会への取り組み",
+              "link": {
+                "href": "/sustainability/social/",
+                "target": "_self"
+              }
+            },
+            {
+              "text": "ガバナンスへの取り組み",
+              "link": {
+                "href": "/sustainability/governance/",
+                "target": "_self"
+              }
+            },
+            {
+              "text": "〇〇〇〇 PROJECT",
+              "link": {
+                "href": "/sustainability/project/",
+                "target": "_self"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "list": [
+        {
+          "link": {
+            "href": "/news/",
+            "target": "_self"
+          },
+          "text": "ニュース"
+        },
+        {
+          "link": {
+            "href": "/contact/",
+            "target": "_self"
+          },
+          "text": "お問い合わせ"
+        }
+      ]
+    }
+  ]
+}

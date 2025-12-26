@@ -1,0 +1,17 @@
+/******************************************************************************
+  * common
+  *******************************************************************************/
+// base
+@use "../../base/all" as BASE;
+
+// layout
+@use "../../layout/all" as LAYOUT;
+
+// anime
+@use "../../anime/all" as ANIME;
+
+// component
+@use "../../component/all" as COMPONENT;
+
+// util
+@use "../../tailwind/all" as TAILWIND;

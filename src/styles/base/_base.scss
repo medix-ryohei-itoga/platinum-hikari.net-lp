@@ -1,0 +1,110 @@
+@use "../global/all" as *;
+@use "sass:meta";
+
+/* =========================================================
+base
+========================================================= */
+
+html {
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+  font-size: VAL(16);
+
+  @include MQ {
+    font-size: clamp(0.8rem, -0.25rem + 1.3vw, 1rem);
+  }
+}
+
+html,
+body {
+  width: 100%;
+  height: auto;
+}
+
+body {
+  font-family: var(--font-family);
+  font-weight: 400;
+  line-height: var(--line-height-base);
+  color: var(--color-text-base);
+  letter-spacing: var(--letter-spacing-base);
+  text-size-adjust: 100%;
+  background-color: var(--color-bg02);
+
+  @include FONT_SIZE(var(--font-size-base));
+
+  &.is-fixed {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    overflow-y: hidden !important;
+  }
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: bottom;
+}
+
+svg {
+  // width: 100%;
+  // height: 100%;
+  vertical-align: bottom;
+}
+
+a {
+  color: var(--color-text-base);
+}
+
+figure {
+  line-height: 0;
+}
+
+button {
+  padding: 0;
+  margin: 0;
+  font-family: var(--font-family);
+  color: var(--color-text-base);
+  cursor: pointer;
+  background: none;
+  border: none;
+  outline: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: normal;
+  line-height: var(--line-height-heading-base);
+  letter-spacing: var(--letter-spacing-heading-base);
+
+  .md\:tw-text-8 {
+    sup {
+      font-size: 0.5em;
+    }
+  }
+}
+
+em {
+  font-style: normal;
+}
+
+sup {
+  font-size: 0.7em;
+  vertical-align: super;
+}
+
+.is-en {
+  font-family: var(--font-family-en);
+  letter-spacing: -0.01em;
+}
+
+.js-article-more span,
+.js-select-type span,
+.js-clipboard svg {
+  pointer-events: none;
+}

@@ -1,0 +1,131 @@
+/******************************************************************************
+* p-showroom
+*******************************************************************************/
+@use "../global" as *;
+@use "sass:meta";
+
+.p-showroom {
+  position: relative;
+  overflow: hidden;
+
+  @include MQ("sp") {
+    padding: VAL(270) VAL(24) VAL(60);
+    background-color: rgba($color: #fff, $alpha: 80%);
+    border-radius: VAL(20);
+    box-shadow: 0 VAL(8) VAL(12) 0 rgb(0 0 0 / 10%);
+    backdrop-filter: blur(12px);
+  }
+
+  @include MQ {
+    min-height: VAL(560);
+    background-color: var(--color-white);
+    border-radius: VAL(300);
+    box-shadow: 0 VAL(12) VAL(24) 0 rgb(0 0 0 / 20%);
+  }
+
+  &_inner {
+    position: relative;
+    z-index: 2;
+
+    @include MQ {
+      padding: VAL(100) VAL(0) VAL(74) VAL(100);
+    }
+
+    @include MQ("min-width: 880px") {
+      padding: VAL(100) VAL(0) VAL(74) VAL(160);
+    }
+  }
+
+  &_image {
+    position: absolute;
+    top: VAL(-80);
+    right: VAL(-70);
+    z-index: 1;
+    width: VAL(340);
+    height: VAL(340);
+
+    @include MQ {
+      top: VAL(10);
+      right: VAL(10);
+      bottom: VAL(10);
+      width: 44%;
+      height: auto;
+    }
+
+    @include MQ("min-width: 1080px") {
+      width: 54%;
+    }
+
+    &-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border-radius: VAL(300);
+
+      @include MQ {
+        height: auto;
+        padding-top: 100%;
+      }
+
+      @include MQ("min-width: 1080px") {
+        height: 100%;
+        padding-top: 0;
+      }
+    }
+
+    &-item {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+
+      .a-image {
+        animation: showroom-image-scroll 30s linear infinite;
+      }
+
+      img {
+        width: 100%;
+      }
+    }
+  }
+
+  &_buttons {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: VAL(20);
+    margin-top: VAL(30);
+
+    @include MQ {
+      grid-template-columns: repeat(2, VAL(280));
+      gap: VAL(16) VAL(8);
+      margin-top: VAL(32);
+    }
+
+    &-item {
+      min-width: 0;
+      height: VAL(64);
+    }
+  }
+}
+
+@keyframes showroom-image-scroll {
+  0% {
+    transform: translateY(0);
+  }
+
+  100% {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes showroom-image-scroll-sp {
+  0% {
+    transform: translateY(0);
+  }
+
+  100% {
+    transform: translateY(-160%);
+  }
+}

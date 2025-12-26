@@ -1,0 +1,29 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/******************************************************************************
+* text-list
+*******************************************************************************/
+ul.o-text-list,
+dl.o-order-list {
+  > li,
+  .o-bullet-list_item {
+    .a-text,
+    .a-text-link {
+      display: flex;
+      align-items: center;
+
+      > *:last-child {
+        flex: 1;
+      }
+
+      &::before {
+        content: attr(data-list-style);
+      }
+    }
+  }
+
+  .o-text-list {
+    padding-left: 1.3em;
+  }
+}

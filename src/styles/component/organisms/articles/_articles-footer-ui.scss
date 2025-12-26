@@ -1,0 +1,37 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/* =========================================================
+o-articles-footer-ui
+========================================================= */
+.o-articles-footer-ui {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding-top: VAL(40);
+  border-top: solid 1px var(--color-black);
+
+  &_item {
+    display: flex;
+
+    &:nth-child(1) {
+      justify-content: flex-end;
+
+      @include MQ {
+        justify-content: flex-start;
+      }
+    }
+
+    &:nth-child(2) {
+      justify-content: center;
+    }
+
+    &:nth-child(3) {
+      justify-content: flex-start;
+
+      @include MQ {
+        justify-content: flex-end;
+      }
+    }
+  }
+}

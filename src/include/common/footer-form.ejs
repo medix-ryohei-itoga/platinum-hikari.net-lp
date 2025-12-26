@@ -1,0 +1,6 @@
+<%_
+  const __dirname = process.cwd();
+  const commonData = JSON.parse(include(`${__dirname}/src/views/data/common.json`));
+  const imgPath = commonData.imgPath;
+-%>
+<%- include(`${__dirname}/src/views/component/organisms/common/_footer-form.ejs`,{footerData:commonData.footer,imgPath:imgPath,__dirname:__dirname}) %>

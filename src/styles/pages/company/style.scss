@@ -1,0 +1,6 @@
+@use "sass:meta";
+@use "../global" as *;
+
+// pages
+@include meta.load-css("../articles/_body.scss");
+@include meta.load-css("./_page.scss");

@@ -1,0 +1,198 @@
+<%# 
+  @param {object} headerData - common.jsonのheaderに対応するデータ
+-%>
+<div class="o-header_line" id="anchor-top"></div>
+<header class="o-header js-header">
+  <div class="o-header_pc">
+    <div class="o-header_inner">
+      <div class="o-header_global">
+        <div class="o-header_logo">
+          <a href="<%= headerData.logo.link.href %>" class="o-header_logo-link">
+            <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+              addClasses: '',
+              addClassesImg: '',
+              pictureType: 'no-media',
+              src: imgPath + headerData.logo.img.src,
+              extension: headerData.logo.img.extension,
+              width: {
+                pc: headerData.logo.img.width.pc,
+              },
+              height: {
+                pc: headerData.logo.img.height.pc,
+              },
+              alt: headerData.logo.img.alt,
+              lazy: false,
+              async: false 
+            }) %>
+            <span class="o-header_logo-name">
+              <%- headerData.logo.name %>
+            </span>
+          </a>
+          <p class="o-header_logo-text"><%= headerData.logo.text %></p>
+        </div>
+      </div>
+      <div class="o-header_actions">
+        <div class="o-global-menu js-global-nav">
+          <% headerData.nav.items.forEach((val) => { %>
+            <div class="o-global-menu_item<%- val.child ? ' js-dropdown' : '' %>">
+              <% if(val.child) { %>
+                <div class="o-global-menu_trigger">
+                  <a href="<%= val.link.href %>" class="a-button-text"<%- val.link.target == "_blank" ? " target=\"_blank\"" : "" %>>
+                    <span><%= val.text %></span>
+                    <svg class="a-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><rect width="16" height="16" fill="none"/><path d="M12.46,6.44l-1-.94L8,8.65,4.54,5.5l-1,1L8,10.5H8Z"/></svg>
+                  </a>
+                </div>
+                <div class="o-global-menu_panel">
+                  <ul class="o-global-menu_panel-list">
+                    <% val.child.forEach((item) => { %>
+                      <li class="o-global-menu_panel-list-item">
+                        <a href="<%= item.link.href %>" class="a-text-link is-arrow"<%- item.link.target == "_blank" ? " target=\"_blank\"" : "" %>>
+                          <span class="anime-text-line-reverse"><%= item.text %></span>
+                          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18"><path d="M18,9C18,4.03,13.97,0,9,0S0,4.03,0,9s4.03,9,9,9h0c4.97,0,9-4.03,9-9ZM6.9,13.31c-.29-.29-.29-.77,0-1.07l3.24-3.24-3.24-3.25c-.27-.32-.22-.8,.1-1.06,.28-.23,.69-.23,.97,0l3.78,3.78c.29,.29,.29,.77,0,1.06l-3.78,3.78c-.3,.29-.77,.28-1.06-.01Z"/></svg>
+                        </a>
+                      </li>
+                    <% }) %>
+                  </ul>
+                </div>
+              <% } else { %>
+                <div class="o-global-menu_link">
+                  <a href="<%= val.link.href %>" class="a-button-text"<%- val.link.target == "_blank" ? " target=\"_blank\"" : "" %>>
+                    <span><%= val.text %></span>
+                  </a>
+                </div>
+              <% } %>
+            </div>
+          <% }) %>
+        </div>
+        <% if(headerData.actions.tel) { %>
+        <div class="o-header_tel">
+          <a href="<%= headerData.actions.tel.link.href %>" class="o-header_tel-link">
+            <div class="o-header_tel-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="13px" height="12px" viewBox="0 0 13 12">
+                <path d="M12.105,10.209 C12.101,10.214 12.97,10.219 12.92,10.224 L11.635,10.680 C11.218,11.97 10.865,11.450 10.843,11.472 C10.493,11.822 9.981,11.999 9.321,11.999 C7.603,11.999 5.273,10.780 3.386,8.893 C1.991,7.498 0.973,5.909 0.520,4.418 C0.121,3.104 0.225,2.17 0.807,1.436 L1.412,0.831 L2.63,0.181 C2.65,0.177 2.68,0.176 2.70,0.173 C2.186,0.60 2.338,0.0 2.500,0.0 C2.663,0.0 2.816,0.61 2.932,0.174 C2.934,0.177 2.935,0.178 2.937,0.181 L4.338,1.580 C4.578,1.822 4.578,2.213 4.338,2.454 C4.337,2.454 4.337,2.455 4.336,2.455 L4.336,2.455 L3.77,3.714 C2.792,4.0 2.792,4.462 3.77,4.748 L7.530,9.200 C7.667,9.337 7.853,9.414 8.47,9.414 C8.241,9.414 8.427,9.337 8.564,9.200 L9.815,7.948 C9.819,7.944 9.824,7.940 9.828,7.936 C9.944,7.821 10.98,7.759 10.261,7.759 C10.426,7.759 10.580,7.822 10.697,7.940 L12.94,9.335 L12.97,9.339 C12.98,9.340 12.100,9.342 12.101,9.344 C12.339,9.582 12.340,9.969 12.105,10.209 Z"/>
+              </svg>
+            </div>
+            <div class="o-header_tel-inner">
+              <div class="o-header_tel-num">
+                <span class="is-en"><%- headerData.actions.tel.text %></span>
+              </div>
+              <p class="o-header_tel-time"><%- headerData.actions.tel.caption %></p>
+            </div>
+          </a>
+        </div>
+        <% } %>
+        <div class="o-header_cv">
+          <div class="o-header_cv-item">
+            <a href="https://job.mynavi.jp/finish/2024/finish24.html" class="a-button is-design-capsule is-type-cv-gradation01 is-fit" target="_blank">
+              <span class="a-button_inner ">
+                <span class="a-button_text">新卒採用エントリー</span>
+              </span>
+            </a>
+          </div>
+          <div class="o-header_cv-item">
+            <button type="button" class="js-modal a-button is-design-capsule is-type-cv-gradation02 is-fit" data-modal="modal-thumb-cv">
+              <span class="a-button_inner ">
+                <span class="a-button_text">中途採用エントリー</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="o-header_sp">
+    <div class="o-header_inner">
+      <div class="o-header_global">
+        <div class="o-header_logo">
+          <a href="<%= headerData.logo.link.href %>" class="o-header_logo-link">
+            <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+              addClasses: '',
+              addClassesImg: '',
+              pictureType: 'no-media',
+              src: imgPath + headerData.logo.img.src,
+              extension: headerData.logo.img.extension,
+              width: {
+                pc: headerData.logo.img.width.pc,
+              },
+              height: {
+                pc: headerData.logo.img.height.pc,
+              },
+              alt: headerData.logo.img.alt,
+              lazy: false,
+              async: false 
+            }) %>
+            <span class="o-header_logo-name">
+              <%- headerData.logo.name %>
+            </span>
+          </a>
+          <p class="o-header_logo-text"><%= headerData.logo.text %></p>
+        </div>
+      </div>
+      <div class="o-header_actions">
+        <div class="o-header_menu">
+          <button type="button" class="js-menu-trigger" aria-label="Menu Button">
+            <span class="o-header_menu-line"></span>
+          </button>
+        </div>
+      </div>
+      <div class="o-hamburger-menu is-sp">
+        <div class="o-hamburger-menu_inner">
+          <div class="o-hamburger-menu-sitemap">
+            <div class="o-hamburger-menu-sitemap_cols">
+              <% headerData.nav.items_sp.forEach((val) => { %>
+                <% if(val.child) { %>
+                  <div class="o-hamburger-menu-sitemap_rows js-accordion">
+                    <div class="o-hamburger-menu-sitemap_trigger">
+                      <strong class="a-text-link is-arrow js-accordion__button">
+                        <span><%= val.text %></span>
+                        <span class="o-hamburger-menu-sitemap_trigger-icon"></span>
+                      </strong>
+                    </div>
+                    <div class="o-hamburger-menu-sitemap_child js-accordion__content">
+                      <ul class="o-hamburger-menu-sitemap_child-list">
+                        <% val.child.forEach((item) => { %>
+                          <li>
+                            <a href="<%= item.link.href %>" class="a-text-link">
+                              <span class="hover-underline"><%= item.text %></span>
+                            </a>
+                          </li>
+                        <% }) %>
+                      </ul>
+                    </div>
+                  </div>
+                <% } else { %>
+                  <div class="o-hamburger-menu-sitemap_rows">
+                    <div class="o-hamburger-menu-sitemap_link">
+                      <a href="<%= val.link.href %>" class="a-text-link">
+                        <span class="anime-text-line-reverse"><%= val.text %></span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12"><path d="M8.4,5.6L4.55,1.08c-.09-.1-.21-.16-.34-.16s-.25,.06-.33,.16l-.28,.33c-.18,.22-.18,.57,0,.79l3.23,3.8-3.24,3.8c-.09,.11-.14,.24-.14,.39s.05,.29,.14,.39l.28,.33c.09,.1,.21,.16,.33,.16s.25-.06,.34-.16l3.86-4.53c.09-.11,.14-.25,.14-.39s-.05-.29-.14-.39Z"/><rect width="12" height="12" style="fill:none;"/></svg>
+                      </a>
+                    </div>
+                  </div>
+                <% } %>
+              <% }) %>
+            </div>
+            <div class="o-hamburger-menu-sitemap_cols">
+              <div class="o-hamburger-menu-sitemap_buttons">
+                <div class="o-hamburger-menu-sitemap_buttons-item">
+                  <a href="https://job.mynavi.jp/finish/2024/finish24.html" class="a-button is-design-capsule is-type-cv-gradation01 is-fit" target="_blank">
+                    <span class="a-button_inner ">
+                      <span class="a-button_text">新卒採用エントリー</span>
+                    </span>
+                  </a>
+                </div>
+                <div class="o-hamburger-menu-sitemap_buttons-item">
+                  <button type="button" class="js-modal a-button is-design-capsule is-type-cv-gradation02 is-fit" data-modal="modal-thumb-cv">
+                    <span class="a-button_inner ">
+                      <span class="a-button_text">中途採用エントリー</span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

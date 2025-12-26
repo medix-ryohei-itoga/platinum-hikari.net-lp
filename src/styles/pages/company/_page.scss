@@ -1,0 +1,183 @@
+/******************************************************************************
+* p-case
+*******************************************************************************/
+@use "../global" as *;
+@use "sass:meta";
+
+.p-company-video {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  overflow: hidden;
+  border-radius: var(--border-radius-m);
+}
+
+.p-company-message {
+  position: relative;
+
+  &_text {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: VAL(20);
+
+    &-inner {
+      width: 100%;
+      max-width: VAL(820);
+
+      @include MQ {
+        padding-top: VAL(30);
+      }
+    }
+
+    &-name {
+      @include MQ {
+        margin-top: VAL(60);
+      }
+    }
+  }
+}
+
+.p-timeline {
+  position: relative;
+
+  &_list {
+    display: grid;
+    grid-template-columns: 1fr;
+
+    li {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: VAL(11);
+      padding-bottom: VAL(48);
+      padding-left: VAL(32);
+
+      @include MQ {
+        grid-template-columns: VAL(70) 1fr;
+        column-gap: VAL(32);
+        padding-left: VAL(40);
+      }
+
+      &::before {
+        position: absolute;
+        top: 0.7em;
+        left: 0;
+        z-index: 2;
+        display: block;
+        width: VAL(9);
+        height: VAL(9);
+        content: "";
+        background-color: var(--color-primary);
+        border-radius: 50%;
+      }
+
+      &::after {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: VAL(4);
+        z-index: 1;
+        width: VAL(1);
+        content: "";
+        background-color: var(--color-gray-e5);
+      }
+
+      &:last-child {
+        padding-bottom: 0;
+
+        &::after {
+          bottom: auto;
+          height: VAL(24);
+        }
+      }
+    }
+  }
+
+  &_monthes {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: VAL(24);
+
+    @include MQ {
+      gap: VAL(32);
+    }
+
+    &-inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      row-gap: VAL(8);
+
+      @include MQ {
+        grid-template-columns: minmax(VAL(40), auto) 1fr;
+        column-gap: VAL(32);
+      }
+    }
+  }
+
+  &_year {
+    font-size: VAL(28);
+    line-height: 1;
+    color: var(--color-primary);
+  }
+
+  &_month {
+    font-weight: 700;
+  }
+}
+
+.p-branch-box {
+  position: relative;
+  padding: VAL(24);
+  border: solid VAL(1) var(--color-gray-e5);
+  border-radius: var(--border-radius-m);
+
+  @include MQ {
+    padding: VAL(32);
+  }
+
+  &_info {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: VAL(12) VAL(16);
+    margin-top: VAL(16);
+
+    dt {
+      font-weight: 700;
+    }
+  }
+
+  &_batch {
+    margin-top: VAL(24);
+  }
+}
+
+.p-heading-set {
+  display: flex;
+  flex-direction: column;
+  gap: VAL(16);
+
+  @include MQ {
+    flex-direction: row;
+    gap: VAL(16);
+    justify-content: space-between;
+  }
+
+  .a-heading {
+    flex: 1;
+  }
+
+  &_bg {
+    background: var(--color-gradation-04);
+  }
+
+  &_icon {
+    flex-shrink: 0;
+  }
+}

@@ -1,0 +1,155 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/******************************************************************************
+* media-seminar
+*******************************************************************************/
+
+.o-media-seminar {
+  position: relative;
+
+  &.is-horizontal {
+    .o-media-seminar {
+      &_link {
+        display: flex;
+        flex-direction: column;
+        gap: VAL(20);
+        padding: VAL(24);
+        background-color: var(--color-white);
+        border-radius: VAL(5);
+        box-shadow: 0 5px 8px 0 rgb(0 0 0 / 10%);
+
+        @include MQ {
+          flex-direction: row;
+          gap: VAL(32);
+          padding: VAL(32) VAL(40);
+        }
+      }
+
+      &_visual {
+        width: auto;
+
+        @include MQ("sp") {
+          margin: VAL(-24) VAL(-24) 0;
+        }
+
+        @include MQ {
+          width: VAL(380);
+        }
+      }
+
+      &_content {
+        flex: 1;
+
+        &-inner {
+          @include MQ {
+            padding-top: VAL(32);
+          }
+        }
+      }
+
+      &_button {
+        @include MQ("sp") {
+          display: flex;
+          justify-content: flex-end;
+          margin: VAL(20) 0 0;
+
+          button {
+            width: fit-content;
+          }
+        }
+
+        @include MQ {
+          position: absolute;
+          right: 0;
+          bottom: 0;
+        }
+      }
+    }
+  }
+
+  &.is-vertical {
+    .o-media-seminar {
+      &_link {
+        display: flex;
+        flex-direction: column;
+        gap: VAL(14);
+        height: 100%;
+        padding: VAL(24);
+        overflow: hidden;
+        background-color: var(--color-white);
+        border-radius: VAL(5);
+        box-shadow: 0 5px 8px 0 rgb(0 0 0 / 10%);
+      }
+
+      &_visual {
+        width: auto;
+        margin: VAL(-24) VAL(-24) 0;
+      }
+
+      &_badge {
+        top: VAL(8);
+        left: VAL(8);
+      }
+
+      &_content {
+        flex: 1;
+      }
+
+      &_button {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: VAL(20);
+      }
+    }
+  }
+
+  &_link {
+    &.is-disabled {
+      pointer-events: none;
+
+      .o-media-seminar_visual {
+        &::before {
+          position: absolute;
+          inset: 0;
+          z-index: 2;
+          display: block;
+          content: "";
+          background-color: rgba($color: #000, $alpha: 40%);
+        }
+      }
+    }
+  }
+
+  &_visual {
+    position: relative;
+  }
+
+  &_content {
+    position: relative;
+  }
+
+  &_badge {
+    position: absolute;
+    top: VAL(5);
+    left: VAL(5);
+    z-index: 5;
+    display: flex;
+    gap: VAL(10);
+    align-items: center;
+    justify-content: center;
+    min-width: VAL(70);
+    padding: VAL(8) VAL(10);
+    font-size: VAL(14);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-white);
+    border-radius: VAL(5);
+
+    @include MQ {
+      top: VAL(5);
+      left: VAL(5);
+      font-size: VAL(14);
+    }
+  }
+}

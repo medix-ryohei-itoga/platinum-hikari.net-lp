@@ -1,0 +1,23 @@
+<%# 
+  @param {string} addClasses - コンポーネントのルートに付与するクラス。
+%>
+
+<div class="l-section o-breadcrumb_section tw-pt-4 md:tw-pt-0 js-breadcrumb<%= typeof addClasses !== 'undefined' ? ' ' + addClasses : '' %>">
+  <div class="l-wrap">
+    <div class="l-content is-w-1200">
+      <div class="l-inner is-pd-x-double">
+        <div class="o-breadcrumb">
+          <ul class="o-breadcrumb_list">
+            <% contentData.forEach((val) => { %>
+              <li>
+                <a href="<%= val.link.href %>" class="o-breadcrumb_link">
+                  <span><%- val.text === 'HOME' ? 'ホーム' : val.text %></span>
+                </a>
+              </li>
+            <% }) %>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

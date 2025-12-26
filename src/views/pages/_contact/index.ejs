@@ -1,0 +1,171 @@
+<%_
+  const __dirname = process.cwd(); 
+  const pageData = JSON.parse(include(`${__dirname}/src/views/data/contact/data.json`));
+  const commonData = JSON.parse(include(`${__dirname}/src/views/data/common.json`));
+  const pageName = pageData.id;
+  const imgPath = commonData.imgPath;
+-%>
+<?php
+$data = array(
+  "id" =>"<%= pageName %>",
+  "title" => "<%= pageData.meta.title %>",
+  "description" => "<%= pageData.meta.description %>",
+  "keywords" => "<%= pageData.meta.keywords %>",
+  "url" => "<%= pageData.meta.url %>",
+  "ogp_image" => "<%= pageData.meta.ogp_image %>",
+  "styles" => array("/assets/css/<%= pageData.dir %>/index.css"),
+  "breadcrumb" => array(
+    <% pageData.meta.breadcrumb.forEach((val) => { %>
+    array("url" => "<%= val.link.href %>", "name" => "<%= val.text %>"),
+    <% }) %>
+  ),
+);
+?>
+<% function content(__append) { %>
+  <main class="l-main">
+    <?php include( $_SERVER['DOCUMENT_ROOT'] . '/assets/inc/common/breadcrumb.php'); ?>
+
+    <section class="l-section">
+      <div class="l-wrap">
+
+        <div class="l-content is-w-full">
+          <div class="l-inner">
+            <%- include(`${__dirname}/src/views/component/organisms/elements/_mainvisual`, param = {
+              imgPath: imgPath,
+              __dirname: __dirname,
+              contentData: pageData.mainvisual,
+              addClasses: "",
+              addClassesHeading: "",
+              addClassesText: "",
+            }) %>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- /section -->
+
+    <section class="l-section tw-bg-[--color-bg02] tw-pt-10 tw-pb-20 is-heel-top">
+      <div class="l-wrap">
+        <div class="l-content is-w-820 is-pd-x-double">
+          <div class="l-inner">
+            <div class="tw-grid tw-grid-cols-1 tw-gap-4 md:tw-gap-5">
+              <% pageData.text.forEach((val) => { %>
+              <p class="tw-text-4 tw-leading-loose">
+                <%- val %>
+              </p>
+              <% }) %>
+            </div>
+          </div>
+
+          <div class="l-inner tw-mt-10 md:tw-mt-10">
+            <div class="p-form">
+              <form action="">
+                <div class="p-form_items">
+                  <% pageData.form.list.forEach((val) => { %>
+                    <div class="p-form_item">
+                      <div class="p-form_item-head">
+                        <h4 class="tw-text-4 tw-font-bold"><%- val.label %></h4>
+                        <% if(val.required) { %>
+                        <p class="p-form_item-head-required">必須</p>
+                        <% } %>
+                      </div>
+                      <div class="p-form_item-body">
+                        <% if(val.type == 'text') { %>
+                          <div class="a-field-input">
+                            <input type="text" id="<%= val.id %>" value="" name="<%= val.id %>" placeholder="<%= val.placeholder %>"<%- val.required ? ' required' : '' %>>
+                          </div>
+                        <% } %>
+                        <% if(val.type == 'email') { %>
+                          <div class="a-field-input">
+                            <input type="email" id="<%= val.id %>" value="" name="<%= val.id %>" placeholder="<%= val.placeholder %>"<%- val.required ? ' required' : '' %>>
+                          </div>
+                        <% } %>
+                        <% if(val.type == 'tel') { %>
+                          <div class="a-field-input">
+                            <input type="tel" id="<%= val.id %>" value="" name="<%= val.id %>" placeholder="<%= val.placeholder %>"<%- val.required ? ' required' : '' %>>
+                          </div>
+                        <% } %>
+                        <% if(val.type == 'textarea') { %>
+                          <div class="a-field-textarea">
+                            <textarea id="<%= val.id %>" name="<%= val.id %>" placeholder="<%= val.placeholder %>"<%- val.required ? ' required' : '' %>></textarea>
+                          </div>
+                        <% } %>
+                        <% if(val.type == 'select') { %>
+                          <div class="a-field-select">
+                            <select id="<%= val.id %>" name="<%= val.id %>"<%- val.required ? ' required' : '' %>>
+                              <option value="">選択してください</option>
+                              <% val.options.forEach((option) => { %>
+                              <option value="<%= option.value %>"><%= option.text %></option>
+                              <% }) %>
+                            </select>
+                          </div>
+                        <% } %>
+                      </div>
+                      <div class="p-form_item-foot">
+                        <% if(val.notes) { %>
+                        <p class="tw-text-3"><%- val.notes %></p>
+                        <% } %>
+                        <% if(val.error) { %>
+                        <p class="tw-text-4 tw-text-[--color-denger] tw-leading-snug"><%- val.error %></p>
+                        <% } %>
+                      </div>
+                    </div>
+                  <% }) %>
+                </div>
+                <div class="p-form_bottom">
+                  <div class="p-form_agree">
+                    <p class="a-text tw-text-center">
+                      <%- pageData.form.agree %>
+                    </p>
+                  </div>
+                  <div class="p-form_button">
+                  <% pageData.form.buttons.forEach((val) => { %>
+                  <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
+                    tag: 'button',
+                    addClasses: `is-fit is-design-${val.design} is-type-${val.type} is-shadow tw-font-bold tw-text-4.5`,
+                    addClassesInner: '',
+                    href: val.link.href,
+                    arrow: '',
+                    text: val.text,
+                    icon: false,
+                    target: val.link.target,
+                  }) %>
+                  <% }) %>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- /section -->
+
+  </main>
+
+  <div class="p-contact-loader">
+    <div class="sk-circle">
+      <div class="sk-circle1 sk-child"></div>
+      <div class="sk-circle2 sk-child"></div>
+      <div class="sk-circle3 sk-child"></div>
+      <div class="sk-circle4 sk-child"></div>
+      <div class="sk-circle5 sk-child"></div>
+      <div class="sk-circle6 sk-child"></div>
+      <div class="sk-circle7 sk-child"></div>
+      <div class="sk-circle8 sk-child"></div>
+      <div class="sk-circle9 sk-child"></div>
+      <div class="sk-circle10 sk-child"></div>
+      <div class="sk-circle11 sk-child"></div>
+      <div class="sk-circle12 sk-child"></div>
+    </div>
+  </div>
+<% } %>
+<%- include(`${__dirname}/src/views/settings/_default`, {
+  content,
+  template_type: commonData.template_type,
+  commonData: commonData,
+  pageData: pageData,
+  pageName: pageName,
+  __dirname: __dirname,
+  imgPath: imgPath
+}) %>

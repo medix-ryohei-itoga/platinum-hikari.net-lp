@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <% if(template_type == "html") { %>
+    <%- include(`${__dirname}/src/views/settings/_head-html.ejs`,{
+      pageData:pageData,
+      pageName:pageName
+    }) %>  
+    <body id="<%= pageName %>" class="p-<%= pageName %>" ontouchstart="">
+      <%- include(`${__dirname}/src/views/component/organisms/common/_header.ejs`, {
+        headerData: commonData.header,
+        imgPath: imgPath,
+        __dirname:__dirname
+        }) -%>
+      <%- typeof content !== 'undefined' ? content(__append) : null -%>
+      <%- include(`${__dirname}/src/views/component/organisms/common/_footer.ejs`, {
+        footerData: commonData.footer,
+        imgPath: imgPath,
+        __dirname:__dirname
+      }) %>
+      <noscript>
+        <div class="noscript">
+          <div class="content">
+            当サイトを最適な状態で閲覧していただくにはブラウザの<span>JavaScriptを有効</span>にしてご利用下さい。<br />
+            JavaScriptを無効のままご覧いただいた場合には一部機能がご利用頂けない場合や正しい情報を取得できない場合がございます。
+          </div>
+        </div>
+      </noscript>
+      <!-- / .noscript -->
+    </body>
+  <% } else if(template_type == "site") { %>
+    <%- include(`${__dirname}/src/views/settings/_head-inc.ejs`,{
+      pageData:pageData,
+      pageName:pageName
+    }) %>  
+    <body id="<%= pageName %>" class="p-<%= pageName %>" ontouchstart="">
+      <?php include( $_SERVER['DOCUMENT_ROOT'] . '/assets/inc/tags/tag-top.php'); ?>
+      <% if(pageName == 'maintenance') { %>
+      <% } else if(pageName == 'form') { %>
+      <?php include( $_SERVER['DOCUMENT_ROOT'] . '/assets/inc/common/header-form.php'); ?>
+      <% } else { %>
+      <?php include( $_SERVER['DOCUMENT_ROOT'] . '/assets/inc/common/header.php'); ?>
+      <% } %>
+      <%- typeof content !== 'undefined' ? content(__append) : null -%>
+      <% if(pageName == 'maintenance') { %>
+      <% } else if(pageName == 'form') { %>
+      <?php include( $_SERVER['DOCUMENT_ROOT'] . '/assets/inc/common/footer-form.php'); ?>
+      <% } else { %>
+      <?php include( $_SERVER['DOCUMENT_ROOT'] . '/assets/inc/common/footer.php'); ?>
+      <% } %>
+      <noscript>
+        <div class="noscript">
+          <div class="content">
+            当サイトを最適な状態で閲覧していただくにはブラウザの<span>JavaScriptを有効</span>にしてご利用下さい。<br />
+            JavaScriptを無効のままご覧いただいた場合には一部機能がご利用頂けない場合や正しい情報を取得できない場合がございます。
+          </div>
+        </div>
+      </noscript>
+      <!-- / .noscript -->
+      <?php include( $_SERVER['DOCUMENT_ROOT'] . '/assets/inc/tags/tag-bottom.php'); ?>
+    </body>
+  <% } %>
+</html>

@@ -1,0 +1,184 @@
+<footer class="o-footer">
+  <div class="l-wrap">
+    <div class="l-content is-w-1200">
+      <div class="l-inner is-pd-x-double">
+        <div class="o-footer_inner">
+          <div class="o-footer_top">
+            <div class="o-footer_info">
+              <div class="o-footer_info-logo">
+                <a href="<%= footerData.logo.link.href %>" class="o-footer_info-logo-link">
+                  <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+                    addClasses: '',
+                    addClassesImg: '',
+                    pictureType: 'no-picture',
+                    src: imgPath + footerData.logo.img.src,
+                    extension: footerData.logo.img.extension,
+                    width: {
+                      pc: footerData.logo.img.width.pc,
+                    },
+                    height: {
+                      pc: footerData.logo.img.height.pc,
+                    },
+                    alt: footerData.logo.img.alt,
+                    lazy: true,
+                    async: false 
+                  }) %>
+                </a>
+              </div>
+              <% if(footerData.address) { %>
+              <div class="o-footer_info-address">
+                <p class="o-footer_info-address-item">
+                  <%- footerData.address.text %>
+                </p>
+              </div>
+              <% } %>
+              <% if(footerData.comment) { %>
+              <div class="o-footer_info-comment">
+                <p class="o-footer_info-comment-item">
+                  <%- footerData.comment.text %>
+                </p>
+              </div>
+              <% } %>
+            </div>
+            <% if(footerData.actions) { %>
+            <div class="o-footer_actions">
+              <ul class="o-footer_actions-list tw-mt-4 md:tw-mt-4">
+                <% footerData.actions.buttons.forEach((val) => { %>
+                <li>
+                  <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
+                    tag: 'a',
+                    addClasses: `is-design-${val.design} is-type-${val.type} is-fit`,
+                    addClassesInner: '',
+                    href: val.link.href,
+                    target: val.link.target,
+                    arrow: '',
+                    text: val.text,
+                    icon: false,
+                  }) %>
+                </li>
+                <% }) %>
+              </ul>
+            </div>
+            <% } %>
+            <div class="o-footer_top-sitemap">
+              <div class="o-footer-sitemap">
+                <% footerData.sitemap.cols.forEach((val) => { %>
+                <div class="o-footer-sitemap_cols">
+                  <% val.rows.forEach((item) => { %>
+                  <div class="o-footer-sitemap_rows">
+                    <% if(item.child) { %>
+                    <div class="o-footer-sitemap_trigger js-footer-accordion">
+                      <a href="<%= item.link.href %>" class="a-text-link"<%- item.link.target == "_blank" ? " target=\"_blank\"" : "" %>>
+                        <span class="anime-text-line-reverse"><%= item.text %></span>
+                      </a>
+                    </div>
+                    <div class="o-footer-sitemap_child">
+                      <ul class="o-footer-sitemap_child-list">
+                        <% item.child.forEach((child) => { %>
+                        <li>
+                          <a href="<%= child.link.href %>" class="a-text-link"<%- child.link.target == "_blank" ? " target=\"_blank\"" : "" %>>
+                            <span class="anime-text-line-reverse"><%= child.text %></span>
+                          </a>
+                        </li>
+                        <% }) %>
+                      </ul>
+                    </div>
+                    <% } else { %>
+                    <div class="o-footer-sitemap_link">
+                      <a href="<%= item.link.href %>" class="a-text-link"<%- item.link.target == "_blank" ? " target=\"_blank\"" : "" %>>
+                        <span class="anime-text-line-reverse"><%= item.text %></span>
+                      </a>
+                    </div>
+                    <% } %>
+                  </div>
+                  <% }) %>
+                </div>
+                <% }) %>
+              </div>
+            </div>
+            <% if(footerData.lang) { %>
+            <div class="o-footer_lang">
+              <div class="o-footer_lang-inner">
+                <div class="o-footer_lang-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M7 1C10.3684 1 13 3.63158 13 7M7 1C3.63155 1 1 3.63158 1 7M7 1C8.4737 2.57895 9.31586 4.78947 9.42112 7C9.31586 9.21053 8.4737 11.3158 7 13M7 1C5.5263 2.57895 4.68414 4.78947 4.57888 7C4.68414 9.21053 5.5263 11.3158 7 13M13 7C13 10.2632 10.3684 13 7 13M13 7H1M7 13C3.63155 13 1 10.2632 1 7" stroke-miterlimit="100"/>
+                    <path d="M1 7H13M7 1C8.4737 2.57895 9.31586 4.78947 9.42112 7C9.31586 9.21053 8.4737 11.3158 7 13C5.5263 11.3158 4.68414 9.21053 4.57888 7C4.68414 4.78947 5.5263 2.57895 7 1Z" stroke-miterlimit="100"/>
+                  </svg>
+                </div>
+                <ul class="o-footer_lang-list wovn-languages">
+                  <% footerData.lang.forEach((val) => { %>
+                  <li>
+                    <a class="o-header_lang-button wovn-switch" data-value="<%= val.id %>">
+                      <span class="is-en anime-text-line-reverse"><%- val.text %></span>
+                    </a>
+                  </li>
+                  <% }) %>
+                </ul>
+              </div>
+            </div>
+            <% } %>
+          </div>
+          <div class="o-footer_bottom">
+            <div class="o-footer_bottom-left">
+              <div class="o-footer-other">
+                <ul class="o-footer-other_list">
+                  <% footerData.other.forEach((val) => { %>
+                  <li>
+                    <a href="<%- val.link.href %>" class="a-text-link tw-text-3.5"<%- val.link.target == '_blank' ? ' target="_blank"' : '' %>>
+                      <span class="a-text-link_inner">
+                        <span class="anime-text-line-reverse"><%- val.text %></span>
+                        <% if(val.link.target == '_blank') { %>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><g><path d="M15,10.8H5.2V1H15V10.8ZM6.6,2.4v7h7V2.4H6.6Z"/><path d="M10.8,15H1V5.2h1.4V13.6H10.8v1.4Z"/></g><rect width="16" height="16" style="fill:none;"/></svg>
+                        <% } %>
+                      </span>
+                    </a>
+                  </li>
+                  <% }) %>
+                </ul>
+              </div>
+            </div>
+            <div class="o-footer_bottom-right">
+              <div class="o-footer_bottom-copyright">
+                <p class="o-footer_bottom-copyright-item">
+                  <small><%- footerData.copyright %></small>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- <div class="o-float-conversion">
+  <div class="o-float-conversion_nav">
+    <ul class="o-float-conversion_list">
+      <li class="o-float-conversion_list-item">
+        <a href="<%- footerData.float_cv.link.href %>" target="_blank" class="o-float-conversion_button"<%- footerData.float_cv.link.target == '_blank' ? ' target="_blank"' : '' %>>
+          <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
+            addClasses: '',
+            addClassesImg: '',
+            pictureType: 'no-picture',
+            src: imgPath + footerData.float_cv.img.src,
+            extension: footerData.float_cv.img.extension,
+            width: {
+              pc: footerData.float_cv.img.width.pc,
+            },
+            height: {
+              pc: footerData.float_cv.img.height.pc,
+            },
+            alt: footerData.float_cv.img.alt,
+            lazy: true,
+            async: true 
+          }) %>
+        </a>
+      </li>
+    </ul>
+  </div>
+</div> -->
+
+<a href="#anchor-top" class="o-top-scroll js-scroll" aria-label="ページの先頭へ戻る">
+  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12"><path d="M10.28,7.27l-3.77-3.54c-.29-.28-.77-.28-1.06,0L1.68,7.27c-.24,.27-.24,.66,0,.92,.27,.3,.75,.33,1.06,.07l3.23-3.04,3.24,3.04c.29,.28,.77,.28,1.06,0,.29-.27,.29-.72,0-1Z"/><rect width="12" height="12" style="fill:none;"/></svg>
+</a>
+

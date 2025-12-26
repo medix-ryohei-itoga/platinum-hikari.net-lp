@@ -1,0 +1,10 @@
+@use "../global/all" as *;
+
+.l-wrap {
+  position: relative;
+  padding: 0 VAL(12);
+
+  @include MQ {
+    padding: 0 VAL(20);
+  }
+}

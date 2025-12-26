@@ -1,0 +1,87 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/******************************************************************************
+* a-checkbox
+*******************************************************************************/
+
+.a-checkbox {
+  position: relative;
+  height: 100%;
+
+  label {
+    position: relative;
+    display: block;
+    height: 100%;
+
+    input {
+      display: none;
+
+      &:checked + span {
+        &::after {
+          opacity: 1;
+        }
+      }
+    }
+
+    span {
+      position: relative;
+      display: flex;
+      align-items: center;
+      height: 100%;
+      padding: 0 0 0 VAL(36);
+      font-size: VAL(14);
+      line-height: 1.5;
+      cursor: pointer;
+
+      @include MQ("sp") {
+        display: flex;
+        align-items: center;
+        padding: 0 0 0 VAL(24);
+      }
+
+      @include HOVER {
+        opacity: 0.8;
+      }
+
+      &::before {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        display: block;
+        width: VAL(15);
+        height: VAL(15);
+        content: "";
+        background: var(--color-gray-f5) url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15"><rect width="15" height="15" style="fill:none;"/><path id="b" d="M6.06,10.86l-2.92-3.05c-.18-.19-.18-.48,0-.66l.64-.66c.17-.18,.44-.18,.62-.02,0,0,.01,.01,.02,.02l1.97,2.06,4.22-4.4c.17-.18,.44-.18,.62-.02,0,0,.01,.01,.02,.02l.64,.66c.18,.19,.18,.48,0,.66l-5.18,5.4c-.17,.17-.44,.18-.62,.01,0,0-.01-.01-.02-.02Z" style="fill:%23ccc;"/></svg>')
+          no-repeat center / contain;
+        border: solid VAL(1) var(--color-gray-e5);
+        border-radius: VAL(2);
+        transform: translateY(-50%);
+
+        @include MQ {
+          left: VAL(10);
+        }
+      }
+
+      &::after {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        display: block;
+        width: VAL(15);
+        height: VAL(15);
+        content: "";
+        background: var(--color-primary) url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15"><rect width="15" height="15" style="fill:none;"/><path id="b" d="M6.06,10.86l-2.92-3.05c-.18-.19-.18-.48,0-.66l.64-.66c.17-.18,.44-.18,.62-.02,0,0,.01,.01,.02,.02l1.97,2.06,4.22-4.4c.17-.18,.44-.18,.62-.02,0,0,.01,.01,.02,.02l.64,.66c.18,.19,.18,.48,0,.66l-5.18,5.4c-.17,.17-.44,.18-.62,.01,0,0-.01-.01-.02-.02Z" style="fill:%23fff;"/></svg>')
+          no-repeat center / contain;
+        border: solid VAL(1) var(--color-primary);
+        border-radius: VAL(2);
+        opacity: 0;
+        transform: translateY(-50%);
+
+        @include MQ {
+          left: VAL(10);
+        }
+      }
+    }
+  }
+}

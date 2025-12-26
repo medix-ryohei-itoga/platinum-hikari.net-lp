@@ -1,0 +1,77 @@
+<%# 
+  @param {string} addClasses - コンポーネントのルートに付与するクラス。
+%>
+
+<section class="l-section p-news<%= typeof addClasses !== 'undefined' ? ' ' + addClasses : '' %>">
+  <div class="l-wrap">
+    <div class="l-content is-w-1200">
+      <div class="l-separate is-quarter">
+        <div class="l-separete_left">
+          <div class="l-inner">
+            <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
+              level: 2,
+              addClasses: 'tw-text-center md:tw-text-left',
+              addClassesIcon: '',
+              addClassesOneText: 'tw-text-4 tw-font-bold tw-text-[--color-primary] is-en',
+              addClassesTwoText: 'tw-text-6 md:tw-text-9 tw-font-bold',
+              addClassesThreeText: '',
+              icon: false,
+              text: contentData.heading,
+            }) %>
+          </div>
+        </div>
+        <div class="l-separete_right">
+          <div class="l-inner">
+            <ul class="o-news-index">
+              <% contentData.list.forEach((val) => { %>
+              <li>
+                <a href="<%= val.link.href %>" class="o-news-index_link" aria-label="News"></a>
+                <div class="o-news-index_head">
+                  <div class="o-news-index_head-date"><%= val.date %></div>
+                  <div class="o-news-index_head-category">
+                    <a href="<%= val.category.href %>"><%= val.category.name %></a>
+                  </div>
+                </div>
+                <div class="o-news-index_content">
+                  <p class="o-news-index_headline">
+                    <span class="anime-text-line-reverse"><%= val.heading.one %></span>
+                  </p>
+                </div>
+              </li>
+              <% }) %>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="l-inner tw-mt-10 md:tw-mt-15 is-pd-x-double">
+        <div class="tw-flex tw-justify-center tw-gap-3">
+          <% contentData.buttons.forEach((val) => { %>
+            <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
+              tag: 'a',
+              addClasses: `is-border is-content-fit is-design-${val.design} is-type-${val.type} tw-font-bold`,
+              addClassesInner: '',
+              href: val.link.href,
+              arrow:'\<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">\<path d="M11.24,7.36L6.03,2.15c-.34-.34-.93-.34-1.27,0-.17,.17-.26,.4-.26,.64s.09,.47,.26,.64l4.57,4.57-4.57,4.57c-.17,.17-.26,.4-.26,.64s.09,.47,.26,.64c.17,.17,.4,.26,.64,.26s.47-.09,.64-.26l5.21-5.21c.35-.35,.35-.92,0-1.27Z"/>\<rect width="16" height="16" style="fill:none;"/>\</svg>',
+              text: val.text,
+              icon:false,
+              target: val.link.target,
+            }) %>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+
+    <% if(commonData.banner) { %>
+    <div class="l-content is-w-1000">
+      <div class="l-inner is-pd-x-double">
+        <%- include(`${__dirname}/src/views/component/organisms/common/_common-banner`, param = {
+          addClasses: 'tw-mt-20 md:tw-mt-25',
+          contentData: commonData,
+        }) %>
+      </div>
+    </div>
+    <% } %>
+  </div>
+</section>
+<!-- /section -->

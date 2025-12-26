@@ -1,0 +1,15 @@
+@use "../global/all" as *;
+
+.l-inner {
+  &.is-pd-x-double {
+    @include MQ("sp") {
+      padding: 0 VAL(12);
+    }
+  }
+
+  &.is-pd-x-triple {
+    @include MQ("sp") {
+      padding: 0 VAL(24);
+    }
+  }
+}

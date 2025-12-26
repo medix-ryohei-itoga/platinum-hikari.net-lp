@@ -1,0 +1,37 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/* =========================================================
+o-articles-categories
+========================================================= */
+.o-articles-categories {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  &:not(:first-child) {
+    margin-top: VAL(15);
+  }
+
+  &_icon {
+    display: block;
+    margin-right: VAL(2);
+    line-height: 0;
+
+    .a-icon {
+      fill: var(--color-gray-99);
+    }
+  }
+
+  &_item {
+    margin-left: VAL(3);
+    font-size: VAL(14);
+    color: var(--color-gray-99);
+
+    &:not(:first-of-type) {
+      &::before {
+        content: "/";
+      }
+    }
+  }
+}

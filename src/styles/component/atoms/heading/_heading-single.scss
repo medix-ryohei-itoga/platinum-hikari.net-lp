@@ -1,0 +1,21 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/******************************************************************************
+* single-heading
+*******************************************************************************/
+.a-single-heading {
+  > * {
+    display: block;
+  }
+}
+
+.a-heading-single_text {
+  font-weight: 700;
+
+  @include FONT_SIZE(21);
+
+  @include MQ {
+    @include FONT_SIZE(26);
+  }
+}

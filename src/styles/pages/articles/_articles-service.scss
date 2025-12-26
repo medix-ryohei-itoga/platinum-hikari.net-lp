@@ -1,0 +1,59 @@
+@use "../global" as *;
+@use "sass:meta";
+
+/* =========================================================
+p-articles-service
+========================================================= */
+.p-articles-service {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @include MQ {
+    display: block;
+  }
+
+  &_title {
+    font-size: VAL(18);
+
+    @include MQ {
+      font-size: VAL(20);
+      text-align: center;
+    }
+  }
+
+  &_text {
+    margin-top: VAL(20);
+    font-size: VAL(16);
+
+    @include MQ {
+      margin-top: VAL(20);
+      font-size: VAL(16);
+      text-align: center;
+    }
+  }
+
+  &_content {
+    margin-top: VAL(30);
+    margin-left: 0;
+
+    @include MQ {
+      margin-left: VAL(30);
+    }
+  }
+
+  &_button {
+    width: 100%;
+    height: VAL(60);
+    margin-top: VAL(20);
+    font-size: VAL(18);
+
+    @include MQ {
+      width: VAL(180);
+      height: VAL(56);
+      margin-top: VAL(20);
+      font-size: VAL(16);
+    }
+  }
+}

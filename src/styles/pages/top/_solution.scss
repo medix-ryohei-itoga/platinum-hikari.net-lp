@@ -1,0 +1,85 @@
+@use "../global" as *;
+@use "sass:meta";
+
+.p-solution {
+  position: relative;
+
+  @include MQ("sp") {
+    padding: VAL(350) VAL(12) 0;
+    margin: 0 VAL(-24);
+  }
+
+  @include MQ {
+    display: flex;
+    height: VAL(640);
+    padding: VAL(32);
+    overflow: hidden;
+    border-radius: VAL(8);
+  }
+
+  &_bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100vw;
+
+    @include MQ {
+      height: 100%;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+  }
+
+  &_slider {
+    position: relative;
+    z-index: 2;
+    background-color: rgba($color: #fff, $alpha: 90%);
+
+    @include MQ("sp") {
+      padding: VAL(40) VAL(20);
+      border-radius: VAL(8);
+      backdrop-filter: blur(12px);
+    }
+
+    @include MQ {
+      width: VAL(460);
+      height: 100%;
+      padding: VAL(72) VAL(60) VAL(100);
+      border-radius: VAL(12);
+      backdrop-filter: blur(12px);
+    }
+
+    .splide {
+      &__arrow {
+        top: auto;
+        bottom: VAL(-32);
+        background-color: transparent;
+        box-shadow: none;
+
+        @include MQ {
+          bottom: VAL(-40);
+        }
+
+        &--next {
+          right: VAL(60);
+        }
+
+        &--prev {
+          left: VAL(60);
+        }
+
+        svg {
+          width: VAL(14);
+          fill: var(--color-primary);
+        }
+      }
+    }
+  }
+}

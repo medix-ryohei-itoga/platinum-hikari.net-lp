@@ -1,0 +1,12 @@
+<?php
+//Wodpressの関数が使えるか確認
+if (!function_exists('wp_head')) {
+  include_once $_SERVER['DOCUMENT_ROOT'] . '/mdx-cms/wp-load.php';
+}
+?>
+<%_
+  const __dirname = process.cwd();
+  const commonData = JSON.parse(include(`${__dirname}/src/views/data/common.json`));
+  const imgPath = commonData.imgPath;
+-%>
+<%- include(`${__dirname}/src/views/component/organisms/common/_header.ejs`,{headerData:commonData.header,imgPath:imgPath,__dirname:__dirname}) %>

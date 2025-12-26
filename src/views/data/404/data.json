@@ -1,0 +1,65 @@
+{
+  "id": "notfound",
+  "dir": "other",
+  "meta":{
+    "title":" お探しのページが見つかりません（404）",
+    "description":"404エラーページです。",
+    "keywords":"ダミーテキスト",
+    "url":"/",
+    "ogp_image": "",
+    "breadcrumb": [
+      {
+        "text": "HOME",
+        "link": {
+          "href": "/",
+          "target": "_self"
+        }
+      },
+      {
+        "text": "お探しのページが見つかりません",
+        "link": {
+          "href": "/",
+          "target": "_self"
+        }
+      }
+    ]
+  },
+  "heading": {
+    "one": "お探しのページが<br class=\"sp-only\">見つかりません"
+  },
+  "text": [
+    "URLが間違っているか、ページが削除された可能性があります。",
+    "ご不便をおかけいたしますが、上部のメニュー、サイトマップをご利用いただき<br class=\"pc-only\">該当のページをお探し下さい。"
+  ],
+  "img": {
+    "src": "common/notfound",
+    "extension": "svg",
+    "width": {
+      "pc": 200
+    },
+    "height": {
+      "pc": 215
+    },
+    "alt": "お探しのページが見つかりません"
+  },
+  "buttons": [
+    {
+      "text": "サイトマップはこちら",
+      "link": {
+        "href": "/sitemap/",
+        "target": "_self"
+      },
+      "design": "capsule",
+      "type": "solid" 
+    },
+    {
+      "text": "トップページはこちら",
+      "link": {
+        "href": "/",
+        "target": "_self"
+      },
+      "design": "capsule",
+      "type": "solid" 
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/******************************************************************************
+* order-list
+*******************************************************************************/
+ol.o-order-list,
+dl.o-order-list {
+  counter-reset: number;
+
+  > li,
+  .o-bullet-list_item {
+    .a-text {
+      display: flex;
+      counter-increment: number;
+
+      > *:last-child {
+        flex: 1;
+      }
+
+      &::before {
+        margin-right: 0.5em;
+        font-weight: 700;
+        color: var(--color-primary);
+        content: counter(number) ".";
+      }
+    }
+  }
+
+  .o-order-list {
+    padding-left: 1.3em;
+    margin-top: VAL(30);
+  }
+}

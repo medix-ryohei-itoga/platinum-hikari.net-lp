@@ -1,0 +1,25 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+/* =========================================================
+o-articles-mainvisual
+========================================================= */
+.o-articles-mainvisual {
+  position: relative;
+  z-index: 1;
+  margin-right: VAL(-24);
+  margin-left: VAL(-24);
+  overflow: hidden;
+  isolation: isolate;
+
+  @include MQ {
+    margin-right: auto;
+    margin-left: auto;
+    border-radius: 0;
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+  }
+}

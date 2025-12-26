@@ -1,0 +1,164 @@
+@use "../../global" as *;
+@use "sass:meta";
+
+.o-hero-detail {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: auto;
+  padding: VAL(115) VAL(24) VAL(76);
+  margin-top: VAL(-60);
+  background: var(--color-bg);
+
+  @include MQ {
+    min-height: VAL(450);
+    padding: VAL(154) VAL(36) VAL(98);
+    margin-top: VAL(-80);
+    background: var(--color-bg);
+  }
+
+  &_inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: VAL(16);
+    width: 100%;
+    max-width: VAL(1200);
+
+    @include MQ {
+      display: grid;
+      grid-template: "head visual" auto "content visual" 1fr / 1fr VAL(460);
+      gap: VAL(28) VAL(32);
+    }
+  }
+
+  &_head {
+    @include MQ {
+      grid-area: head;
+    }
+  }
+
+  &_visual {
+    position: relative;
+
+    @include MQ {
+      grid-area: visual;
+    }
+
+    &-inner {
+      button {
+        position: relative;
+        transition: opacity 300ms ease-in-out;
+
+        @include HOVER {
+          opacity: 0.8;
+        }
+
+        &::after {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          z-index: 2;
+          display: block;
+          width: VAL(90);
+          height: VAL(90);
+          pointer-events: none;
+          content: "";
+          background: rgba($color: #000, $alpha: 60%) url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="26.668" height="30.911" viewBox="0 0 26.668 30.911"><path d="M15.455,0,30.911,26.668H0Z" transform="translate(26.668) rotate(90)" fill="%23fff"/></svg>') no-repeat;
+          background-position: VAL(34) center;
+          border: solid VAL(5) var(--color-white);
+          border-radius: 50%;
+          transform: translate(-50%, -50%);
+        }
+      }
+    }
+
+    &-logo {
+      position: absolute;
+      right: VAL(12);
+      bottom: VAL(12);
+      z-index: 2;
+    }
+  }
+
+  &_content {
+    @include MQ {
+      grid-area: content;
+    }
+  }
+
+  &_info {
+    display: flex;
+    flex-direction: column;
+    gap: VAL(16);
+
+    @include MQ {
+      flex-direction: row;
+      gap: VAL(24);
+      justify-content: space-between;
+    }
+
+    p {
+      flex: 1;
+    }
+
+    &-logo {
+      @include MQ {
+        flex-shrink: 0;
+      }
+    }
+  }
+
+  &_tags {
+    margin-top: VAL(32);
+
+    .o-tag-list {
+      a {
+        &.is-tag {
+          color: var(--color-white);
+          background-color: var(--color-tertiary);
+          border-color: var(--color-tertiary);
+
+          @include HOVER {
+            color: var(--color-tertiary);
+            background-color: transparent;
+          }
+        }
+      }
+    }
+  }
+
+  &_button {
+    display: flex;
+    flex-direction: column;
+    gap: VAL(12);
+
+    @include MQ {
+      flex-direction: row;
+      gap: VAL(8);
+    }
+
+    &-item {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: VAL(8);
+
+      &-shoulder {
+        display: flex;
+        gap: VAL(6);
+        align-items: center;
+        justify-content: center;
+      }
+
+      &_inner {
+        width: 100%;
+        min-height: VAL(60);
+
+        @include MQ {
+          min-width: VAL(240);
+        }
+      }
+    }
+  }
+}

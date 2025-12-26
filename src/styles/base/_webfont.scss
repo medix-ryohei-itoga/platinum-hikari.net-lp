@@ -1,0 +1,36 @@
+@use "../global/all" as *;
+@use "sass:meta";
+
+/* =========================================================
+web-font
+========================================================= */
+/* stylelint-disable-next-line no-invalid-position-at-import-rule */
+@font-face {
+  font-family: "Noto Sans JP";
+  font-style: normal;
+  font-weight: 400;
+  src:
+    url("/assets/font/NotoSansCJKjp-Regular-sub-j1.otf") format("otf"),
+    url("/assets/font/NotoSansCJKjp-Regular-sub-j1.woff") format("woff");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans JP";
+  font-style: normal;
+  font-weight: 700;
+  src:
+    url("/assets/font/NotoSansCJKjp-Bold-sub-j1.otf") format("otf"),
+    url("/assets/font/NotoSansCJKjp-Bold-sub-j1.woff") format("woff");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 100 1000;
+  src:
+    url("/assets/font/Outfit-VariableFont_wght.ttf") format("truetype supports variations"),
+    url("/assets/font/Outfit-VariableFont_wght.ttf") format("truetype-variations");
+  font-display: swap;
+}

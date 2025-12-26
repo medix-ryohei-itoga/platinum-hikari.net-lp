@@ -1,0 +1,496 @@
+{
+  "id": "index_parts",
+  "dir": "other",
+  "meta":{
+    "title":"コーディングエレメント",
+    "description":"説明文",
+    "keywords":"キーワード",
+    "url":"/company/",
+    "ogp_image": "",
+    "breadcrumb": [
+      {
+        "text": "HOME",
+        "link": {
+          "href": "/",
+          "target": "_self"
+        }
+      },
+      {
+        "text": "企業情報",
+        "link": {
+          "href": "/company/",
+          "target": "_self"
+        }
+      }
+    ]
+  },
+  "mainvisual": {
+    "type": "single",
+    "heading": {
+      "one": "コーディングエレメント"
+    },
+    "text": "",
+    "caption": ""
+  },
+  "parts": [
+    {
+      "id": "brand",
+      "list": [
+        {
+          "img": {
+            "src": "parts/brand_about_fig01",
+            "extension": "png",
+            "width": {
+              "pc": 500
+            },
+            "height": {
+              "pc": 699
+            },
+            "alt": "イメージ"
+          },
+          "heading": {
+            "one": "アイプリモ"
+          },
+          "text": [
+            "「アイプリモ」は、113店舗を国内外で展開する当社グループのオリジナルブランドです。このブランドでは、幅広い価格帯を取り揃え、神話や星座をモチーフにしたデザインから、和の風情を取り入れたデザイン、そしてユニセックスなリングまで、220種以上の多彩なデザインを取り揃えていることが特徴です。一生の記念品にふさわしい自分たちにもっとも似合うブライダルジュエリーを探せるブランドです。心を込めた丁寧な接客で、お客様の特別な瞬間に寄り添います。"
+          ],
+          "buttons": [
+            {
+              "text": "公式サイトへ",
+              "design": "capsule",
+              "type": "border",
+              "link": {
+                "href": "https://iprimo.jp/",
+                "target": "_blank"
+              }
+            }
+          ],
+          "sub_img": {
+            "src": "parts/brand_about_fig02",
+            "extension": "png",
+            "width": {
+              "pc": 460
+            },
+            "height": {
+              "pc": 259
+            },
+            "alt": "アイプリモ"
+          }
+        },
+        {
+          "img": {
+            "src": "parts/brand_about_fig03",
+            "extension": "png",
+            "width": {
+              "pc": 500
+            },
+            "height": {
+              "pc": 699
+            },
+            "alt": "イメージ"
+          },
+          "sub_img": {
+            "src": "parts/brand_about_fig04",
+            "extension": "png",
+            "width": {
+              "pc": 460
+            },
+            "height": {
+              "pc": 259
+            },
+            "alt": "ラザールダイヤモンド ブティック"
+          },
+          "heading": {
+            "one": "ラザールダイヤモンド ブティック"
+          },
+          "text": [
+            "「ラザール ダイヤモンド ブティック」は、“世界三大カッターズブランド”のひとつに数えられ、ダイヤモンド業界のパイオニアとしてニューヨークで生まれた「ラザール ダイヤモンド」のブライダル専門店として、日本国内に15店舗を展開しています。<br>独自の「アイディアルカット」の技術で輝きを引き出したダイヤモンドを用い、他とは一線を画す中～高価格帯のオリジナルジュエリーを取り揃えています。"
+          ],
+          "buttons": [
+            {
+              "text": "公式サイトへ",
+              "design": "capsule",
+              "type": "border",
+              "link": {
+                "href": "https://lazarediamond.jp/",
+                "target": "_blank"
+              }
+            }
+          ]
+      }
+      ]
+    },
+    {
+      "id": "introduction",
+      "heading": {
+        "one": "グローバル運営店舗数"
+      },
+      "first": {
+        "unit": "店舗",
+        "number": "132"
+      },
+      "list": [
+        {
+          "name": "日本国内",
+          "number": "87"
+        },
+        {
+          "name": "中国本土",
+          "number": "25"
+        },
+        {
+          "name": "台湾",
+          "number": "13"
+        },
+        {
+          "name": "香港",
+          "number": "5"
+        },
+        {
+          "name": "シンガポール",
+          "number": "2"
+        }
+      ],
+      "notes": "※2024年9月末時点"
+    },
+    {
+      "id": "message",
+      "img": {
+        "src": "parts/message_fig01",
+        "extension": "png",
+        "width": {
+          "pc": 1000
+        },
+        "height": {
+          "pc": 400
+        },
+        "alt": "イメージ"
+      },
+      "sub_img": {
+        "src": "parts/message",
+        "extension": "svg",
+        "width": {
+          "pc": 536
+        },
+        "height": {
+          "pc": 73
+        },
+        "alt": "最高（プリモ）の夢（おもい）を最高（プリモ）の幸（かたち）に"
+      },
+      "text": [
+        "「最高（プリモ）の夢（おもい）を最高（プリモ）の幸（かたち）に」。<br>この企業理念の背景には、「結婚するおふたりに、人生で最も幸せな瞬間の想いを、指輪という形に変えて永遠に持ち続けていただきたい」という考えがあります。",
+        "時代が移り変わるにつれて、婚約・結婚の形も変化しています。しかし、大切な人とめぐりあい、生涯を共にすることを決めたおふたりの幸せは、いつの時代も変わることはありません。",
+        "創業から20年を越え、私たちの事業は海を渡り、現在は国内外で130店舗を数えるまでになりました。時を超え、場所が変わっても、ブライダルジュエリーを通じて「最高（プリモ）の夢（おもい）を最高（プリモ）の幸（かたち）に」変えるお手伝いを、これからも続けてまいります。"
+      ],
+      "name": {
+        "one": "プリモグローバルホールディングス株式会社<br>代表取締役社長",
+        "two": "澤野 直樹 <span class=\"is-en\">NAOKI SAWANO<span>"
+      }
+    },
+    {
+      "id": "sdgs",
+      "list": [
+        {
+          "heading": {
+            "one": "プリモグループの環境分野に関するSDGsへの貢献"
+          },
+          "list": [
+            {
+              "img": {
+                "src": "common/sdgs_icon15",
+                "extension": "png",
+                "width": {
+                  "pc": 60
+                },
+                "height": {
+                  "pc": 60
+                },
+                "alt": "イメージ"
+              }
+            },
+            {
+              "img": {
+                "src": "common/sdgs_icon11",
+                "extension": "png",
+                "width": {
+                  "pc": 60
+                },
+                "height": {
+                  "pc": 60
+                },
+                "alt": "イメージ"
+              }
+            },
+            {
+              "img": {
+                "src": "common/sdgs_icon14",
+                "extension": "png",
+                "width": {
+                  "pc": 60
+                },
+                "height": {
+                  "pc": 60
+                },
+                "alt": "イメージ"
+              }
+            },
+            {
+              "img": {
+                "src": "common/sdgs_icon13",
+                "extension": "png",
+                "width": {
+                  "pc": 60
+                },
+                "height": {
+                  "pc": 60
+                },
+                "alt": "イメージ"
+              }
+            }
+          ]
+        },
+        {
+          "heading": {
+            "one": "プリモグループの社会分野に関するSDGsへの貢献"
+          },
+          "list": [
+            {
+              "img": {
+                "src": "common/sdgs_icon05",
+                "extension": "png",
+                "width": {
+                  "pc": 60
+                },
+                "height": {
+                  "pc": 60
+                },
+                "alt": "イメージ"
+              }
+            },
+            {
+              "img": {
+                "src": "common/sdgs_icon08",
+                "extension": "png",
+                "width": {
+                  "pc": 60
+                },
+                "height": {
+                  "pc": 60
+                },
+                "alt": "イメージ"
+              }
+            },
+            {
+              "img": {
+                "src": "common/sdgs_icon10",
+                "extension": "png",
+                "width": {
+                  "pc": 60
+                },
+                "height": {
+                  "pc": 60
+                },
+                "alt": "イメージ"
+              }
+            },
+            {
+              "img": {
+                "src": "common/sdgs_icon16",
+                "extension": "png",
+                "width": {
+                  "pc": 60
+                },
+                "height": {
+                  "pc": 60
+                },
+                "alt": "イメージ"
+              }
+            }
+          ]
+        },
+        {
+          "heading": {
+            "one": "プリモグループのガバナンス分野に関するSDGsへの貢献"
+          },
+          "list": [
+            {
+              "img": {
+                "src": "common/sdgs_icon17",
+                "extension": "png",
+                "width": {
+                  "pc": 60
+                },
+                "height": {
+                  "pc": 60
+                },
+                "alt": "イメージ"
+              }
+            },
+            {
+              "img": {
+                "src": "common/sdgs_icon12",
+                "extension": "png",
+                "width": {
+                  "pc": 60
+                },
+                "height": {
+                  "pc": 60
+                },
+                "alt": "イメージ"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prp_select",
+      "options": [
+        {
+          "text": "2023年版レポート",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "branch",
+      "table": [
+        {
+          "th": "商号",
+          "td": "<p class=\"a-text\">プリモ・ジャパン株式会社</p>"
+        },
+        {
+          "th": "英文名",
+          "td": "<p class=\"a-text\">Primo Japan Inc.</p>"
+        },
+        {
+          "th": "事業内容",
+          "td": "<p class=\"a-text\">ブライダルジュエリーの企画・販売</p>"
+        },
+        {
+          "th": "創立",
+          "td": "<p class=\"a-text\">1999年4月15日</p>"
+        },
+        {
+          "th": "本社所在地",
+          "td": "<p class=\"a-text\">〒104-0061 東京都中央区銀座5-12-5 白鶴ビル4FTEL: 03-6226-6261　FAX: 03-6226-6269</p>"
+        },
+        {
+          "th": "店舗",
+          "td": "<p class=\"a-text\">87店舗（アイプリモ：72店舗、ラザール ダイヤモンド ブティック：15店舗）</p>"
+        },
+        {
+          "th": "資本金",
+          "td": "<p class=\"a-text\">1億円</p>"
+        },
+        {
+          "th": "取締役",
+          "td": "<p class=\"a-text\">代表取締役社長　　　　　　　藤江 秀一<br>専務取締役（兼　執行役員）　田邉 健一<br>取締役　　　　　　　　　　　澤野 直樹<br>取締役（兼　執行役員）　　　沖 康輔</p>"
+        },
+        {
+          "th": "監査役",
+          "td": "<p class=\"a-text\">監査役　　　　香田 拓</p>"
+        },
+        {
+          "th": "執行役員",
+          "td": "<p class=\"a-text\">執行役員（マーケティング部門）　田邉 健一<br>執行役員（営業部門）　　　　　　沖 康輔<br>執行役員（人財開発部門）　　　　園部 直子<br>執行役員（経営管理部門）　　　　佐田 大輔<br>執行役員（台湾）　　　　　　　　津田 照朝<br>執行役員（中国本土）　　　　　　谷本 有輝典<br>執行役員（シンガポール）　　　　宮田 智崇</p>"
+        },
+        {
+          "th": "従業員数",
+          "td": "<p class=\"a-text\">699名</p><p class=\"a-text tw-text-3\">※2024年8月末時点</p>"
+        }
+      ]
+    },
+    {
+      "id": "policy",
+      "img": {
+        "src": "parts/message_fig01",
+        "extension": "png",
+        "width": {
+          "pc": 1000
+        },
+        "height": {
+          "pc": 400
+        },
+        "alt": "イメージ"
+      },
+      "heading": {
+        "one": "ダミーです・サステナビリティメッセージに<br>関するコピーが入ります。"
+      },
+      "text": [
+        "「最高（プリモ）の夢（おもい）を最高（プリモ）の幸（かたち）に」。<br>この企業理念の背景には、「結婚するおふたりに、人生で最も幸せな瞬間の想いを、指輪という形に変えて永遠に持ち続けていただきたい」という考えがあります。",
+        "時代が移り変わるにつれて、婚約・結婚の形も変化しています。しかし、大切な人とめぐりあい、生涯を共にすることを決めたおふたりの幸せは、いつの時代も変わることはありません。",
+        "創業から20年を越え、私たちの事業は海を渡り、現在は国内外で130店舗を数えるまでになりました。時を超え、場所が変わっても、ブライダルジュエリーを通じて「最高（プリモ）の夢（おもい）を最高（プリモ）の幸（かたち）に」変えるお手伝いを、これからも続けてまいります。"
+      ],
+      "name": {
+        "one": "プリモグローバルホールディングス株式会社<br>代表取締役社長",
+        "two": "澤野 直樹 <span class=\"is-en\">NAOKI SAWANO<span>"
+      }
+    },
+    {
+      "id": "prp_bk",
+      "options": [
+        {
+          "text": "2023年版レポート",
+          "value": "/upload/2025/03/2023CSR_WEB_mini.pdf"
+        },
+        {
+          "text": "2022年版レポート",
+          "value": "/upload/2025/03/2022CSRreport_WEB.pdf"
+        },
+        {
+          "text": "2021年版レポート",
+          "value": "/upload/2025/03/2021CSR_report_web.pdf"
+        },
+        {
+          "text": "2020年版レポート",
+          "value": "/upload/2025/03/2020_CSR-Report_Primo-Japan.pdf"
+        },
+        {
+          "text": "2019年版レポート",
+          "value": "/upload/2025/03/2019_CSR-Report_Primo-Japan.pdf"
+        },
+        {
+          "text": "2018年版レポート",
+          "value": "/upload/2025/03/2018_CSR-Report_Primo-Japan.pdf"
+        },
+        {
+          "text": "2017年版レポート",
+          "value": "/upload/2025/03/2017_CSR-Report.pdf"
+        },
+        {
+          "text": "2016年版レポート",
+          "value": "/upload/2025/03/csrreport2016.pdf"
+        },
+        {
+          "text": "2015年版レポート",
+          "value": "/upload/2025/03/csrreport2015.pdf"
+        },
+        {
+          "text": "2014年版レポート",
+          "value": "/upload/2025/03/csrreport2014.pdf"
+        },
+        {
+          "text": "2013年版レポート",
+          "value": "/upload/2025/03/csrreport2013.pdf"
+        },
+        {
+          "text": "2012年版レポート",
+          "value": "/upload/2025/03/csrreport2012.pdf"
+        },
+        {
+          "text": "2011年版レポート",
+          "value": "/upload/2025/03/csrreport2011.pdf"
+        },
+        {
+          "text": "2010年版レポート",
+          "value": "/upload/2025/03/csrreport2010.pdf"
+        },
+        {
+          "text": "2009年版レポート",
+          "value": "/upload/2025/03/csrreport2009.pdf"
+        }
+      ]
+    }
+  ]
+}
