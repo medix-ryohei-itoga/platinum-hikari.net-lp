@@ -37,11 +37,11 @@
 
     &-heading {
       position: relative;
+      display: flex;
       width: 100%;
       padding: VAL(25) VAL(44) VAL(25) VAL(40);
       font-weight: 700;
       line-height: 1.8;
-      cursor: pointer;
       transition:
         box-shadow 500ms ease-in-out,
         background-color 500ms ease-in-out;
@@ -172,6 +172,15 @@
             right: VAL(10);
             bottom: VAL(10);
             transform: rotate(180deg);
+          }
+        }
+
+        .a-text-link {
+          color: var(--color-primary);
+          text-decoration: underline;
+
+          @include HOVER {
+            text-decoration: none;
           }
         }
       }

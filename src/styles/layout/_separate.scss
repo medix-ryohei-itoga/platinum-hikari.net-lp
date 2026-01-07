@@ -33,4 +33,22 @@
       gap: 0;
     }
   }
+
+  &.is-top-faq {
+    gap: VAL(40);
+
+    @include MQ {
+      grid-template-columns: VAL(260) 1fr;
+      gap: VAL(40);
+    }
+  }
+
+  &.is-top-culture {
+    gap: VAL(40);
+
+    @include MQ {
+      grid-template-columns: VAL(394) 1fr;
+      gap: VAL(40);
+    }
+  }
 }

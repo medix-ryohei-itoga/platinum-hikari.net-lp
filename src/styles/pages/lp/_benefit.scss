@@ -1,0 +1,25 @@
+@use "../global" as *;
+@use "sass:meta";
+
+.p-top-benefit {
+  padding-top: VAL(152);
+  padding-bottom: VAL(80);
+
+  @include MQ {
+    padding-top: VAL(140);
+    padding-bottom: VAL(100);
+  }
+}
+
+.p-benefit {
+  &_img-icon {
+    width: VAL(24);
+    height: VAL(24);
+    margin-inline: auto;
+
+    @include MQ {
+      width: VAL(60);
+      height: VAL(60);
+    }
+  }
+}

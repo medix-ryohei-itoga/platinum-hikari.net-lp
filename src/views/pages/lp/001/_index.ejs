@@ -4,7 +4,7 @@
   const commonData = JSON.parse(include(`${__dirname}/src/views/data/common.json`));
   const pageName = pageData.id;
   const imgPath = commonData.imgPath;
-  const headerData = pageData.header;
+  const headerData = commonData.header;
 -%>
 <?php
 $data = array(
@@ -53,40 +53,34 @@ $data = array(
               </div>
             </div>
           </div>
-          <div class="p-hero_cta">
-            <div class="o-header_actions">
-              <% if(headerData.actions.tel) { %>
-              <div class="o-header_tel">
-                <a href="<%= headerData.actions.tel.link.href %>" class="o-header_tel-link">
-                  <div class="o-header_tel-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="13px" height="12px" viewBox="0 0 13 12">
-                      <path d="M12.105,10.209 C12.101,10.214 12.97,10.219 12.92,10.224 L11.635,10.680 C11.218,11.97 10.865,11.450 10.843,11.472 C10.493,11.822 9.981,11.999 9.321,11.999 C7.603,11.999 5.273,10.780 3.386,8.893 C1.991,7.498 0.973,5.909 0.520,4.418 C0.121,3.104 0.225,2.17 0.807,1.436 L1.412,0.831 L2.63,0.181 C2.65,0.177 2.68,0.176 2.70,0.173 C2.186,0.60 2.338,0.0 2.500,0.0 C2.663,0.0 2.816,0.61 2.932,0.174 C2.934,0.177 2.935,0.178 2.937,0.181 L4.338,1.580 C4.578,1.822 4.578,2.213 4.338,2.454 C4.337,2.454 4.337,2.455 4.336,2.455 L4.336,2.455 L3.77,3.714 C2.792,4.0 2.792,4.462 3.77,4.748 L7.530,9.200 C7.667,9.337 7.853,9.414 8.47,9.414 C8.241,9.414 8.427,9.337 8.564,9.200 L9.815,7.948 C9.819,7.944 9.824,7.940 9.828,7.936 C9.944,7.821 10.98,7.759 10.261,7.759 C10.426,7.759 10.580,7.822 10.697,7.940 L12.94,9.335 L12.97,9.339 C12.98,9.340 12.100,9.342 12.101,9.344 C12.339,9.582 12.340,9.969 12.105,10.209 Z"/>
-                    </svg>
-                  </div>
-                  <div class="o-header_tel-inner">
-                    <div class="o-header_tel-num">
-                      <span class="is-en"><%- headerData.actions.tel.text %></span>
-                    </div>
-                    <p class="o-header_tel-time"><%- headerData.actions.tel.caption %></p>
-                  </div>
-                </a>
-              </div>
-              <% } %>
-              <div class="o-header_cv">
-                <% headerData.actions.buttons.forEach((val) => { %>
-                <div class="o-header_cv-item">
-                  <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
-                    tag: 'a',
-                    addClasses: `is-design-${val.design} is-type-${val.type} is-fit`,
-                    addClassesInner: '',
-                    href: val.link.href,
-                    target: val.link.target,
-                    arrow: '',
-                    text: val.text,
-                    icon: false,
-                  }) %>
+        </div>
+      </div>
+      <div class="l-wrap">
+        <div class="o-common-cta">
+          <div class="o-common-cta_actions">
+            <div class="o-common-cta_tel">
+              <a href="tel:0120-000-000" class="o-common-cta_tel-link">
+                <div class="o-common-cta_tel-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="13px" height="12px" viewBox="0 0 13 12">
+                    <path d="M12.105,10.209 C12.101,10.214 12.97,10.219 12.92,10.224 L11.635,10.680 C11.218,11.97 10.865,11.450 10.843,11.472 C10.493,11.822 9.981,11.999 9.321,11.999 C7.603,11.999 5.273,10.780 3.386,8.893 C1.991,7.498 0.973,5.909 0.520,4.418 C0.121,3.104 0.225,2.17 0.807,1.436 L1.412,0.831 L2.63,0.181 C2.65,0.177 2.68,0.176 2.70,0.173 C2.186,0.60 2.338,0.0 2.500,0.0 C2.663,0.0 2.816,0.61 2.932,0.174 C2.934,0.177 2.935,0.178 2.937,0.181 L4.338,1.580 C4.578,1.822 4.578,2.213 4.338,2.454 C4.337,2.454 4.337,2.455 4.336,2.455 L4.336,2.455 L3.77,3.714 C2.792,4.0 2.792,4.462 3.77,4.748 L7.530,9.200 C7.667,9.337 7.853,9.414 8.47,9.414 C8.241,9.414 8.427,9.337 8.564,9.200 L9.815,7.948 C9.819,7.944 9.824,7.940 9.828,7.936 C9.944,7.821 10.98,7.759 10.261,7.759 C10.426,7.759 10.580,7.822 10.697,7.940 L12.94,9.335 L12.97,9.339 C12.98,9.340 12.100,9.342 12.101,9.344 C12.339,9.582 12.340,9.969 12.105,10.209 Z" />
+                  </svg>
                 </div>
-                <% }) %>
+                <div class="o-common-cta_tel-inner">
+                  <p class="o-common-cta_tel-time is-pc">受付時間 平日9時～18時</p>
+                  <div class="o-common-cta_tel-num">
+                    <span class="is-en"><span class="is-sp">TEL:</span>0120-000-000</span>
+                  </div>
+                </div>
+              </a>
+            </div>
+            <p class="o-common-cta_tel-time is-sp">受付時間 平日9時～18時</p>
+            <div class="o-common-cta_cv">
+              <div class="o-common-cta_cv-item">
+                <a href="/contact/" class="a-button is-design-capsule is-type-cv-primary is-fit" target="_blank">
+                  <span class="a-button_inner">
+                    <span class="a-button_text">無料で相談する</span>
+                  </span>
+                </a>
               </div>
             </div>
           </div>
@@ -95,313 +89,510 @@ $data = array(
     </section>
     <!-- /section -->
 
-    <section class="l-section p-top-news">
+    <section class="l-section p-top-benefit tw-bg-[--color-primary-bg]">
       <div class="l-wrap">
-
-        <div class="l-content is-w-1200 is-pd-x-double">
-          <div class="l-separate is-top-news">
-            <div class="l-separete_left">
-              <div class="l-inner">
-                <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
-                  level: 2,
-                  addClasses: '',
-                  addClassesIcon: '',
-                  addClassesOneText: 'tw-text-6 md:tw-text-6 tw-font-medium tw-text-left',
-                  addClassesTwoText: '',
-                  addClassesThreeText: '',
-                  icon: false,
-                  text: pageData.news.heading,
-                }) %>
+        <div class="l-content is-w-1200">
+          <div class="l-inner">
+            <div class="p-benefit">
+              <div class="p-benefit_logo tw-text-center">
+                <div class="a-image">
+                  <img src="/assets/img/common/icon/icon_gift.svg" class="" width="50" height="50" alt="">
+                </div>
               </div>
-            </div>
-            <div class="l-separete_right">
-              <div class="l-inner">
-                <ul class="o-news-index">
-                  <% pageData.news.list.forEach((val) => { %>
-                  <li>
-                    <a href="<%= val.link.href %>" class="o-news-index_link" aria-label="News"></a>
-                    <div class="o-news-index_head">
-                      <div class="o-news-index_head-date"><%= val.date %></div>
-                      <div class="o-news-index_head-category">
-                        <a href="<%= val.category.href %>"><%= val.category.name %></a>
+              <h2 class="a-heading">
+                <span class="tw-text-6 md:tw-text-8 tw-font-bold tw-text-center tw-leading-[1.5] tw-tracking-[1.28px]">3つのゼロで確実にコスト<br class="sp-only">削減。プラチナ光の特典</span>
+              </h2>
+              <div class="tw-grid tw-grid-cols-1 md:tw-grid-cols-3 tw-gap-6 tw-mt-10">
+                <div class="o-media-card">
+                    <div class="o-media-card_visual is-first">
+                      <div class="a-image tw-overflow-hidden tw-rounded-[--border-radius-ml]">
+                        <picture>
+                          <img src="/assets/img/top/benefit_fig_01.png" class="tw-w-full" width="384" height="280" alt="基本料金を「ゼロ」に" loading="lazy" decoding="async">
+                        </picture>
                       </div>
                     </div>
-                    <div class="o-news-index_content">
-                      <p class="o-news-index_headline">
-                        <span class="anime-text-line-reverse"><%= val.heading.one %></span>
+                  <div class="o-media-card_content">
+                    <div class="tw-flex tw-gap-3 tw-items-start">
+                        <div class="p-articles-content_point-content">
+                          <h3 class="a-heading tw-pt-1">
+                            <span class="a-heading_text-one tw-text-[--color-primary] tw-text-6 tw-font-bold tw-leading-normal tw-text-center">基本料金を「ゼロ」に</span>
+                          </h3>
+                          <div class="tw-grid tw-grid-cols-1 tw-gap-3 md:tw-gap-3 tw-mt-3 md:tw-mt-3">
+                            <p class="tw-text-4">開通翌月から最大6ヶ月間、光回線の月額基本料金を無料でご利用いただけます※2。新規にご契約いただいた方全員が対象で、オプション契約などの条件もありません。手続き不要で、自動的に適用されます。</p>
+                            <p class="tw-text-3">※ひかり電話などのオプションは料金が発生します。詳しくはお問い合わせください。<br>
+                              ※無料期間については、スタッフからご案内させていただきます。
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                </div>
+                <div class="o-media-card">
+                    <div class="o-media-card_visual is-center">
+                      <div class="a-image tw-overflow-hidden tw-rounded-[--border-radius-ml]">
+                        <picture>
+                          <img src="/assets/img/top/benefit_fig_02.png" class="tw-w-full" width="384" height="280" alt="基本料金を「ゼロ」に" loading="lazy" decoding="async">
+                        </picture>
+                      </div>
+                    </div>
+                  <div class="o-media-card_content">
+                    <div class="tw-flex tw-gap-3 tw-items-start">
+                        <div class="p-articles-content_point-content">
+                          <h3 class="a-heading tw-pt-1">
+                            <span class="a-heading_text-one tw-text-[--color-primary] tw-text-6 tw-font-bold tw-leading-normal tw-text-center">乗り換えコストの負担を<br>「ゼロ」に</span>
+                          </h3>
+                          <div class="tw-grid tw-grid-cols-1 tw-gap-3 md:tw-gap-3 tw-mt-3 md:tw-mt-3">
+                            <p class="tw-text-4">利用中の回線を解約する際に発生する「違約金」は弊社が負担します。最短2ヶ月で、最大4万円までキャッシュバックし、コストをかけずに乗り換えできます。</p>
+                            <p class="tw-text-3">※契約期間満了前に解約された場合、工事費の残債が一括請求されます。</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                </div>
+                <div class="o-media-card">
+                    <div class="o-media-card_visual is-last">
+                      <div class="a-image tw-overflow-hidden tw-rounded-[--border-radius-ml]">
+                        <picture>
+                          <img src="/assets/img/top/benefit_fig_03.png" class="tw-w-full" width="384" height="280" alt="基本料金を「ゼロ」に" loading="lazy" decoding="async">
+                        </picture>
+                      </div>
+                    </div>
+                  <div class="o-media-card_content">
+                    <div class="tw-flex tw-gap-3 tw-items-start">
+                        <div class="p-articles-content_point-content">
+                          <h3 class="a-heading tw-pt-1">
+                            <span class="a-heading_text-one tw-text-[--color-primary] tw-text-6 tw-font-bold tw-leading-normal tw-text-center">新規工事費も実質「ゼロ」に</span>
+                          </h3>
+                          <div class="tw-grid tw-grid-cols-1 tw-gap-3 md:tw-gap-3 tw-mt-3 md:tw-mt-3">
+                            <p class="tw-text-4">NTT東日本・NTT西日本の「フレッツ光」回線網を利用するため、既存設備をそのまま利用可能。新規導入・移設など工事が必要な場合には、月額費用から割引し、実質負担はありません。</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                </div>
+              </div>
+              <div class="p-benefit_img tw-mt-10">
+                <div class="p-benefit_img-icon">
+                  <div class="a-image">
+                    <img src="/assets/img/common/icon/icon_plus.svg" class="" width="60" height="60" alt="">
+                  </div>
+                </div>
+                <div class="a-image">
+                  <picture>
+                    <source media="(min-width: 751px)" type="image/webp" srcset="/assets/img/top/benefit_fig_04.webp" width="1140" height="366">
+                    <source media="(max-width: 750px)" type="image/webp" srcset="/assets/img/top/benefit_fig_04_sp.webp" width="366" height="180">
+                    <source media="(min-width: 751px)" type="image/png" srcset="/assets/img/top/benefit_fig_04.png" width="1140" height="366">
+                    <source media="(max-width: 750px)" type="image/png" srcset="/assets/img/top/benefit_fig_04_sp.png" width="366" height="180">
+                    <img src="/assets/img/top/benefit_fig_04.png" class="tw-w-full" width="1140" height="366" alt="会社概要" loading="lazy" decoding="async">
+                  </picture>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- /section -->
+
+    <section class="l-section p-top-features">
+      <div class="l-wrap">
+        <div class="l-content is-w-1200">
+          <div class="l-inner">
+            <div class="p-features">
+              <div class="p-features_img tw-text-center">
+                <div class="a-image p-features_logo">
+                  <img src="/assets/img/common/icon/icon_marketing.svg" class="" width="50" height="50" alt="">
+                </div>
+                <div class="p-features_heading tw-mt-2 md:tw-mt-3">
+                  <div class="a-image p-features_heading-logo">
+                    <img src="/assets/img/common/logo.svg" class="" width="216" height="52" alt="プラチナ光ロゴ">
+                  </div>
+                  <h2 class="a-heading">
+                    <span class="tw-text-6 md:tw-text-8 tw-font-bold tw-text-center tw-leading-[1.5] tw-tracking-[1.28px]">４つの特長</span>
+                  </h2>
+                </div>
+              </div>
+              <div class="tw-grid tw-grid-cols-1 tw-gap-10 md:tw-gap-15 tw-mt-10.5 md:tw-mt-10">
+                <div class="o-media-column tw-gap-5 md:tw-gap-12 tw-items-center is-reverse">
+                  <div class="o-media-column_visual">
+                    <div class="a-image tw-overflow-hidden tw-rounded-[--border-radius-m]">
+                      <picture>
+                        <img src="/assets/img/top/features_fig_01.png" width="506" height="364" alt="NTT品質のフレッツ光回線のため「安定」">
+                      </picture>
+                    </div>
+                  </div>
+                  <div class="o-media-column_content tw-flex-1">
+                    <span class="o-media-column_label tw-text-3.5 md:tw-text-4 tw-font-bold tw-leading-[1] tw-text-[--color-white] tw-bg-[--color-primary] tw-rounded-[--border-radius-s]">特長 01</span>
+                    <h2 class="a-heading tw-mb-4 md:tw-mb-5 tw-mt-3 md:tw-mt-4">
+                      <span class="a-heading_text-one tw-text-5 md:tw-text-6 tw-font-bold tw-leading-normal tw-tracking-normal">NTT品質のフレッツ光回線のため「安定」</span>
+                    </h2>
+                    <div class="tw-grid tw-grid-cols-1 tw-gap-4 tw-leading-loose tw-tracking-normal">
+                      <p class="a-text tw-text-4">
+                        プラチナ光はNTT回線網を利用した、法人および個人事業主向けの光コラボレーションサービスです。<span class="tw-font-bold">NTT東日本・NTT西日本の「フレッツ光」</span>をベースとするため、現在「フレッツ光」をご利用の企業は、通信速度や提供エリアなどの品質はこれまでと変わりません。<span class="tw-font-bold">固定費を削減しながら、安定したインターネット環境を実現</span>します。
                       </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="tw-grid tw-grid-cols-1 tw-gap-10 md:tw-gap-15 tw-mt-12 md:tw-mt-15">
+                <div class="o-media-column tw-gap-5 md:tw-gap-10 tw-items-center">
+                  <div class="o-media-column_visual">
+                    <div class="a-image tw-overflow-hidden tw-rounded-[--border-radius-m]">
+                      <picture>
+                        <img src="/assets/img/top/features_fig_02.png" width="506" height="364" alt="クリーンで分かりやすいサービスで、「お得」">
+                      </picture>
+                    </div>
+                  </div>
+                  <div class="o-media-column_content tw-flex-1">
+                    <span class="o-media-column_label tw-text-3.5 md:tw-text-4 tw-font-bold tw-leading-[1] tw-text-[--color-white] tw-bg-[--color-primary] tw-rounded-[--border-radius-s]">特長 02</span>
+                    <h2 class="a-heading tw-mb-5 md:tw-mb-6 tw-mt-3 md:tw-mt-4">
+                      <span class="a-heading_text-one tw-text-5 md:tw-text-6 tw-font-bold tw-leading-normal tw-tracking-normal">クリーンで分かりやすいサービスで、「お得」</span>
+                    </h2>
+                    <div class="tw-grid tw-grid-cols-1 tw-gap-4 tw-leading-loose tw-tracking-normal">
+                      <p class="a-text tw-text-4">
+                        高額キャッシュバックのなかには、有料オプションへの必須加入、受け取りまでの期間など複雑な条件が設定されているものも少なくありません。「プラチナ光」はそういった<span class="tw-font-bold">条件は一切なく、ご加入いただければ自動で特典が適用</span>されます。強引な勧誘なども禁止しており、<span class="tw-font-bold">クリーンで分かりやすいサービス</span>をお約束します
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="tw-grid tw-grid-cols-1 tw-gap-10 md:tw-gap-15 tw-mt-12 md:tw-mt-15">
+                <div class="o-media-column tw-gap-5 md:tw-gap-12 tw-items-center is-reverse">
+                  <div class="o-media-column_visual">
+                    <div class="a-image tw-overflow-hidden tw-rounded-[--border-radius-m]">
+                      <picture>
+                        <img src="/assets/img/top/features_fig_03.png" width="506" height="364" alt="NTT品質のフレッツ光回線のため「安定」">
+                      </picture>
+                    </div>
+                  </div>
+                  <div class="o-media-column_content tw-flex-1">
+                    <div class="tw-flex tw-align-center tw-gap-2">
+                      <span class="o-media-column_label tw-text-3.5 md:tw-text-4 tw-leading-[1] tw-font-bold tw-text-[--color-white] tw-bg-[--color-primary] tw-rounded-[--border-radius-s]">特長 03</span>
+                      <span class="o-media-column_option tw-text-3.5 md:tw-text-4 tw-leading-[1] tw-font-bold tw-text-[--color-primary] tw-rounded-[--border-radius-s]">オプション</span>
+                    </div>
+                    <h2 class="a-heading tw-mb-4 md:tw-mb-5 tw-mt-3 md:tw-mt-4">
+                      <span class="a-heading_text-one tw-text-5 md:tw-text-6 tw-font-bold tw-leading-normal tw-tracking-normal">PCやプリンター設定も！<br>ITの困りごとを「まとめてサポート」</span>
+                    </h2>
+                    <div class="tw-grid tw-grid-cols-1 tw-gap-4 tw-leading-loose tw-tracking-normal">
+                      <p class="a-text tw-text-4">
+                        「回線だけでなく、<span class="tw-font-bold">IT全般についていろいろ相談したい</span>」という声に応え、「ITサポート」を提供します（オプション）。Wi-Fiルーターの設定などネットワークのことから、「PCのメール設定が分からない」「ウイルスに感染したかも……」といった<span class="tw-font-bold">ITの困りごとをまとめてサポート</span>。<span class="tw-font-bold">お電話1本でお答えし、必要に応じてリモートから対処</span>、ワンストップで解決します。
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="tw-grid tw-grid-cols-1 tw-gap-10 md:tw-gap-15 tw-mt-12 md:tw-mt-15">
+                <div class="o-media-column tw-gap-5 md:tw-gap-10 tw-items-center">
+                  <div class="o-media-column_visual">
+                    <div class="a-image tw-overflow-hidden tw-rounded-[--border-radius-m]">
+                      <picture>
+                        <img src="/assets/img/top/features_fig_02.png" width="506" height="364" alt="クリーンで分かりやすいサービスで、「お得」">
+                      </picture>
+                    </div>
+                  </div>
+                  <div class="o-media-column_content tw-flex-1">
+                    <div class="tw-flex tw-align-center tw-gap-2">
+                      <span class="o-media-column_label tw-text-3.5 md:tw-text-4 tw-font-bold tw-leading-[1] tw-text-[--color-white] tw-bg-[--color-primary] tw-rounded-[--border-radius-s]">特長 04</span>
+                      <span class="o-media-column_option tw-text-3.5 md:tw-text-4 tw-font-bold tw-leading-[1] tw-text-[--color-primary] tw-rounded-[--border-radius-s]">オプション</span>
+                    </div>
+                    <h2 class="a-heading tw-mb-5 md:tw-mb-6 tw-mt-3 md:tw-mt-4">
+                      <span class="a-heading_text-one tw-text-5 md:tw-text-6 tw-font-bold tw-leading-normal tw-tracking-normal">クリーンで分かりやすいサービスで、「お得」</span>
+                    </h2>
+                    <div class="tw-grid tw-grid-cols-1 tw-gap-4 tw-leading-loose tw-tracking-normal">
+                      <p class="a-text tw-text-4">
+                        高額キャッシュバックのなかには、有料オプションへの必須加入、受け取りまでの期間など複雑な条件が設定されているものも少なくありません。「プラチナ光」はそういった<span class="tw-font-bold">条件は一切なく、ご加入いただければ自動で特典が適用</span>されます。強引な勧誘なども禁止しており、<span class="tw-font-bold">クリーンで分かりやすいサービス</span>をお約束します
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="p-features_bg tw-mt-20 md:tw-mt-25">
+        <div class="o-common-cta is-center">
+          <div class="o-common-cta_actions">
+            <div class="o-common-cta_tel">
+              <a href="tel:0120-000-000" class="o-common-cta_tel-link">
+                <div class="o-common-cta_tel-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="13px" height="12px" viewBox="0 0 13 12">
+                    <path d="M12.105,10.209 C12.101,10.214 12.97,10.219 12.92,10.224 L11.635,10.680 C11.218,11.97 10.865,11.450 10.843,11.472 C10.493,11.822 9.981,11.999 9.321,11.999 C7.603,11.999 5.273,10.780 3.386,8.893 C1.991,7.498 0.973,5.909 0.520,4.418 C0.121,3.104 0.225,2.17 0.807,1.436 L1.412,0.831 L2.63,0.181 C2.65,0.177 2.68,0.176 2.70,0.173 C2.186,0.60 2.338,0.0 2.500,0.0 C2.663,0.0 2.816,0.61 2.932,0.174 C2.934,0.177 2.935,0.178 2.937,0.181 L4.338,1.580 C4.578,1.822 4.578,2.213 4.338,2.454 C4.337,2.454 4.337,2.455 4.336,2.455 L4.336,2.455 L3.77,3.714 C2.792,4.0 2.792,4.462 3.77,4.748 L7.530,9.200 C7.667,9.337 7.853,9.414 8.47,9.414 C8.241,9.414 8.427,9.337 8.564,9.200 L9.815,7.948 C9.819,7.944 9.824,7.940 9.828,7.936 C9.944,7.821 10.98,7.759 10.261,7.759 C10.426,7.759 10.580,7.822 10.697,7.940 L12.94,9.335 L12.97,9.339 C12.98,9.340 12.100,9.342 12.101,9.344 C12.339,9.582 12.340,9.969 12.105,10.209 Z" />
+                  </svg>
+                </div>
+                <div class="o-common-cta_tel-inner">
+                  <p class="o-common-cta_tel-time is-pc">受付時間 平日9時～18時</p>
+                  <div class="o-common-cta_tel-num">
+                    <span class="is-en"><span class="is-sp">TEL:</span>0120-000-000</span>
+                  </div>
+                </div>
+              </a>
+            </div>
+            <p class="o-common-cta_tel-time is-sp">受付時間 平日9時～18時</p>
+            <div class="o-common-cta_cv">
+              <div class="o-common-cta_cv-item">
+                <a href="/contact/" class="a-button is-design-capsule is-type-cv-primary is-fit" target="_blank">
+                  <span class="a-button_inner">
+                    <span class="a-button_text">無料で相談する</span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- /section -->
+
+    <section class="l-section p-top-fees tw-bg-[--color-primary-bg]">
+      <div class="l-wrap">
+        <div class="l-content is-w-1200">
+          <div class="l-inner">
+            <div class="p-fees">
+              <div class="p-fees_logo tw-text-center">
+                <div class="a-image">
+                  <img src="/assets/img/common/icon/icon_fees.svg" class="" width="50" height="50" alt="">
+                </div>
+              </div>
+              <h2 class="a-heading">
+                <span class="tw-text-6 md:tw-text-8 tw-font-bold tw-text-center tw-leading-[1.5] tw-tracking-[1.28px]">料金</span>
+              </h2>
+              <p class="tw-text-4.5 md:tw-text-5 tw-font-bold tw-text-center tw-mt-4 md:tw-mt-7.5">業界最安クラスの料金設定＋半年間月額0円で、通信コストを削減します。</p>
+              <div class="a-image tw-mt-7.5 md:tw-mt-10">
+                <picture>
+                  <source media="(min-width: 751px)" type="image/svg+xml" srcset="/assets/img/top/fees_fig_01.svg" width="369" height="596">
+                  <img src="/assets/img/top/fees_fig_01_sp.svg" class="tw-w-full" width="1200" height="297" alt="料金" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <p class="tw-text-3 tw-leading-loose tw-mt-5 md:tw-mt-13.5">※新設、移設共に対応しています。詳しい価格については、下記から見積りをご依頼ください。<br>
+                ※上記は、プロバイダーを別途契約いただくプランの価格となります。プロバイダーセットプランについてはお問い合わせください。<br>
+                ※プラチナ光のご契約は2年ごとの「自動更新」となります。更新月以外での解約の場合、10,450円（非課税）の解約金が発生します。<br>
+                ※お切替えの際は、現状ご契約されている事業者へ事務手数料「3,300円（税込）」のお支払いが必要となるほか、別途違約金が発生する場合がございます。これらの費用はキャッシュバックの対象となります。</p>
+              <div class="p-fees_cta tw-mt-12.5 md:tw-mt-25">
+                <div class="a-image p-fees_cta-img tw-mt-7.5 md:tw-mt-10">
+                  <picture>
+                    <source media="(min-width: 751px)" type="image/svg+xml" srcset="/assets/img/top/fees_fig_02.png" width="366" height="266">
+                    <img src="/assets/img/top/fees_fig_02_sp.png" class="tw-w-full" width="800" height="172" alt="見積り依頼する" loading="lazy" decoding="async">
+                  </picture>
+                </div>
+                <div class="p-fees_cta-wrapper">
+                  <div class="o-common-cta_cv">
+                    <div class="o-common-cta_cv-item">
+                      <a href="/contact/" class="a-button is-design-capsule is-type-cv-primary is-fit" target="_blank">
+                        <span class="a-button_inner">
+                          <span class="a-button_text">見積もり依頼する</span>
+                        </span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- /section -->
+
+    <section class="l-section p-top-implementation">
+      <div class="l-wrap">
+        <div class="l-content is-w-1000">
+          <div class="l-inner">
+            <div class="p-implementation">
+              <div class="p-implementation_logo tw-text-center">
+                <div class="a-image">
+                  <img src="/assets/img/common/icon/icon_mission.svg" class="" width="50" height="50" alt="">
+                </div>
+              </div>
+              <h2 class="a-heading">
+                <span class="tw-text-6 md:tw-text-8 tw-font-bold tw-text-center tw-leading-[1.5] tw-tracking-[1.28px]">導入の流れ</span>
+              </h2>
+              <p class="tw-text-4.5 md:tw-text-5 tw-font-normal tw-text-center tw-mt-4 md:tw-mt-7.5">現在「フレッツ光」をご利用の場合は、面倒な工事や立ち合いなしに、そのまま切り替えが可能です。</p>
+              <div class="p-articles-content_flow tw-mt-10 md:tw-mt-11">
+                <ul class="p-articles-content_flow-list">
+                  <li>
+                    <div class="p-articles-content_flow-image">
+                      <div class="a-image tw-overflow-hidden is-aspect-1-1">
+                        <picture>
+                          <img src="/assets/img/top/icon_implementation_01.png" width="160" height="160" alt="">
+                        </picture>
+                      </div>
+                    </div>
+                    <div class="p-articles-content_flow-content">
+                      <h3 class="a-heading tw-grid tw-gap-3">
+                        <span class="a-heading_text-one tw-block tw-text-3.5 tw-font-bold tw-text-[#0832BC] tw-leading-none tw-rounded-10 tw-w-fit is-en">Step <strong>01</strong></span>
+                        <span class="a-heading_text-two tw-text-4.5 md:tw-text-5 tw-font-bold tw-leading-normal">Webサイトから簡単お申し込み</span>
+                      </h3>
+                      <div class="tw-grid tw-grid-cols-1 tw-gap-4 md:tw-gap-5">
+                        <p class="tw-text-4">
+                          契約書などがなくても問題ありません。まずはWebフォームから会社名・住所など必要事項を記入のうえ、お申し込みください。所要時間は3分ほどです。
+                        </p>
+                      </div>
                     </div>
                   </li>
-                  <% }) %>
+                  <li>
+                    <div class="p-articles-content_flow-image">
+                      <div class="a-image tw-overflow-hidden is-aspect-1-1">
+                        <picture>
+                          <img src="/assets/img/top/icon_implementation_02.png" width="160" height="160" alt="">
+                        </picture>
+                      </div>
+                    </div>
+                    <div class="p-articles-content_flow-content">
+                      <h3 class="a-heading tw-grid tw-gap-3">
+                        <span class="a-heading_text-one tw-block tw-text-3.5 tw-font-bold tw-text-[#0832BC] tw-leading-none tw-rounded-10 tw-w-fit is-en">Step <strong>02</strong></span>
+                        <span class="a-heading_text-two tw-text-4.5 md:tw-text-5 tw-font-bold tw-leading-normal">専門スタッフが手続きをご案内</span>
+                      </h3>
+                      <div class="tw-grid tw-grid-cols-1 tw-gap-4 md:tw-gap-5">
+                        <p class="tw-text-4">
+                          弊社の専門スタッフよりお電話にてご連絡いたします。現在の回線状況を確認し、乗り換えに必要な「事業者変更承諾番号」の取得方法などの手続きをご案内します。
+                        </p>
+                      </div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="p-articles-content_flow-image">
+                      <div class="a-image tw-overflow-hidden is-aspect-1-1">
+                        <picture>
+                          <img src="/assets/img/top/icon_implementation_03.png" width="160" height="160" alt="">
+                        </picture>
+                      </div>
+                    </div>
+                    <div class="p-articles-content_flow-content">
+                      <h3 class="a-heading tw-grid tw-gap-3">
+                        <span class="a-heading_text-one tw-block tw-text-3.5 tw-font-bold tw-text-[#0832BC] tw-leading-none tw-rounded-10 tw-w-fit is-en">Step <strong>03</strong></span>
+                        <span class="a-heading_text-two tw-text-4.5 md:tw-text-5 tw-font-bold tw-leading-normal">自動切り換え（工事不要）</span>
+                      </h3>
+                      <div class="tw-grid tw-grid-cols-1 tw-gap-4 md:tw-gap-5">
+                        <p class="tw-text-4">
+                          現在、フレッツ光や他社光コラボレーションサービスをご利用の場合、原則として工事は不要です。お送りするルーターを指定日に接続するだけで、プラチナ光に切り替わります。インターネットが使えない時間はほぼありません。
+                        </p>
+                      </div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="p-articles-content_flow-image">
+                      <div class="a-image tw-overflow-hidden is-aspect-1-1">
+                        <picture>
+                          <img src="/assets/img/top/icon_implementation_04.png" width="160" height="160" alt="">
+                        </picture>
+                      </div>
+                    </div>
+                    <div class="p-articles-content_flow-content">
+                      <h3 class="a-heading tw-grid tw-gap-3">
+                        <span class="a-heading_text-one tw-block tw-text-3.5 tw-font-bold tw-text-[#0832BC] tw-leading-none tw-rounded-10 tw-w-fit is-en">Step <strong>04</strong></span>
+                        <span class="a-heading_text-two tw-text-4.5 md:tw-text-5 tw-font-bold tw-leading-normal">キャッシュバックのお受け取り</span>
+                      </h3>
+                      <div class="tw-grid tw-grid-cols-1 tw-gap-4 md:tw-gap-5">
+                        <p class="tw-text-4">
+                          開通後、他社の違約金明細をご提出ください。最短2ヶ月後に、ご指定の口座にキャッシュバックをお振込みします。
+                        </p>
+                      </div>
+                    </div>
+                  </li>
                 </ul>
               </div>
+              <p class="tw-text-3">※回線を新規・移設する場合など、工事が必要となるケースがあります。<br>※プロバイダーもあわせて切り替える場合、ビジネスフォンなどの設定変更が必要なケースがあります。詳細はお問い合わせください。</p>
             </div>
           </div>
-
-          <div class="l-inner tw-mt-10 md:tw-mt-15 is-pd-x-double">
-            <div class="tw-flex tw-justify-center tw-gap-3">
-              <% pageData.news.buttons.forEach((val) => { %>
-              <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
-                tag: 'a',
-                addClasses: `is-content-fit is-design-${val.design} is-type-${val.type} is-shadow tw-font-bold`,
-                addClassesInner: '',
-                href: val.link.href,
-                arrow: '',
-                text: val.text,
-                icon: false,
-                target: val.link.target,
-              }) %>
-              <% }) %>
-            </div>
-          </div>
-
         </div>
       </div>
     </section>
     <!-- /section -->
 
-    <section class="l-section p-top-company">
+    <section class="l-section p-top-faq tw-bg-[--color-primary-bg]">
       <div class="l-wrap">
         <div class="l-content is-w-1200">
-          <div class="l-inner is-pd-x-double">
-            <div class="p-grid">
-              <div class="p-grid_1">
-                <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
-                  level: 2,
-                  addClasses: '',
-                  addClassesIcon: '',
-                  addClassesOneText: 'tw-text-6 md:tw-text-6 tw-font-medium tw-text-left',
-                  addClassesTwoText: '',
-                  addClassesThreeText: '',
-                  icon: false,
-                  text: pageData.company.heading,
-                }) %>
-                <div class="tw-grid tw-grid-cols-1 tw-gap-4 md:tw-gap-5 tw-mt-5 md:tw-mt-6">
-                  <% pageData.company.text.forEach((val) => { %>
-                  <p class="tw-text-4 tw-leading-loose">
-                    <%- val %>
-                  </p>
-                  <% }) %>
+          <div class="l-separate is-top-faq">
+            <div class="l-separete_left">
+              <div class="l-inner is-pd-x-double">
+              <div class="p-faq_logo tw-text-center">
+                <div class="a-image">
+                  <img src="/assets/img/common/icon/icon_faq.svg" class="" width="50" height="50" alt="">
                 </div>
               </div>
-              <div class="p-grid_2">
-                <div class="tw-grid tw-grid-cols-1 md:tw-grid-cols-3 tw-gap-5">
-                  <% pageData.company.list.forEach((val) => { %>
-                    <a href="<%- val.link.href %>" class="o-relation_link anime-scale">
-                      <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
-                        addClasses: 'tw-overflow-hidden tw-rounded-[--border-radius-m]',
-                        addClassesImg: 'tw-w-full',
-                        pictureType: 'media',
-                        src: imgPath + val.img.src,
-                        extension: val.img.extension,
-                        width: {
-                          pc: val.img.width.pc,
-                        },
-                        height: {
-                          pc: val.img.height.pc,
-                        },
-                        alt: val.img.alt,
-                        lazy: true,
-                        async: true 
-                      }) %>
-                      <p class="o-relation_text tw-px-3">
-                        <span class="tw-text-4"><%- val.text %></span>
-                        <%- commonData.icon_svg.arrow %>
-                      </p>
+              <h2 class="a-heading">
+                <span class="tw-text-6 md:tw-text-8 tw-font-bold tw-text-center tw-leading-[1.5] tw-tracking-[1.28px]">よくあるご質問</span>
+              </h2>
+              </div>
+            </div>
+            <div class="l-separete_right md:tw-mt-10">
+              <div class="l-inner is-pd-x-double">
+                <div class="o-faq ">
+                  <div class="o-faq_list js-accordion">
+                    <a href="#" class="o-faq_list-heading js-accordion__button" aria-expanded="false" aria-controls="accordion-content-0">
+                      「半年間無料」が終わったら、急に高くなるのではと心配です。
+                      <span class="o-faq_list-heading-icon"></span>
                     </a>
-                  <% }) %>
-                </div>
-              </div>
-              <div class="p-grid_3">
-                <div class="tw-flex tw-justify-center md:tw-justify-start tw-gap-3">
-                  <% pageData.company.buttons.forEach((val) => { %>
-                  <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
-                    tag: 'a',
-                    addClasses: `is-content-fit is-design-${val.design} is-type-${val.type} is-shadow tw-font-bold`,
-                    addClassesInner: '',
-                    href: val.link.href,
-                    arrow: '',
-                    text: val.text,
-                    icon: false,
-                    target: val.link.target,
-                  }) %>
-                  <% }) %>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- /section -->
-
-    <section class="l-section p-top-business">
-      <div class="l-wrap">
-        <div class="l-content is-w-1200">
-          <div class="l-inner is-pd-x-double">
-            <div class="p-grid">
-              <div class="p-grid_1">
-                <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
-                  level: 2,
-                  addClasses: '',
-                  addClassesIcon: '',
-                  addClassesOneText: 'tw-text-6 md:tw-text-6 tw-font-medium tw-text-left',
-                  addClassesTwoText: '',
-                  addClassesThreeText: '',
-                  icon: false,
-                  text: pageData.business.heading,
-                }) %>
-                <div class="tw-grid tw-grid-cols-1 tw-gap-4 md:tw-gap-5 tw-mt-5 md:tw-mt-6">
-                  <% pageData.business.text.forEach((val) => { %>
-                  <p class="tw-text-4 tw-leading-loose">
-                    <%- val %>
-                  </p>
-                  <% }) %>
-                </div>
-              </div>
-              <div class="p-grid_2">
-                <div class="tw-grid tw-grid-cols-1 md:tw-grid-cols-3 tw-gap-5">
-                  <% pageData.business.list.forEach((val) => { %>
-                    <a href="<%- val.link.href %>" class="o-relation_link anime-scale">
-                      <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
-                        addClasses: 'tw-overflow-hidden tw-rounded-[--border-radius-m]',
-                        addClassesImg: 'tw-w-full',
-                        pictureType: 'media',
-                        src: imgPath + val.img.src,
-                        extension: val.img.extension,
-                        width: {
-                          pc: val.img.width.pc,
-                        },
-                        height: {
-                          pc: val.img.height.pc,
-                        },
-                        alt: val.img.alt,
-                        lazy: true,
-                        async: true 
-                      }) %>
-                      <p class="o-relation_text tw-px-3">
-                        <span class="tw-text-4"><%- val.text %></span>
-                        <%- commonData.icon_svg.arrow %>
-                      </p>
-                    </a>
-                  <% }) %>
-                </div>
-              </div>
-              <div class="p-grid_3">
-                <div class="tw-flex tw-justify-center md:tw-justify-start tw-gap-3">
-                  <% pageData.business.buttons.forEach((val) => { %>
-                  <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
-                    tag: 'a',
-                    addClasses: `is-content-fit is-design-${val.design} is-type-${val.type} is-shadow tw-font-bold`,
-                    addClassesInner: '',
-                    href: val.link.href,
-                    arrow: '',
-                    text: val.text,
-                    icon: false,
-                    target: val.link.target,
-                  }) %>
-                  <% }) %>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- /section -->
-
-    <section class="l-section p-top-sustainability">
-      <div class="l-wrap">
-        <div class="l-content is-w-1200">
-          <div class="l-inner is-pd-x-double">
-            <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
-              level: 2,
-              addClasses: '',
-              addClassesIcon: '',
-              addClassesOneText: 'tw-text-6 md:tw-text-6 tw-font-medium tw-text-left',
-              addClassesTwoText: '',
-              addClassesThreeText: '',
-              icon: false,
-              text: pageData.sustainability.heading,
-            }) %>
-            <div class="tw-grid tw-grid-cols-1 tw-gap-4 md:tw-gap-5 tw-mt-5 md:tw-mt-6">
-              <% pageData.sustainability.text.forEach((val) => { %>
-              <p class="tw-text-4 tw-leading-loose">
-                <%- val %>
-              </p>
-              <% }) %>
-            </div>
-          </div>
-
-          <div class="l-inner tw-mt-10 md:tw-mt-10 is-pd-x-double">
-            <div class="tw-grid tw-grid-cols-1 md:tw-grid-cols-3 tw-gap-5">
-              <% pageData.sustainability.list.forEach((val) => { %>
-                <a href="<%- val.link.href %>" class="p-media-card-bg anime-scale">
-                  <div class="p-media-card-bg_visual">
-                    <%- include(`${__dirname}/src/views/component/atoms/image/_image-pic`, param = {
-                      addClasses: 'tw-overflow-hidden tw-rounded-[--border-radius-m]',
-                      addClassesImg: 'tw-w-full',
-                      pictureType: 'media',
-                      src: imgPath + val.img.src,
-                      extension: val.img.extension,
-                      width: {
-                        pc: val.img.width.pc,
-                      },
-                      height: {
-                        pc: val.img.height.pc,
-                      },
-                      alt: val.img.alt,
-                      lazy: true,
-                      async: true 
-                    }) %>
-                  </div>
-                  <div class="p-media-card-bg_content">
-                    <%- include(`${__dirname}/src/views/component/atoms/heading/_heading`, param = {
-                      level: 3,
-                      addClasses: '',
-                      addClassesIcon: '',
-                      addClassesOneText: 'tw-text-5 tw-text-[--color-primary] tw-font-medium tw-text-left',
-                      addClassesTwoText: '',
-                      addClassesThreeText: '',
-                      icon: false,
-                      text: val.heading,
-                    }) %>
-                    <div class="tw-grid tw-grid-cols-1 tw-gap-4 md:tw-gap-5 tw-mt-3">
-                      <% val.text.forEach((val) => { %>
-                      <p class="tw-text-4 tw-leading-normal">
-                        <%- val %>
-                      </p>
-                      <% }) %>
+                    <div class="o-faq_list-content js-accordion__content">
+                      <div class="o-faq_list-content-inner">
+                        <p class="tw-text-3.5 md:tw-text-4">
+                          無料期間終了後も、業界最安水準の料金（マンションタイプ3,700円～）でご利用いただけます。不要なオプションが追加されることもなく、無駄なコストがかかりません。
+                        </p>
+                      </div>
                     </div>
                   </div>
-                </a>
-              <% }) %>
-            </div>
-          </div>
-
-          <div class="l-inner tw-mt-10 md:tw-mt-15 is-pd-x-double">
-            <div class="tw-flex tw-justify-center tw-gap-3">
-              <% pageData.sustainability.buttons.forEach((val) => { %>
-              <%- include(`${__dirname}/src/views/component/atoms/button/_button`, param = {
-                tag: 'a',
-                addClasses: `is-content-fit is-design-${val.design} is-type-${val.type} is-shadow tw-font-bold`,
-                addClassesInner: '',
-                href: val.link.href,
-                arrow: '',
-                text: val.text,
-                icon: false,
-                target: val.link.target,
-              }) %>
-              <% }) %>
+                  <div class="o-faq_list js-accordion">
+                    <a href="#" class="o-faq_list-heading js-accordion__button" aria-expanded="false" aria-controls="accordion-content-1">
+                      サポートの電話がなかなかつながらないのでは……？
+                      <span class="o-faq_list-heading-icon"></span>
+                    </a>
+                    <div class="o-faq_list-content js-accordion__content">
+                      <div class="o-faq_list-content-inner">
+                        <p class="tw-text-3.5 md:tw-text-4">
+                          お客様サポート専用のコールセンターを用意し、多くのお問い合わせに対応可能な体制を整えています。万が一、電話が込み合っている場合には、1度電話をお切りいただき、コールセンターより折り返す形で対応しております。
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="o-faq_list js-accordion">
+                    <a href="#" class="o-faq_list-heading js-accordion__button" aria-expanded="false" aria-controls="accordion-content-2">
+                      以前、しつこい電話勧誘で嫌な思いをしました。
+                      <span class="o-faq_list-heading-icon"></span>
+                    </a>
+                    <div class="o-faq_list-content js-accordion__content">
+                      <div class="o-faq_list-content-inner">
+                        <p class="tw-text-3.5 md:tw-text-4">
+                          弊社では、お客様の利益にならない強引な勧誘はコンプライアンス規定で固く禁じております。電話回線をIP電話からアナログ回線に切り替えるよう強要する、といったことも一切ありません。ご安心ください。
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="o-faq_list js-accordion">
+                    <a href="#" class="o-faq_list-heading js-accordion__button" aria-expanded="false" aria-controls="accordion-content-3">
+                      ネットに詳しくないので、いろいろと不安です。
+                      <span class="o-faq_list-heading-icon"></span>
+                    </a>
+                    <div class="o-faq_list-content js-accordion__content">
+                      <div class="o-faq_list-content-inner">
+                        <p class="tw-text-3.5 md:tw-text-4">
+                          「ITサポート」にお任せください。切り替え時の接続設定はもちろん、「Wi-Fiがつながらない」などのトラブルから、PC・タブレットのお困りごとまでお電話いただければ解決までサポートします。
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="o-faq_list js-accordion">
+                    <a href="#" class="o-faq_list-heading js-accordion__button" aria-expanded="false" aria-controls="accordion-content-4">
+                      違約金のキャッシュバック申請手続きについて教えてください。
+                      <span class="o-faq_list-heading-icon"></span>
+                    </a>
+                    <div class="o-faq_list-content js-accordion__content">
+                      <div class="o-faq_list-content-inner">
+                        <p class="tw-text-3.5 md:tw-text-4">
+                          解約時に発行された違約金の明細（金額が分かるもの、Web明細のスクリーンショットなども可）を<span class="">弊社へFAXかメールより</span>ご提出いただくのみで完了します。
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
-    <!-- /section -->
 
   </main>
-
   <?php include( $_SERVER['DOCUMENT_ROOT'] . '/assets/inc/common/footer-relation.php'); ?>
 
 <% } %>

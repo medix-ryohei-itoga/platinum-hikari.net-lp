@@ -9,7 +9,7 @@
   display: grid;
   grid-template-rows: auto 1fr;
   grid-template-columns: 1fr;
-  gap: VAL(20);
+  gap: VAL(24);
   min-width: 0;
   height: 100%;
 
@@ -75,6 +75,48 @@
   &_visual {
     position: relative;
     z-index: 1;
+
+    &.is-first {
+      &::after {
+        position: absolute;
+        top: VAL(20);
+        left: 0;
+        width: VAL(142);
+        height: VAL(44);
+        content: "";
+        background-image: url("/assets/img/top/benefit_num_fig_01.png");
+        background-repeat: no-repeat;
+        background-size: cover;
+      }
+    }
+
+    &.is-center {
+      &::after {
+        position: absolute;
+        top: VAL(20);
+        left: 0;
+        width: VAL(142);
+        height: VAL(44);
+        content: "";
+        background-image: url("/assets/img/top/benefit_num_fig_02.png");
+        background-repeat: no-repeat;
+        background-size: cover;
+      }
+    }
+
+    &.is-last {
+      &::after {
+        position: absolute;
+        top: VAL(20);
+        left: 0;
+        width: VAL(142);
+        height: VAL(44);
+        content: "";
+        background-image: url("/assets/img/top/benefit_num_fig_03.png");
+        background-repeat: no-repeat;
+        background-size: cover;
+      }
+    }
 
     &-inner {
       position: relative;

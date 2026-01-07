@@ -129,6 +129,7 @@ export function headerScripts() {
     }
 
     currentMenu() {
+      if (!this.globalMenu) return;
       const path = location.pathname.split('/')[1];
       const menuList = this.globalMenu.querySelectorAll('a');
       if (path === '') return;

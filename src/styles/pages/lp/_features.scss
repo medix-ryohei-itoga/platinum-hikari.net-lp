@@ -1,0 +1,56 @@
+@use "../global" as *;
+@use "sass:meta";
+
+.p-top-features {
+  padding-top: VAL(80);
+
+  @include MQ {
+    padding-top: VAL(100);
+  }
+}
+
+.p-features {
+  &_heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &_logo {
+    width: VAL(40);
+    height: VAL(40);
+    margin-inline: auto;
+
+    @include MQ {
+      width: VAL(50);
+      height: VAL(50);
+    }
+  }
+
+  &_heading-logo {
+    width: VAL(190);
+    height: VAL(45);
+
+    @include MQ {
+      width: VAL(216);
+      height: VAL(52);
+    }
+  }
+
+  &_bg {
+    position: relative;
+    width: 100%;
+    height: VAL(274);
+    padding: VAL(40) 0;
+    background-image: url("/assets/img/top/features_fig_05_sp.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+
+    @include MQ {
+      height: VAL(272);
+      padding: VAL(80) 0;
+      background-image: url("/assets/img/top/features_fig_05.png");
+    }
+  }
+}

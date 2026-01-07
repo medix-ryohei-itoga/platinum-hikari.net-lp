@@ -1,0 +1,31 @@
+@use "../global" as *;
+@use "sass:meta";
+
+.p-top-implementation {
+  padding-top: VAL(80);
+  padding-bottom: VAL(80);
+
+  @include MQ {
+    padding-top: VAL(100);
+    padding-bottom: VAL(100);
+  }
+}
+
+.p-implementation {
+  &_heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &_logo {
+    width: VAL(40);
+    height: VAL(40);
+    margin-inline: auto;
+
+    @include MQ {
+      width: VAL(50);
+      height: VAL(50);
+    }
+  }
+}

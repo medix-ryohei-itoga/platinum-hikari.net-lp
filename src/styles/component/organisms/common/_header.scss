@@ -8,7 +8,8 @@
   z-index: 110;
   width: 100%;
   height: auto;
-  background-color: transparent;
+  background-color: var(--color-white);
+  box-shadow: 0 VAL(5) VAL(8) rgb(0 0 0 / 15%);
   transition:
     background-color 300ms ease-out,
     box-shadow 300ms ease-out,
@@ -106,8 +107,6 @@
     width: 100%;
     height: VAL(48);
     margin: 0 auto;
-    background-color: var(--color-white);
-    box-shadow: 0 VAL(5) VAL(8) rgb(0 0 0 / 15%);
     transition:
       height 300ms ease-out,
       box-shadow 300ms ease-out;
@@ -213,10 +212,6 @@
       justify-content: flex-end;
     }
 
-    @include MQ {
-      display: none;
-    }
-
     @include MQ("min-width: 1180px") {
       display: block;
     }
@@ -270,7 +265,7 @@
     }
 
     &-num {
-      padding-top: 6px;
+      padding-top: VAL(6);
       font-size: VAL(16);
       font-weight: 700;
       line-height: 1;

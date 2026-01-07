@@ -1,0 +1,12 @@
+@use "../global" as *;
+@use "sass:meta";
+
+.p-top-faq {
+  padding-top: VAL(80);
+  padding-bottom: VAL(80);
+
+  @include MQ {
+    padding-top: VAL(100);
+    padding-bottom: VAL(100);
+  }
+}

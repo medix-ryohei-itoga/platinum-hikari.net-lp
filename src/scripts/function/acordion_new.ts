@@ -25,7 +25,7 @@ export function Accordion(obj: options) {
       const accordionBtn: HTMLElement = trigger.querySelector(`.${obj.trigger}__button`);
       const accordionContent: HTMLElement = trigger.querySelector(`.${obj.trigger}__content`);
       const accordionContentHeight = accordionContent.scrollHeight;
-      accordionContent.style.maxHeight = accordionContentHeight + 'px';
+      // accordionContent.style.maxHeight = accordionContentHeight + 'px';
       accordionBtn.addEventListener('click', (event) => {
         event.preventDefault();
         trigger.classList.toggle('is-opened');

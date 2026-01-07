@@ -75,6 +75,7 @@
   // radius
   --border-radius-s: #{VAL(4)};
   --border-radius-m: #{VAL(12)};
+  --border-radius-ml: #{VAL(20)};
   --border-radius-l: #{VAL(40)};
 
   // ------------------------------------------------------------
@@ -91,6 +92,7 @@
 
   // font-family
   --font-family: "Noto Sans JP", sans-serif;
+  --font-family-sub: "Noto Sans CJK JP", sans-serif;
   --font-family-en: "Roboto", sans-serif;
 
   // base-line-height:;

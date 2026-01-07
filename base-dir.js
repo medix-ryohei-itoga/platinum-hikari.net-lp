@@ -37,6 +37,10 @@ export function getBaseDir(type,__dirname) {
       {
         inputPath: `${__dirname}/src/styles/pages/other/style.scss`,
         outputPath: `${__dirname}/public_html/assets/css/other/index.css`,
+      },
+      {
+        inputPath: `${__dirname}/src/styles/pages/lp/style.scss`,
+        outputPath: `${__dirname}/public_html/assets/css/lp/index.css`,
       }
     ];
   } else if(type === 'js'){

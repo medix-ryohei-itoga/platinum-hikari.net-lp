@@ -1,0 +1,42 @@
+@use "../global" as *;
+@use "sass:meta";
+@include meta.load-css("../case/_page.scss");
+
+.p-case-index .o-media-card {
+  background-color: var(--color-white);
+}
+
+.p-works-search {
+  padding-top: VAL(40);
+  border-top: solid VAL(1) var(--color-gray-e5);
+
+  @include MQ {
+    padding-top: VAL(50);
+  }
+
+  &_list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: VAL(12) VAL(4);
+    margin-top: VAL(30);
+  }
+}
+
+.o-tag-button {
+  display: block;
+  padding: VAL(8) VAL(18);
+  font-size: VAL(14);
+  font-weight: 400;
+  line-height: 1.2;
+  background-color: var(--color-white);
+  border: solid VAL(1) var(--color-primary);
+  border-radius: VAL(60);
+  transition:
+    background-color 300ms ease-out,
+    color 300ms ease-out;
+
+  @include HOVER {
+    color: var(--color-white);
+    background-color: var(--color-primary);
+  }
+}

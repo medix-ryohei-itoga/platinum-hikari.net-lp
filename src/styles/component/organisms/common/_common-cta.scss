@@ -2,142 +2,215 @@
 @use "sass:meta";
 
 .o-common-cta {
-  position: relative;
-  z-index: 10;
-  margin-top: VAL(100);
+  position: absolute;
+  right: 0;
+  bottom: VAL(-70);
+  left: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  width: 94%;
+  padding: VAL(24) VAL(16);
+  margin: 0 auto;
+  background-color: var(--color-white);
+  border-radius: var(--border-radius-m);
+  box-shadow: 0 4px 10px 0 rgb(0 0 0 / 15%);
 
   @include MQ {
-    margin-top: VAL(120);
+    max-width: VAL(800);
+    padding: VAL(26) VAL(148) VAL(26) VAL(147);
   }
 
-  &_panel {
-    display: grid;
-    grid-template-columns: repeat(1, 1fr);
-    gap: VAL(20);
+  &.is-center {
+    top: 50%;
+    bottom: 0;
+    left: 50%;
+    height: VAL(194);
+    margin: 0;
+    transform: translate(-50%, -50%);
 
     @include MQ {
-      grid-template-columns: repeat(2, 1fr);
-      gap: VAL(15);
+      max-width: VAL(1000);
+      height: VAL(112);
+    }
+  }
+
+  &_actions {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: VAL(8);
+    align-items: center;
+    justify-content: flex-end;
+
+    @include MQ("sp") {
+      flex: 1;
+    }
+
+    @include MQ {
+      flex: 1;
+      flex-direction: row;
+      gap: VAL(40);
+      justify-content: center;
+    }
+  }
+
+  &_tel {
+    @include MQ("sp") {
+      display: flex;
+      flex-grow: 1;
+      justify-content: center;
+      width: 100%;
+      padding: VAL(17) VAL(53) VAL(17) VAL(52);
+      background: var(--color-primary);
+      border-radius: VAL(50);
+      box-shadow: 0 VAL(3) 0 0 #003d77;
+    }
+
+    @include MQ("min-width: 1180px") {
+      display: block;
     }
 
     &-link {
       position: relative;
-      display: block;
-      overflow: hidden;
-      border-radius: VAL(20);
-      box-shadow: 0 VAL(8) VAL(20) 0 rgb(0 0 0 / 10%);
-      transition:
-        transform 300ms ease,
-        box-shadow 300ms ease;
-
-      @include HOVER {
-        box-shadow: 0 VAL(2) VAL(10) 0 rgb(0 0 0 / 5%);
-        transform: translateY(5px);
-
-        &:nth-child(1),
-        &:nth-child(2) {
-          .o-common-cta_panel-arrow {
-            background-position: -100% 0;
-          }
-        }
-      }
-
-      &:nth-child(1) {
-        .o-common-cta_panel-arrow {
-          background-image: var(--color-button-gradient02);
-          background-position: 0 0;
-          background-size: 200% 100%;
-          transition: background-position var(--anime-duration) var(--anime-function);
-        }
-      }
-
-      &:nth-child(2) {
-        .o-common-cta_panel-arrow {
-          background-image: var(--color-button-gradient01);
-          background-position: 0 0;
-          background-size: 200% 100%;
-          transition: background-position var(--anime-duration) var(--anime-function);
-        }
-      }
-    }
-
-    &-content {
-      position: absolute;
-      inset: 0;
-      z-index: 10;
-      padding: VAL(48) VAL(24) VAL(24);
 
       @include MQ {
-        padding: VAL(80) VAL(48) VAL(30);
-      }
-
-      .a-heading {
-        letter-spacing: normal;
-      }
-    }
-
-    &-text {
-      width: 85%;
-      margin-top: VAL(32);
-
-      @include MQ("sp") {
-        p {
-          letter-spacing: -0.05em;
-        }
-      }
-
-      @include MQ {
-        width: 66%;
-        margin-top: VAL(45);
+        display: flex;
+        gap: VAL(5);
+        align-items: center;
+        pointer-events: none;
       }
     }
 
-    &-arrow {
-      position: absolute;
-      right: VAL(8);
-      bottom: VAL(8);
-      z-index: 10;
+    &-icon {
       display: flex;
+      flex-shrink: 0;
       align-items: center;
       justify-content: center;
-      width: VAL(56);
-      height: VAL(56);
-      border-radius: 50%;
-      box-shadow: 0 8px 8px rgb(136 157 191 / 60%);
+      width: VAL(20);
+      height: VAL(20);
+
+      @include MQ("sp") {
+        position: absolute;
+        top: VAL(2);
+        left: VAL(-30);
+      }
 
       @include MQ {
-        right: VAL(24);
-        bottom: VAL(24);
-        width: VAL(80);
-        height: VAL(80);
+        width: VAL(40);
+        height: VAL(40);
+        background-color: var(--color-primary);
+        border-radius: VAL(40);
       }
 
       svg {
-        width: VAL(14);
-        height: VAL(16);
         fill: var(--color-white);
 
-        @include MQ {
+        @include MQ("sp") {
           width: VAL(20);
-          height: VAL(24);
+          height: VAL(20);
+        }
+
+        @include MQ {
+          width: VAL(22);
+          height: VAL(22);
+          fill: var(--color-white);
+        }
+      }
+    }
+
+    &-num {
+      font-size: VAL(22);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--color-white);
+
+      @include MQ {
+        font-size: VAL(26);
+        color: var(--color-primary);
+      }
+
+      &.is-sp {
+        display: inline-block;
+
+        @include MQ {
+          display: none;
+        }
+      }
+    }
+
+    &-time {
+      font-size: VAL(12);
+      letter-spacing: normal;
+
+      @include MQ {
+        font-size: VAL(11);
+      }
+
+      &.is-pc {
+        display: none;
+
+        @include MQ {
+          display: block;
+        }
+      }
+
+      &.is-sp {
+        display: block;
+
+        @include MQ {
+          display: none;
         }
       }
     }
   }
 
-  &_text-link {
-    .arrow {
-      transition: transform 300ms ease-out;
+  &_cv {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
 
-      @include MQ("sp") {
-        width: VAL(22);
-        height: VAL(22);
-      }
+    // @include MQ_ORIGINAL_UNTIL(1220px) {
+    //   display: none;
+    // }
+
+    @include MQ {
+      width: auto;
     }
 
-    @include HOVER {
-      .arrow {
-        transform: translateX(VAL(5));
+    @include MQ("min-width: 910px") {
+      display: flex;
+      gap: VAL(8);
+    }
+
+    &-item {
+      width: 100%;
+      height: VAL(56);
+      font-size: VAL(13);
+      font-weight: 400;
+      letter-spacing: normal;
+      transition: height 300ms ease-out;
+
+      // @include MQ_ORIGINAL_UNTIL(1220px) {
+      //   width: 110px;
+      //   font-size: VAL(11);
+      // }
+
+      @include MQ {
+        width: fit-content;
+        height: VAL(60);
+        font-size: VAL(20);
+      }
+
+      .a-button.is-fit {
+        font-size: VAL(18);
+        font-weight: 700;
+
+        @include MQ {
+          padding: 0 VAL(28);
+        }
       }
     }
   }

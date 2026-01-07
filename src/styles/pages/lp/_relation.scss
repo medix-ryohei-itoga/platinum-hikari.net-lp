@@ -1,0 +1,32 @@
+@use "../global" as *;
+@use "sass:meta";
+
+.p-top-relation {
+  .o-relation {
+    &_list {
+      @include MQ("sp") {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      @include MQ {
+        gap: VAL(68);
+      }
+
+      li {
+        .a-image {
+          box-shadow: 0 VAL(8) VAL(16) 0 rgb(0 0 0 / 20%);
+        }
+      }
+    }
+
+    &_text {
+      @include MQ("sp") {
+        margin-top: VAL(14);
+      }
+
+      @include MQ {
+        margin-top: VAL(20);
+      }
+    }
+  }
+}

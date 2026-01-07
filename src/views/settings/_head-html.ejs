@@ -21,11 +21,14 @@
   <% } %>
 
   <link rel="stylesheet" href="/assets/css/common/index.css">
+  <link rel="stylesheet" href="/assets/css/articles/index.css">
+  <link rel="stylesheet" href="/assets/css/lp/index.css">
   <% if( pageData.meta.css){ -%>
   <% pageData.meta.css.forEach((val) => { %>
   <link rel="stylesheet" href="/assets/css/<%- val %>">
   <% }); -%>
   <% } -%>
+  <script src="/assets/js/main.js" defer></script>
   <% if( pageData.meta.unique ){ -%>
   <% pageData.meta.unique.forEach((val) => { %>
   <%- val %>

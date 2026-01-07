@@ -1,0 +1,10 @@
+@use "sass:meta";
+@use "../global" as *;
+
+// pages
+@include meta.load-css("./_hero.scss");
+@include meta.load-css("./_benefit.scss");
+@include meta.load-css("./_features.scss");
+@include meta.load-css("./_fees.scss");
+@include meta.load-css("./_implementation.scss");
+@include meta.load-css("./_faq.scss");

@@ -24,6 +24,16 @@
     margin: 0 auto;
   }
 
+  &_cta {
+    width: 100%;
+    background-color: var(--color-white);
+    border-radius: var(--border-radius-m);
+
+    @include MQ {
+      width: VAL(880);
+    }
+  }
+
   .splide {
     height: 100%;
 

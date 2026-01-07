@@ -1,0 +1,100 @@
+/******************************************************************************
+* reason
+*******************************************************************************/
+@use "../global" as *;
+@use "sass:meta";
+
+.p-reason {
+  position: relative;
+
+  &_list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: VAL(40);
+
+    @include MQ {
+      grid-template-columns: repeat(3, 1fr);
+      gap: VAL(24);
+    }
+
+    li {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: VAL(20);
+      align-items: center;
+      padding: VAL(60) VAL(24) VAL(32);
+      background-color: var(--color-white);
+      border: solid VAL(2) var(--color-primary);
+      border-radius: var(--border-radius-m);
+      box-shadow: 0 VAL(5) VAL(10) rgb(0 0 0 / 10%);
+
+      @include MQ {
+        gap: VAL(12);
+        padding: VAL(60) VAL(24) VAL(32);
+      }
+    }
+  }
+
+  &_balloon {
+    position: absolute;
+    top: VAL(-36);
+    left: 50%;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: VAL(72);
+    height: VAL(72);
+    background: var(--color-gradation-01);
+    border-radius: 50%;
+    box-shadow: 0 VAL(5) VAL(10) rgb(0 0 0 / 10%);
+    transform: translateX(-50%);
+
+    @include MQ {
+      top: VAL(-36);
+      width: VAL(70);
+      height: VAL(70);
+    }
+
+    p {
+      padding-top: VAL(5);
+      font-size: VAL(12);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--color-white);
+      text-align: center;
+
+      strong {
+        display: block;
+        font-size: VAL(24);
+      }
+    }
+  }
+
+  &_text {
+    display: grid;
+    grid-template-columns: 1fr;
+    text-align: center;
+
+    p {
+      font-size: VAL(18);
+      font-weight: 700;
+      line-height: 1.4;
+
+      strong {
+        font-weight: 700;
+        color: var(--color-primary);
+      }
+
+      &:nth-child(2) {
+        margin-top: VAL(8);
+        font-size: VAL(28);
+
+        @include MQ {
+          font-size: VAL(28);
+        }
+      }
+    }
+  }
+}

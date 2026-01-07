@@ -1,0 +1,159 @@
+/******************************************************************************
+* animation
+*******************************************************************************/
+@use "../global" as *;
+@use "sass:meta";
+
+.p-index {
+  .o-header,
+  .p-hero_content-button,
+  .p-hero_content-heading,
+  .p-hero_results,
+  .p-hero_news {
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      visibility 400ms ease-in-out,
+      opacity 400ms ease-in-out;
+  }
+
+  &.is-fast {
+    .o-header {
+      visibility: visible;
+      opacity: 1;
+    }
+  }
+
+  &.is-loaded {
+    .o-header,
+    .p-hero_content-button,
+    .p-hero_content-heading,
+    .p-hero_results,
+    .p-hero_news {
+      visibility: visible;
+      opacity: 1;
+    }
+  }
+
+  &.is-finish {
+    .p-hero_intro {
+      display: none;
+    }
+  }
+}
+
+.anime-side-curtain {
+  position: relative;
+  width: fit-content;
+
+  // &::before {
+  //   position: absolute;
+  //   inset: 0;
+  //   z-index: 2;
+  //   content: "";
+  //   background-color: var(--color-white);
+  //   transform: scaleX(1);
+  //   transform-origin: left;
+  // }
+
+  &::after {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    content: "";
+    background-image: var(--color-gradation-01);
+    transition: transform 300ms cubic-bezier(0.04, 0.9, 0.36, 1);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  span,
+  svg,
+  img {
+    display: block;
+    opacity: 0;
+    transition: opacity 300ms cubic-bezier(0.04, 0.9, 0.36, 1) 500ms;
+  }
+
+  &.is-active {
+    &::before {
+      transition: transform 300ms cubic-bezier(0.04, 0.9, 0.36, 1);
+      transform: scaleX(0);
+      transform-origin: right;
+    }
+
+    &::after {
+      animation: cover-slide 1500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    span,
+    svg,
+    img {
+      opacity: 1;
+    }
+  }
+}
+
+@keyframes cover-slide {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  30% {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  70% {
+    transform: scaleX(1);
+    transform-origin: right;
+  }
+
+  100% {
+    transform: scaleX(0);
+    transform-origin: right;
+  }
+}
+
+.is-step-anime-wrap {
+  .anime-side-curtain {
+    &::before {
+      transition: transform 300ms cubic-bezier(0.04, 0.9, 0.36, 1);
+      transform: scaleX(0);
+      transform-origin: right;
+    }
+
+    &::after {
+      animation: cover-slide 1000ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    span,
+    svg,
+    img {
+      opacity: 1;
+    }
+
+    @for $i from 1 through 3 {
+      &:nth-child(#{$i}) {
+        &::after {
+          animation-delay: $i * 100ms;
+        }
+      }
+    }
+  }
+}
+
+.is-animate {
+  .p-hero_intro-copy {
+    clip-path: inset(0 0 0 0);
+    transform: translate3d(0, 0, 0);
+  }
+
+  &.is-animate-vanish {
+    .p-hero_intro-inner {
+      clip-path: inset(0 0 0 100%);
+      transform: translate3d(2%, 0, 0);
+    }
+  }
+}
